@@ -1,0 +1,176 @@
+---
+// Closing signup CTA of the home page, for after launch. Every version sells the free trial
+// and every button opens the app's sign-up page (CADASTRO in lib/cta). Under review, stacked
+// at /rascunhos/cta-cadastro/:
+//   "numero"  — a huge "21" filled with a field photo, read together with the headline.
+//   "jornada" — the 21 days as a calendar that fills in, with what a team does along the way.
+//   "aneis"   — rings like a GPS accuracy circle, with the app and the panel floating around.
+// The trial is free for DIAS_DE_TESTE days with the Profissional plan, without export or
+// reports (TESTE in lib/planos.ts on the pricing branch). So nothing here promises export,
+// reports or "sem cartão", and nothing says what happens after the trial.
+import { Image, getImage } from "astro:assets";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import fotoCampo from "../../assets/setor-topografia.webp";
+import telaMapa from "../../assets/tela-mapa-escuro.webp";
+import telaPainel from "../../assets/tela-web-agro.webp";
+import { CADASTRO, DIAS_DE_TESTE } from "../../lib/cta";
+
+export type VarianteCta = "numero" | "jornada" | "aneis";
+
+interface Props {
+  variante: VarianteCta;
+}
+
+const { variante } = Astro.props;
+
+// The field photo as a background, to fill the digits of the "21".
+const fundoNumero = variante === "numero" ? await getImage({ src: fotoCampo, width: 1400, format: "webp" }) : undefined;
+
+// Milestones on the calendar. Only what the trial plan does (no export, no reports).
+const marcos = [
+  { dia: 1, titulo: "Conta criada, primeiro formulário publicado", texto: "Arraste os campos ou descreva o levantamento para a IA montar." },
+  { dia: 2, titulo: "Equipe coletando em campo", texto: "Com ou sem sinal. O app guarda tudo e sincroniza quando a conexão volta." },
+  { dia: 7, titulo: "Uma semana de pontos revisados", texto: "Cada ponto chega na fila de revisão do painel, com foto e coordenada." },
+  { dia: DIAS_DE_TESTE, titulo: "Decisão com dados da sua operação", texto: "Você avalia o TerraNode pelo que a sua equipe coletou, não por uma demo." },
+];
+const diasMarcados = new Map(marcos.map((m) => [m.dia, m]));
+
+const check = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const seta = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const semSinal = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2-1.5M12 20h.01"/></svg>';
+const pino = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+// Ripple: every ring is the same circle growing outward on a loop, each one a step behind
+// the last, so the rings keep their spacing while they move. Under reduced motion they stop
+// at these sizes (`s`) and opacities (`o`), which is the still picture of the same ripple.
+const ONDA_S = 10;
+const aneis = [
+  { s: 0.5, o: 0.35 },
+  { s: 0.62, o: 0.55 },
+  { s: 0.74, o: 0.8 },
+  { s: 0.86, o: 0.6 },
+  { s: 0.98, o: 0.25 },
+].map((a, i, todos) => ({ ...a, atraso: -(ONDA_S * i) / todos.length }));
+---
+{variante === "numero" && (
+  <section class="tn-cta tn-cta--numero tn-tema-claro">
+    <div class="tn-cta-numero" data-anim-bloco>
+      <div class="tn-cta-numero__arte" data-anim="rise">
+        <span class="tn-cta-numero__digitos" style={`background-image: url(${fundoNumero?.src})`} aria-hidden="true">{DIAS_DE_TESTE}</span>
+        <span class="tn-cta-chip tn-cta-chip--a"><span class="tn-cta-chip__icone tn-cta-chip__icone--escuro" set:html={semSinal} />Sem sinal · coleta salva</span>
+        <span class="tn-cta-chip tn-cta-chip--b"><span class="tn-cta-chip__icone" set:html={check} />Ponto validado</span>
+        <span class="tn-cta-chip tn-cta-chip--c"><span class="tn-cta-chip__icone tn-cta-chip__icone--laranja" set:html={pino} />Vértice M-014 · ±3 cm</span>
+      </div>
+      <div class="tn-cta-numero__texto">
+        <span class="tn-rec-pilula" data-anim="up">TESTE GRÁTIS</span>
+        <h2 class="tn-cta-numero__titulo" data-anim="up"><span class="tn-cta-sr">{DIAS_DE_TESTE} </span>dias para levar sua equipe a campo, <em>por nossa conta.</em></h2>
+        <p class="tn-rec-lead" data-anim="up">Crie a conta, monte o formulário e veja os pontos chegando validados no painel. Durante o teste, sua equipe usa os recursos do plano Profissional.</p>
+        <ul class="tn-cta-itens" data-anim-group="up">
+          <li><span set:html={check} />Formulários e coletores no plano Profissional</li>
+          <li><span set:html={check} />App Android 100% offline</li>
+          <li><span set:html={check} />Camadas do seu ArcGIS no campo</li>
+        </ul>
+        <a href={CADASTRO} class="tn-cta-btn tn-cta-btn--grande" data-anim="up" data-mp-cta="launch_cadastro_numero">Começar meus {DIAS_DE_TESTE} dias grátis<span set:html={seta} /></a>
+      </div>
+    </div>
+  </section>
+)}
+
+{variante === "jornada" && (
+  <section class="tn-cta tn-cta--jornada tn-tema-escuro">
+    <div class="tn-cta-jornada">
+      <div class="tn-cta-jornada__texto" data-anim-bloco>
+        <span class="tn-cta-selo" data-anim="up">TESTE GRÁTIS · {DIAS_DE_TESTE} DIAS</span>
+        <h2 class="tn-cta-jornada__titulo" data-anim="up"><em>{DIAS_DE_TESTE} dias</em> para ver o TerraNode na sua operação.</h2>
+        <p class="tn-rec-lead" data-anim="up">Sem demo ensaiada: sua equipe, seus formulários, seu campo. Do primeiro formulário ao último ponto revisado, com os recursos do plano Profissional e sem pagar nada.</p>
+        <a href={CADASTRO} class="tn-cta-btn tn-cta-btn--grande" data-anim="up" data-mp-cta="launch_cadastro_jornada">Cadastre-se agora<span set:html={seta} /></a>
+      </div>
+
+      <div class="tn-cta-cal" data-cta-cal data-anim="rise">
+        <div class="tn-cta-cal__topo">
+          <span class="tn-cta-cal__rotulo">SEU TESTE</span>
+          <span class="tn-cta-cal__conta"><strong>{DIAS_DE_TESTE}</strong> dias grátis</span>
+        </div>
+        <ol class="tn-cta-cal__dias" aria-label={`Os ${DIAS_DE_TESTE} dias do teste`}>
+          {Array.from({ length: DIAS_DE_TESTE }, (_, i) => i + 1).map((d) => (
+            <li class:list={["tn-cta-cal__dia", { "tn-cta-cal__dia--marco": diasMarcados.has(d) }]} style={`--i: ${d}`}>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ol>
+        <ol class="tn-cta-cal__marcos">
+          {marcos.map((m) => (
+            <li>
+              <span class="tn-cta-cal__badge">DIA {m.dia}</span>
+              <div>
+                <strong>{m.titulo}</strong>
+                <span>{m.texto}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="tn-cta-cal__celular" aria-hidden="true">
+          <Image src={telaMapa} alt="" widths={[200, 400]} sizes="180px" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{variante === "aneis" && (
+  <section class="tn-cta tn-cta--aneis tn-tema-escuro">
+    <div class="tn-cta-aneis">
+      <div class="tn-cta-aneis__fundo" aria-hidden="true">
+        <svg class="tn-cta-aneis__svg" viewBox="0 0 1000 1000" fill="none">
+          <defs>
+            <linearGradient id="tn-cta-anel" x1="0.15" y1="0" x2="0.85" y2="1">
+              <stop offset="0" stop-color="#FF8A5C" />
+              <stop offset="0.45" stop-color="#FF6629" stop-opacity="0.35" />
+              <stop offset="0.7" stop-color="#FF6629" stop-opacity="0.08" />
+              <stop offset="1" stop-color="#FF8A5C" stop-opacity="0.55" />
+            </linearGradient>
+          </defs>
+          {aneis.map((a) => (
+            <circle class="tn-cta-aneis__onda" cx="500" cy="500" r="500" stroke="url(#tn-cta-anel)" stroke-width="1.5" vector-effect="non-scaling-stroke" style={`--s: ${a.s}; --o: ${a.o}; --atraso: ${a.atraso}s; --dur: ${ONDA_S}s`} />
+          ))}
+        </svg>
+        <div class="tn-cta-aneis__painel">
+          <Image src={telaPainel} alt="" widths={[600, 1000]} sizes="520px" loading="lazy" />
+        </div>
+        <div class="tn-cta-aneis__celular">
+          <Image src={telaMapa} alt="" widths={[240, 480]} sizes="220px" loading="lazy" />
+        </div>
+        <span class="tn-cta-chip tn-cta-chip--escuro tn-cta-aneis__chip1"><span class="tn-cta-chip__icone tn-cta-chip__icone--laranja" set:html={semSinal} />Sem conexão · salvo no aparelho</span>
+        <span class="tn-cta-chip tn-cta-aneis__chip2"><span class="tn-cta-chip__icone" set:html={check} />91% dos pontos validados</span>
+      </div>
+      <div class="tn-cta-aneis__texto" data-anim-bloco>
+        <span class="tn-cta-aneis__pilula" data-anim="up"><span class="tn-cta-aneis__ponto" />Cadastro aberto</span>
+        <h2 class="tn-cta-aneis__titulo" data-anim="up">Teste o TerraNode por <em>{DIAS_DE_TESTE} dias</em>, de graça.</h2>
+        <p class="tn-cta-aneis__lead" data-anim="up">Sua equipe em campo, sem sinal, e os pontos chegando validados no painel. Tudo com os recursos do plano Profissional.</p>
+        <a href={CADASTRO} class="tn-cta-aneis__btn" data-anim="up" data-mp-cta="launch_cadastro_aneis">Cadastre-se agora<span set:html={seta} /></a>
+        <ul class="tn-cta-aneis__fatos" data-anim-group="up">
+          <li>{DIAS_DE_TESTE} dias grátis</li>
+          <li>App Android offline</li>
+          <li>Dados no Brasil</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  // The calendar fills in day by day once it is on screen. Reduced motion shows it filled.
+  const cal = document.querySelectorAll<HTMLElement>("[data-cta-cal]");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    cal.forEach((c) => c.classList.add("tn-cta-cal--cheio"));
+  } else {
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("tn-cta-cal--cheio");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    cal.forEach((c) => io.observe(c));
+  }
+</script>
