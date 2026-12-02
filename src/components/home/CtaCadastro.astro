@@ -5,17 +5,19 @@
 //   "numero"  — a huge "21" filled with a field photo, read together with the headline.
 //   "jornada" — the 21 days as a calendar that fills in, with what a team does along the way.
 //   "aneis"   — rings like a GPS accuracy circle, with the app and the panel floating around.
+//   "campo"   — the same rings rippling out of the TerraNode mark in the brand's field photo.
 // The trial is free for DIAS_DE_TESTE days with the Profissional plan, without export or
 // reports (TESTE in lib/planos.ts on the pricing branch). So nothing here promises export,
 // reports or "sem cartão", and nothing says what happens after the trial.
 import { Image, getImage } from "astro:assets";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import fotoCampo from "../../assets/setor-topografia.webp";
+import fotoMarca from "../../assets/campo-marca.webp";
 import telaMapa from "../../assets/tela-mapa-escuro.webp";
 import telaPainel from "../../assets/tela-web-agro.webp";
 import { CADASTRO, DIAS_DE_TESTE } from "../../lib/cta";
 
-export type VarianteCta = "numero" | "jornada" | "aneis";
+export type VarianteCta = "numero" | "jornada" | "aneis" | "campo";
 
 interface Props {
   variante: VarianteCta;
@@ -153,6 +155,46 @@ const aneis = [
           <li>App Android offline</li>
           <li>Dados no Brasil</li>
         </ul>
+      </div>
+    </div>
+  </section>
+)}
+
+{variante === "campo" && (
+  <section class="tn-cta tn-cta--campo tn-tema-claro">
+    <div class="tn-cta-campo">
+      <div class="tn-cta-campo__texto" data-anim-bloco>
+        <span class="tn-cta-aneis__pilula" data-anim="up"><span class="tn-cta-aneis__ponto" />Cadastro aberto</span>
+        <h2 class="tn-cta-aneis__titulo" data-anim="up">Teste o TerraNode por <em>{DIAS_DE_TESTE} dias</em>, de graça.</h2>
+        <p class="tn-cta-aneis__lead" data-anim="up">Sua equipe em campo, sem sinal, e os pontos chegando validados no painel. Tudo com os recursos do plano Profissional.</p>
+        <a href={CADASTRO} class="tn-cta-aneis__btn" data-anim="up" data-mp-cta="launch_cadastro_campo">Cadastre-se agora<span set:html={seta} /></a>
+        <ul class="tn-cta-aneis__fatos" data-anim-group="up">
+          <li>{DIAS_DE_TESTE} dias grátis</li>
+          <li>App Android offline</li>
+          <li>Dados no Brasil</li>
+        </ul>
+      </div>
+      {/* The photo keeps its proportions so the rings stay on the mark; on narrow screens
+          it is cropped around the farmer instead of shrinking. */}
+      <div class="tn-cta-campo__cena" aria-hidden="true">
+        <div class="tn-cta-campo__quadro">
+          <Image src={fotoMarca} alt="" widths={[1000, 1600, 2400]} sizes="max(100vw, 980px)" loading="lazy" class="tn-cta-campo__foto" />
+          <svg class="tn-cta-campo__svg" viewBox="0 0 1000 1000" fill="none">
+            {aneis.map((a) => (
+              <circle class="tn-cta-aneis__onda" cx="500" cy="500" r="500" stroke="url(#tn-cta-anel-campo)" stroke-width="1.5" vector-effect="non-scaling-stroke" style={`--s: ${a.s}; --o: ${a.o}; --atraso: ${a.atraso}s; --dur: ${ONDA_S}s`} />
+            ))}
+            <defs>
+              <linearGradient id="tn-cta-anel-campo" x1="0.5" y1="0" x2="0.5" y2="1">
+                <stop offset="0" stop-color="#FF8A5C" />
+                <stop offset="0.5" stop-color="#FF6629" stop-opacity="0.7" />
+                <stop offset="0.62" stop-color="#FFB38F" stop-opacity="0.5" />
+                <stop offset="1" stop-color="#FFB38F" stop-opacity="0.15" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="tn-cta-chip tn-cta-chip--escuro tn-cta-campo__chip1"><span class="tn-cta-chip__icone tn-cta-chip__icone--laranja" set:html={semSinal} />Sem sinal · coleta salva</span>
+          <span class="tn-cta-chip tn-cta-campo__chip2"><span class="tn-cta-chip__icone" set:html={check} />Ponto validado</span>
+        </div>
       </div>
     </div>
   </section>

@@ -1,5 +1,5 @@
 ---
-// Review page for the home's closing signup CTA (for after launch): the three versions stacked, each with its
+// Review page for the home's closing signup CTA (for after launch): the versions stacked, each with its
 // name above it. Not linked from anywhere, noindex and kept out of the sitemap
 // (astro.config.mjs). Delete it once a version replaces the closing section on the home.
 import Base from "../../layouts/Base.astro";
@@ -11,6 +11,7 @@ const versoes: { id: VarianteCta; nome: string; ideia: string }[] = [
   { id: "numero", nome: "A · Número", ideia: "Um \"21\" enorme preenchido com a foto de campo, lido junto com o título." },
   { id: "jornada", nome: "B · Jornada", ideia: "Os 21 dias como um calendário que se preenche, com o que a equipe faz em cada etapa." },
   { id: "aneis", nome: "C · Anéis", ideia: "Anéis de precisão do GPS, com o painel e o app flutuando dos lados." },
+  { id: "campo", nome: "D · Anéis no campo", ideia: "Os anéis da C saindo do símbolo do TerraNode, na foto de quem está em campo." },
 ];
 ---
 <Base title="Rascunho · CTA de cadastro" description="Versões do CTA de cadastro da home em revisão." noindex rodapeTopo="#0F1508">
