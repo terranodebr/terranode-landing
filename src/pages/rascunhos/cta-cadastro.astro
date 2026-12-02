@@ -1,0 +1,36 @@
+---
+// Review page for the home's closing signup CTA (for after launch): the three versions stacked, each with its
+// name above it. Not linked from anywhere, noindex and kept out of the sitemap
+// (astro.config.mjs). Delete it once a version replaces the closing section on the home.
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Animacoes from "../../components/recursos/Animacoes.astro";
+import CtaCadastro, { type VarianteCta } from "../../components/home/CtaCadastro.astro";
+
+const versoes: { id: VarianteCta; nome: string; ideia: string }[] = [
+  { id: "numero", nome: "A · Número", ideia: "Um \"21\" enorme preenchido com a foto de campo, lido junto com o título." },
+  { id: "jornada", nome: "B · Jornada", ideia: "Os 21 dias como um calendário que se preenche, com o que a equipe faz em cada etapa." },
+  { id: "aneis", nome: "C · Anéis", ideia: "Anéis de precisão do GPS, com o painel e o app flutuando dos lados." },
+];
+---
+<Base title="Rascunho · CTA de cadastro" description="Versões do CTA de cadastro da home em revisão." noindex rodapeTopo="#0F1508">
+  <Animacoes />
+  <div class="tn-rec tn-home">
+    <div class="tn-rec-topo" data-rolagem-offset><Header /></div>
+    {versoes.map((v) => (
+      <>
+        <div class="tn-cta-rotulo" id={v.id}>
+          <strong>{v.nome}</strong>
+          <span>{v.ideia}</span>
+        </div>
+        <CtaCadastro variante={v.id} />
+      </>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .tn-cta-rotulo { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px var(--section-pad-x); background: #16201F; color: #EEF3F1; font-size: 14px; }
+  .tn-cta-rotulo strong { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; color: #FFB38F; }
+  .tn-cta-rotulo span { color: rgba(238, 243, 241, 0.7); }
+</style>

@@ -23,3 +23,13 @@ export function listaDeEspera(origem: OrigemBlog | undefined, content: PosicaoCt
   });
   return `${WAITLIST}?${utm}`;
 }
+
+/**
+ * Sign-up page of the app, where the CTAs lead once TerraNode launches. The route is the
+ * app's /cadastro (terranode-backend, frontend/app). The production host is inferred from
+ * QA's (app.qa.terranode.com.br): confirm it before launch.
+ */
+export const CADASTRO = "https://app.terranode.com.br/cadastro";
+
+/** Length of the free trial. Keep in step with TESTE.dias in lib/planos.ts (/precos/). */
+export const DIAS_DE_TESTE = 21;
