@@ -1,0 +1,24 @@
+---
+// /termos/ and /privacidade/: a legal text from terranodebr/legal (copied into src/legal/),
+// rendered as is in the blog's prose column. The markdown carries its own H1, version and
+// dates, so the page adds nothing around it but the header and footer.
+import Base from "./Base.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+<Base title={title} description={description} rodapeTopo="#FAFAF9">
+  <div class="tn-rec tn-legal">
+    <div class="tn-rec-topo" data-rolagem-offset><Header /></div>
+    <section class="tn-rec-secao tn-tema-claro tn-art-corpo tn-art-corpo--sem-capa">
+      <article class="tn-art-prosa">
+        <slot />
+      </article>
+    </section>
+  </div>
+</Base>

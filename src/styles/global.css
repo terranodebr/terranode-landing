@@ -2131,6 +2131,8 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-art-prosa :where(th, td) { min-width: 140px; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rec-line-2); text-align: left; vertical-align: top; color: var(--art-texto); }
 .tn-art-prosa :where(th) { font-weight: 600; color: var(--rec-text); }
 .tn-art-prosa > :first-child { margin-top: 0; }
+/* /termos/ and /privacidade/: the legal markdown brings its own H1. */
+.tn-legal .tn-art-prosa :where(h1) { margin: 0 0 20px; font-weight: 600; font-size: clamp(34px, 5.2vw, 56px); line-height: 1.06; letter-spacing: -0.04em; color: var(--rec-text); text-wrap: balance; }
 .tn-art-prosa > :last-child { margin-bottom: 0; }
 
 .tn-art-rodape { display: flex; flex-direction: column; gap: 28px; width: 100%; max-width: 720px; padding-top: 32px; border-top: 1px solid var(--rec-line-2); }
