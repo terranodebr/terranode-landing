@@ -7,3 +7,7 @@ Allow: /
 # a linked preview URL from its address alone.
 
 Sitemap: https://terranode.com.br/sitemap-index.xml
+
+# Resumo do site para modelos de linguagem (https://llmstxt.org):
+# https://terranode.com.br/llms.txt
+# https://terranode.com.br/llms-full.txt
