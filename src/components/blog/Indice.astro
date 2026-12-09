@@ -26,6 +26,27 @@ const description =
 const presentes = Object.entries(categorias).filter(([id]) =>
   artigos.some((a) => a.data.categoria === id),
 );
+
+// Plain text below the cards. Each card is a link, and SEO crawlers leave link text out
+// of a page's word count, so without this section /blog/ reads as a near-empty page.
+const sobre = [
+  {
+    titulo: "Guias passo a passo",
+    texto: "Uma tarefa do começo ao fim, com as telas do produto: preparar o mapa antes de ir a campo, montar um formulário que confere CPF e exige fotos, trazer uma planilha XLSForm do Survey123, revisar as coletas e abrir o resultado no QGIS.",
+  },
+  {
+    titulo: "Bastidores de engenharia",
+    texto: "Como o TerraNode funciona por dentro e por que escolhemos fazer assim: como lemos os arquivos que você envia, como uma planilha com colunas de latitude e longitude vira camada e como o estilo de uma camada chega igual ao app de campo.",
+  },
+  {
+    titulo: "Novidades do produto",
+    texto: "Quando uma função nova chega ao TerraNode, explicamos aqui o que ela faz, em que tipo de levantamento ela ajuda e o que muda para quem já usa o app em campo.",
+  },
+  {
+    titulo: "Como acompanhar",
+    texto: "Os filtros no topo mostram uma categoria por vez, e os artigos aparecem do mais recente para o mais antigo. Para saber quando sai um texto novo, assine o RSS do blog no seu leitor de feeds.",
+  },
+];
 ---
 <Base title={title} description={description} rodapeTopo="#0C1312" utm={utm}>
   <Fragment slot="head">
@@ -70,6 +91,27 @@ const presentes = Object.entries(categorias).filter(([id]) =>
             </div>
           </a>
         ))}
+      </div>
+    </section>
+
+    <section class="tn-rec-secao tn-rec-secao--linha">
+      <div class="tn-sobre-missao">
+        <div class="tn-sobre-missao__texto" data-anim-bloco>
+          <span class="tn-rec-cap__rotulo" data-anim="up">SOBRE O BLOG</span>
+          <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Para quem coleta, revisa e entrega dados de campo</h2>
+          <p class="tn-rec-lead" data-anim="blur">Escrevemos para técnicos de campo, analistas de geoprocessamento e coordenadores que levam formulários e mapas para lugares sem sinal e depois precisam entregar ao cliente um levantamento revisado. Os temas saem das perguntas que essas equipes nos fazem e do que aprendemos construindo o TerraNode.</p>
+          <p class="tn-rec-lead" data-anim="blur">Os exemplos vêm de situações comuns de campo, como a inspeção de postes de uma distribuidora, a coleta de amostras numa campanha de exploração mineral e os pontos de um levantamento para licenciamento ambiental.</p>
+          <p class="tn-rec-lead" data-anim="blur">Cada guia termina com algo pronto para usar: um formulário publicado, um mapa aberto no celular sem internet ou um GeoPackage que abre direto no QGIS.</p>
+        </div>
+        <ol class="tn-sobre-valores" data-anim-group="up">
+          {sobre.map((item, i) => (
+            <li class="tn-sobre-valor">
+              <span class="tn-sobre-valor__num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="tn-sobre-valor__nome">{item.titulo}</h3>
+              <p class="tn-sobre-valor__texto">{item.texto}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
 
