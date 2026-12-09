@@ -53,7 +53,11 @@ Toda página publicada tem `title` e `description` próprios. Nas coleções de 
 
 O `<title>` contém as palavras do fim do endereço da página, sem contar acentos e no mesmo número. `/solucoes/telecom/` pede "telecom" no título, e `/recursos/catalogos/` pede "Catálogos", no plural. Palavras curtas como "de", "do" e "ao" podem ficar de fora. O H1 não conta, porque auditorias como a do Ubersuggest comparam o endereço só com o `<title>`.
 
-O título continua escrito para busca. Mantenha a frase que a página quer ranquear e acrescente a palavra do endereço, como em "Aplicativo de telecom para vistoria de sites e rede de fibra - TerraNode". Até uns 70 caracteres; o Google corta o resto.
+O título continua escrito para busca. Mantenha a frase que a página quer ranquear e acrescente a palavra do endereço, como em "Aplicativo de telecom para vistoria de sites - TerraNode".
+
+### O título tem de 30 a 60 caracteres
+
+Contando o " · TerraNode" ou " - TerraNode" do fim. Acima de 60, o Google corta o título no resultado e o Ubersuggest marca como longo; abaixo de 30, marca como curto. Quando a frase não cabe, encurte a frase, não a palavra do endereço. O sufixo pode sair quando o título já traz "TerraNode" ou quando não há espaço, como em "Integrações com ArcGIS, Google Sheets e Survey123".
 
 Não troque o endereço de uma página publicada para cumprir essa regra. O GitHub Pages não faz redirecionamento, e a troca quebra links e perde o histórico da página na busca. Mude o título.
 
