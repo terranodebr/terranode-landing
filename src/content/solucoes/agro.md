@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para monitoramento de lavouras - TerraNode"
+title: "Aplicativo agro para monitoramento de lavouras - TerraNode"
 description: "Faça o monitoramento de lavouras com formulários personalizados, coleta offline e histórico por talhão. Conheça o TerraNode."
 setor: "Agro"
 h1: "Mapeamento e monitoramento de lavouras"
