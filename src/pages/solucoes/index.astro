@@ -26,6 +26,27 @@ const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
 // The four steps every sector page walks through, recapped in the closing card.
 const passos = ["Configure o formulário", "Organize a equipe", "Colete dados em campo", "Revise, valide e exporte"];
 
+// Plain text below the cards. Each card is a link, and SEO crawlers leave link text out
+// of a page's word count, so without this section /solucoes/ reads as a near-empty page.
+const comum = [
+  {
+    titulo: "Um formulário com os campos do seu levantamento",
+    texto: "Monte o formulário no navegador ou importe a planilha XLSForm que você já usa no Survey123. Os campos conferem CPF, limites de valor e número mínimo de fotos no próprio celular, e uma pergunta só aparece quando a resposta anterior pede.",
+  },
+  {
+    titulo: "O mapa do projeto no celular, mesmo sem sinal",
+    texto: "Shapefiles, GeoPackages e planilhas com coordenadas viram camadas do projeto, ao lado de dados públicos do catálogo, como unidades de conservação, terras indígenas e processos minerários. A equipe baixa o projeto no app Android antes de sair e coleta pontos e fotos sem internet.",
+  },
+  {
+    titulo: "Revisão antes da entrega",
+    texto: "Com a revisão ligada no projeto, cada coleta é aprovada ou rejeitada com um comentário. Quem coordena sabe o que já foi validado e o que precisa voltar a campo.",
+  },
+  {
+    titulo: "Exportação para o seu SIG",
+    texto: "O projeto sai em GeoPackage, com coletas, trajetos e fotos, e abre no QGIS para montar o mapa e o relatório final.",
+  },
+];
+
 const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 <!-- Enquanto todas as páginas de setor forem rascunho, esta listagem não tem conteúdo
@@ -77,6 +98,27 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
         Seu levantamento não está na lista? É só montar o formulário do seu jeito.
         <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="solucoes_index_participar">Participar<span set:html={seta} /></a>
       </p>
+    </section>
+
+    <!-- O que todos os setores têm em comum: texto corrido, fora dos cards -->
+    <section class="tn-rec-secao tn-rec-secao--linha">
+      <div class="tn-sobre-missao">
+        <div class="tn-sobre-missao__texto" data-anim-bloco>
+          <span class="tn-rec-cap__rotulo" data-anim="up">O QUE NÃO MUDA</span>
+          <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">O mesmo caminho do formulário à entrega</h2>
+          <p class="tn-rec-lead" data-anim="blur">Uma vistoria de poste, um inventário florestal e um recadastramento imobiliário seguem o mesmo roteiro. Alguém define o que precisa ser coletado, a equipe vai a campo, muitas vezes sem sinal, e outra pessoa confere tudo antes de entregar ao cliente.</p>
+          <p class="tn-rec-lead" data-anim="blur">É esse roteiro que o TerraNode organiza. De um setor para outro, mudam os campos do formulário e as camadas que vão para o mapa. Cada página acima mostra o formulário típico do setor e os problemas de campo que ele resolve.</p>
+        </div>
+        <ol class="tn-sobre-valores" data-anim-group="up">
+          {comum.map((item, i) => (
+            <li class="tn-sobre-valor">
+              <span class="tn-sobre-valor__num">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="tn-sobre-valor__nome">{item.titulo}</h3>
+              <p class="tn-sobre-valor__texto">{item.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
 
     <!-- Fechamento -->
