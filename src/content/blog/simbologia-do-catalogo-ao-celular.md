@@ -1,5 +1,5 @@
 ---
-title: "Simbologia do catálogo ao celular: vetores, rasters, rótulos e estilo com IA · TerraNode"
+title: "Simbologia de mapas do catálogo ao celular · TerraNode"
 description: "Como o TerraNode desenha cada camada: símbolo único, categorias, classes, rótulos, rasters, estilo sugerido por IA e o que chega ao app de campo sem internet."
 h1: "Um estilo só, o mesmo mapa no escritório e no campo"
 subtitulo: "Categorias, classes, marcadores, rótulos e rasters no TerraNode, o estilo que a IA sugere e o que de fato chega ao celular."

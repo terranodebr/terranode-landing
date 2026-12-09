@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo de telecom para vistoria de sites e rede de fibra - TerraNode"
+title: "Aplicativo de telecom para vistoria de sites - TerraNode"
 description: "Faça vistoria de torres, cadastro de rede de fibra e auditoria de postes com formulários personalizados, coleta offline criptografada e integração com ArcGIS."
 setor: "Telecom"
 h1: "Vistoria de sites e cadastro de redes de telecom"

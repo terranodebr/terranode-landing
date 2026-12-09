@@ -1,5 +1,5 @@
 ---
-title: "Como revisar coletas de campo antes de entregar os dados · TerraNode"
+title: "Como revisar coletas de campo antes da entrega · TerraNode"
 description: "Ligue a revisão no projeto, aprove ou rejeite cada coleta com comentário na aba Coletas e saiba o que está validado antes de exportar."
 h1: "Quem confere o que veio do campo"
 subtitulo: "A revisão de coletas no TerraNode, da regra que você liga no projeto até a última coleta validada."

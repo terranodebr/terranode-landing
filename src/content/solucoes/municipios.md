@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para recadastramento imobiliário em municípios - TerraNode"
+title: "Recadastramento imobiliário para municípios - TerraNode"
 description: "Faça o recadastramento imobiliário com formulários personalizados, coleta offline e foto da fachada de cada imóvel. Conheça o TerraNode."
 setor: "Municípios"
 h1: "Cadastro imobiliário e recadastramento municipal"

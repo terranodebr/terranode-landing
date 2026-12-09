@@ -1,5 +1,5 @@
 ---
-title: "Integrações com ArcGIS, Google Sheets e Survey123 · TerraNode"
+title: "Integrações com ArcGIS, Google Sheets e Survey123"
 description: "Conecte o ArcGIS Online ou Enterprise, abas do Google Sheets e formulários do Survey123. Os dados chegam ao campo com simbologia e sincronização agendada."
 recurso: "Integrações"
 h1: "Nada de recomeçar do zero. Camadas do ArcGIS, planilhas do Google e formulários do Survey123 entram no TerraNode."
