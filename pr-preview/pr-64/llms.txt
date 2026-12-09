@@ -1,0 +1,84 @@
+# TerraNode
+
+> TerraNode é uma plataforma brasileira de coleta de dados geoespaciais em campo. O aplicativo funciona 100% offline, se integra ao ArcGIS Online e ao ArcGIS Enterprise, criptografa os dados no aparelho e no servidor e guarda tudo no Brasil. Os formulários podem ser montados à mão ou gerados por IA a partir de uma descrição do levantamento.
+
+A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. O TerraNode está em beta fechado com equipes de campo selecionadas; o lançamento público está previsto para os próximos meses, e quem entra na lista de espera é avisado primeiro.
+
+Fatos principais:
+
+- Fluxo em quatro passos: montar o formulário no painel web, montar o time (perfis de coletor, revisor e gestor), coletar em campo pelo aplicativo e revisar e validar cada ponto antes de exportar.
+- 100% da coleta funciona sem sinal: formulários, fotos, áudios e geometrias ficam no aparelho, criptografados, e sincronizam quando a conexão volta.
+- ±3 cm de precisão com GNSS externo.
+- ArcGIS Online e Enterprise: conexão por OAuth ou chave de API; camadas, tabelas e Image Services chegam ao catálogo com a simbologia. O TerraNode só lê do portal e não altera nada no ArcGIS.
+- Catálogos: importação de dados vetoriais (Shapefile, GeoPackage, GeoJSON, FlatGeobuf, File Geodatabase, MapInfo, CSV com coordenadas e Planilha com coordenadas), raster (GeoTIFF, ERDAS Imagine e VRT) e tabulares (CSV, Excel, OpenDocument e Tabela de GeoPackage), com estilo aplicado uma vez e herdado por todos os projetos de campo.
+- 3 formatos de exportação: CSV, GeoJSON e SHP. Os dados pertencem à organização e podem ser exportados a qualquer momento.
+- Setores atendidos: energia, telecom, meio ambiente, exploração mineral, mineração, saneamento e obras, topografia e cadastro, agro e municípios.
+- Contato: contato@terranode.com.br. LinkedIn: https://www.linkedin.com/company/terranode-brasil/
+
+## Produto
+
+- [Página inicial](https://terranode.com.br/pr-preview/pr-64/): visão geral do produto, os quatro passos da coleta, segurança e perguntas frequentes
+- [Catálogos](https://terranode.com.br/pr-preview/pr-64/recursos/catalogos/): Importe shapefiles, GeoPackages, imagens e planilhas, ou sincronize do ArcGIS. Estilize vetores e rasters uma vez e todo projeto de campo recebe o mesmo mapa.
+- [Formulários](https://terranode.com.br/pr-preview/pr-64/recursos/formularios/): Monte formulários de campo com fotos, áudio, assinatura, escolhas, números, datas e geometria, ou gere os campos pelas colunas de uma camada do catálogo.
+- [Integrações](https://terranode.com.br/pr-preview/pr-64/recursos/integracoes/): Conecte o ArcGIS Online ou Enterprise, abas do Google Sheets e formulários do Survey123. Os dados chegam ao campo com simbologia e sincronização agendada.
+- [Aplicativo](https://terranode.com.br/pr-preview/pr-64/recursos/aplicativo/): App nativo para Android que coleta dados em campo sem internet: formulários, fotos, GPS e mapas do projeto, com sincronização automática quando o sinal volta.
+- [Segurança e LGPD](https://terranode.com.br/pr-preview/pr-64/recursos/seguranca/): Dados de campo criptografados no aparelho, na transmissão e no servidor, com servidores no Brasil e isolamento por organização no próprio banco de dados.
+- [CLI e IA](https://terranode.com.br/pr-preview/pr-64/recursos/cli-ia/): Peça em português e deixe um agente de IA no terminal criar catálogos, enviar arquivos, convidar a equipe e gerar chaves de API pelo CLI tn do TerraNode.
+
+## Soluções por setor
+
+- [Todas as soluções](https://terranode.com.br/pr-preview/pr-64/solucoes/): índice dos setores
+- [Energia](https://terranode.com.br/pr-preview/pr-64/solucoes/energia/): Inspecione e cadastre ativos de distribuição, transmissão e geração com a rede do seu ArcGIS no campo, coleta offline criptografada e template de postes.
+- [Telecom](https://terranode.com.br/pr-preview/pr-64/solucoes/telecom/): Faça vistoria de torres, cadastro de rede de fibra e auditoria de postes com formulários personalizados, coleta offline criptografada e integração com ArcGIS.
+- [Meio ambiente](https://terranode.com.br/pr-preview/pr-64/solucoes/meio-ambiente/): Faça inventários e monitoramento ambiental com formulários personalizados, coleta offline e histórico por ponto de coleta. Conheça o TerraNode.
+- [Exploração mineral](https://terranode.com.br/pr-preview/pr-64/solucoes/exploracao-mineral/): Faça mapeamento geológico, coleta geoquímica e quarteamento com templates prontos, coleta offline criptografada e direitos minerários no mapa.
+- [Mineração](https://terranode.com.br/pr-preview/pr-64/solucoes/mineracao/): Organize o controle de amostragem da mina com templates de coleta e quarteamento, registros offline criptografados e rastreabilidade por amostra.
+- [Saneamento e obras](https://terranode.com.br/pr-preview/pr-64/solucoes/saneamento-e-obras/): Faça a fiscalização de obras e redes de saneamento com formulários personalizados, coleta offline e histórico por registro. Conheça o TerraNode.
+- [Topografia e cadastro](https://terranode.com.br/pr-preview/pr-64/solucoes/topografia-e-cadastro/): Faça levantamentos topográficos e cadastro técnico com formulários personalizados, coleta offline e precisão com GNSS externo. Conheça o TerraNode.
+- [Agro](https://terranode.com.br/pr-preview/pr-64/solucoes/agro/): Faça o monitoramento de lavouras com formulários personalizados, coleta offline e histórico por talhão. Conheça o TerraNode.
+- [Municípios](https://terranode.com.br/pr-preview/pr-64/solucoes/municipios/): Faça o recadastramento imobiliário com formulários personalizados, coleta offline e foto da fachada de cada imóvel. Conheça o TerraNode.
+
+## Comparativos
+
+- [TerraNode e Mapa de Campo](https://terranode.com.br/pr-preview/pr-64/comparativos/mapa-de-campo/): Os dois coletam sem sinal. Veja a diferença em precisão, revisão de pontos e exportação.
+- [TerraNode e ArcGIS Field Maps / Survey123](https://terranode.com.br/pr-preview/pr-64/comparativos/arcgis-field-maps/): Use as camadas do seu ArcGIS em campo, com coleta offline e revisão de pontos, sem uma licença ArcGIS para cada coletor.
+- [TerraNode e QField / Mergin Maps](https://terranode.com.br/pr-preview/pr-64/comparativos/qfield-mergin-maps/): Monte o formulário no navegador, sem QGIS, e valide cada ponto antes de exportar.
+- [TerraNode e KoboToolbox / ODK](https://terranode.com.br/pr-preview/pr-64/comparativos/kobotoolbox-odk/): Kobo e ODK são para questionários. O TerraNode é para levantamentos em que a geometria importa.
+- [TerraNode e Fulcrum](https://terranode.com.br/pr-preview/pr-64/comparativos/fulcrum/): Coleta offline, formulário sem código e GNSS de precisão, com suporte em português.
+- [TerraNode e Felt](https://terranode.com.br/pr-preview/pr-64/comparativos/felt/): O Felt é um SIG na web com app de campo em inglês. O TerraNode é feito para a coleta, com revisão ponto a ponto e suporte em português.
+
+## Documentação
+
+- [Documentação do TerraNode](https://docs.terranode.com.br/): Manual do painel web e do aplicativo de campo.
+- [Instalar e entrar](https://docs.terranode.com.br/app/)
+- [Coletar no campo](https://docs.terranode.com.br/app/coleta/)
+- [Enviar dados](https://docs.terranode.com.br/app/enviar-dados/)
+- [Projetos e pacotes no celular](https://docs.terranode.com.br/app/projetos/)
+- [Catálogos e fontes de dados](https://docs.terranode.com.br/catalogos/)
+- [Catálogos públicos e dados públicos](https://docs.terranode.com.br/catalogos/dados-publicos/)
+- [Estilos e legenda](https://docs.terranode.com.br/catalogos/estilos/)
+- [Importar dados](https://docs.terranode.com.br/catalogos/importar-dados/)
+
+## Blog
+
+- [Dados públicos que já estão no catálogo](https://terranode.com.br/pr-preview/pr-64/blog/dados-publicos-no-projeto-de-campo/): Use unidades de conservação, terras indígenas, processos minerários e limites municipais no projeto de campo sem baixar nem importar arquivos.
+- [Do campo ao QGIS](https://terranode.com.br/pr-preview/pr-64/blog/como-exportar-coletas-para-o-qgis/): Exporte o projeto do TerraNode em um GeoPackage com coletas, trajetos e fotos, e abra tudo no QGIS para montar o mapa e o relatório.
+- [O formulário que só pergunta o necessário](https://terranode.com.br/pr-preview/pr-64/blog/como-montar-um-formulario-de-campo/): Monte um formulário de coleta com campos que conferem CPF, limites e fotos no celular, e com perguntas que só aparecem quando fazem sentido.
+- [Do Survey123 ao TerraNode sem redigitar o formulário](https://terranode.com.br/pr-preview/pr-64/blog/como-migrar-um-formulario-do-survey123/): Envie a planilha XLSForm do Survey123, leia o relatório do que mudou na importação e publique o formulário para a equipe de campo.
+- [LGPD e dados de campo: por que importa onde eles ficam](https://terranode.com.br/pr-preview/pr-64/blog/lgpd-e-dados-de-campo/): A LGPD não obriga a guardar dados no Brasil, mas cobra caro de quem manda dado de campo para fora sem contrato. Veja o que muda na coleta.
+- [Quem confere o que veio do campo](https://terranode.com.br/pr-preview/pr-64/blog/como-revisar-coletas-de-campo/): Ligue a revisão no projeto, aprove ou rejeite cada coleta com comentário na aba Coletas e saiba o que está validado antes de exportar.
+- [Do arquivo à camada: como o TerraNode lê os seus dados](https://terranode.com.br/pr-preview/pr-64/blog/como-o-terranode-le-os-seus-arquivos/): Do arquivo solto no catálogo à camada no mapa: como o TerraNode encontra as camadas, acha coordenadas em planilhas e prepara os dados.
+- [Um estilo só, o mesmo mapa no escritório e no campo](https://terranode.com.br/pr-preview/pr-64/blog/simbologia-do-catalogo-ao-celular/): Como o TerraNode desenha cada camada: símbolo único, categorias, classes, rótulos, rasters, estilo sugerido por IA e o que chega ao app de campo sem internet.
+- [Como coletar dados em campo sem internet](https://terranode.com.br/pr-preview/pr-64/blog/como-coletar-dados-em-campo-sem-internet/): Um dia de campo sem sinal com o app do TerraNode no Android: o que preparar na véspera, como coletar pontos e fotos e como enviar tudo na volta.
+- [Como levar um Shapefile para o campo](https://terranode.com.br/pr-preview/pr-64/blog/como-levar-um-shapefile-para-o-campo/): Envie o Shapefile em .zip para um catálogo, coloque a camada em um projeto e abra o mapa no app Android, mesmo sem internet.
+
+## Empresa
+
+- [Sobre a TerraNode](https://terranode.com.br/pr-preview/pr-64/sobre/): missão, valores e sócios fundadores
+
+## Optional
+
+- [Conteúdo completo em texto](https://terranode.com.br/pr-preview/pr-64/llms-full.txt): todas as páginas acima, num único arquivo markdown
+- [Feed RSS do blog](https://terranode.com.br/pr-preview/pr-64/blog/rss.xml)
+- [Termos de Uso](https://terranode.com.br/pr-preview/pr-64/termos/)
+- [Política de Privacidade](https://terranode.com.br/pr-preview/pr-64/privacidade/)
