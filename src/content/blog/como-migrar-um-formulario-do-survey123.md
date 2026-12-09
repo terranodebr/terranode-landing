@@ -1,5 +1,5 @@
 ---
-title: "Como migrar um formulário do Survey123 para o TerraNode · TerraNode"
+title: "Como migrar um formulário do Survey123 · TerraNode"
 description: "Envie a planilha XLSForm do Survey123, leia o relatório do que mudou na importação e publique o formulário para a equipe de campo."
 h1: "Do Survey123 ao TerraNode sem redigitar o formulário"
 subtitulo: "O caminho de um XLSForm, da pasta do Survey123 Connect até o celular do coletor, e o que precisa de ajuste no meio."

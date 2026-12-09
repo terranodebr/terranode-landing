@@ -1,5 +1,5 @@
 ---
-title: "Como exportar as coletas de campo e abrir no QGIS · TerraNode"
+title: "Como exportar coletas de campo para o QGIS · TerraNode"
 description: "Exporte o projeto do TerraNode em um GeoPackage com coletas, trajetos e fotos, e abra tudo no QGIS para montar o mapa e o relatório."
 h1: "Do campo ao QGIS"
 subtitulo: "O que conferir antes de exportar um projeto, o que vem dentro do arquivo e como abrir as coletas no QGIS."

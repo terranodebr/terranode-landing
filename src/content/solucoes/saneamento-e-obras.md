@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para fiscalização de obras e saneamento - TerraNode"
+title: "Aplicativo de fiscalização de obras e saneamento - TerraNode"
 description: "Faça a fiscalização de obras e redes de saneamento com formulários personalizados, coleta offline e histórico por registro. Conheça o TerraNode."
 setor: "Saneamento e obras"
 h1: "Fiscalização de obras e redes de saneamento"

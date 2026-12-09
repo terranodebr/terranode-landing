@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para inspeção e cadastro de ativos de energia - TerraNode"
+title: "Aplicativo para inspeção de ativos de energia - TerraNode"
 description: "Inspecione e cadastre ativos de distribuição, transmissão e geração com a rede do seu ArcGIS no campo, coleta offline criptografada e template de postes."
 setor: "Energia"
 h1: "Inspeção e cadastro de ativos de energia elétrica"

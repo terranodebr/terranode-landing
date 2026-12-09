@@ -1,5 +1,5 @@
 ---
-title: "Como levar um Shapefile para o celular e usar em campo · TerraNode"
+title: "Como levar um Shapefile para o campo no celular · TerraNode"
 description: "Envie o Shapefile em .zip para um catálogo, coloque a camada em um projeto e abra o mapa no app Android, mesmo sem internet."
 h1: "Como levar um Shapefile para o campo"
 subtitulo: "O caminho de um Shapefile do computador até o mapa do celular, que abre sem internet."
