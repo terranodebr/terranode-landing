@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para monitoramento ambiental - TerraNode"
+title: "Aplicativo de meio ambiente para monitoramento ambiental - TerraNode"
 description: "Faça inventários e monitoramento ambiental com formulários personalizados, coleta offline e histórico por ponto de coleta. Conheça o TerraNode."
 setor: "Meio ambiente"
 h1: "Levantamentos para licenciamento e monitoramento ambiental"
