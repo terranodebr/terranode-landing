@@ -44,3 +44,31 @@ https://form.typeform.com/to/ZVQYTFV5?utm_source=blog&utm_medium=artigo&utm_camp
 ```
 
 Ao criar um CTA novo em uma página do blog, use `listaDeEspera()` com uma posição nova em `PosicaoCta`, e acrescente a posição à tabela acima. Não escreva UTMs à mão.
+
+## Título e meta description
+
+Toda página publicada tem `title` e `description` próprios. Nas coleções de `src/content/`, os dois ficam no frontmatter. Nas páginas de `src/pages/`, ficam nas constantes passadas ao `Base`. O `Base` (`src/layouts/Base.astro`) escreve os dois no `<title>`, no `<meta name="description">` e nas tags `og:` e `twitter:`.
+
+### O título leva as palavras do endereço
+
+O `<title>` contém as palavras do fim do endereço da página, sem contar acentos e no mesmo número. `/solucoes/telecom/` pede "telecom" no título, e `/recursos/catalogos/` pede "Catálogos", no plural. Palavras curtas como "de", "do" e "ao" podem ficar de fora. O H1 não conta, porque auditorias como a do Ubersuggest comparam o endereço só com o `<title>`.
+
+O título continua escrito para busca. Mantenha a frase que a página quer ranquear e acrescente a palavra do endereço, como em "Aplicativo de telecom para vistoria de sites - TerraNode".
+
+### O título tem de 30 a 60 caracteres
+
+Contando o " · TerraNode" ou " - TerraNode" do fim. Acima de 60, o Google corta o título no resultado e o Ubersuggest marca como longo; abaixo de 30, marca como curto. Quando a frase não cabe, encurte a frase, não a palavra do endereço. O sufixo pode sair quando o título já traz "TerraNode" ou quando não há espaço, como em "Integrações com ArcGIS, Google Sheets e Survey123".
+
+Não troque o endereço de uma página publicada para cumprir essa regra. O GitHub Pages não faz redirecionamento, e a troca quebra links e perde o histórico da página na busca. Mude o título.
+
+### A descrição
+
+A descrição tem até 160 caracteres e diz o que a pessoa encontra ou consegue fazer na página, com a palavra principal do título. Cada página tem a sua: não copie a descrição de outra.
+
+## Texto fora dos links
+
+Toda página publicada tem pelo menos 300 palavras fora de links. Auditorias como a do Ubersuggest não contam o texto dentro de `<a>`, nem o do cabeçalho e do rodapé. Uma página de índice em que cada card é um link inteiro, como `/blog/` e `/solucoes/`, fica quase vazia para elas, por mais texto que os cards tenham.
+
+Numa página assim, escreva uma seção de texto corrido fora dos cards, que diga para quem é a página e o que ela reúne. `/blog/` e `/solucoes/` usam o layout da seção "O que nos move" de `/sobre/` (`tn-sobre-missao` e `tn-sobre-valores`). O texto segue as mesmas regras do resto do site: só fatos que o produto já entrega e que outras páginas publicadas já afirmam.
+
+Para conferir, rode `npm run build` e conte as palavras de `dist/<página>/index.html` depois de tirar `<header>`, `<footer>`, `<nav>`, `<script>`, `<style>` e todo `<a>…</a>`.
