@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para controle de amostragem em mineração - TerraNode"
+title: "Aplicativo de amostragem em mineração - TerraNode"
 description: "Organize o controle de amostragem da mina com templates de coleta e quarteamento, registros offline criptografados e rastreabilidade por amostra."
 setor: "Mineração"
 h1: "Controle de amostragem e coleta de campo para mineração"

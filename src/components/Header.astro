@@ -53,6 +53,7 @@ const iconeSetor = (id: string) =>
 const artigos = await getArtigos();
 const links = [
   { href: home, rotulo: "Página inicial" },
+  { href: asset("/precos/"), rotulo: "Preços" },
   ...(artigos.length > 0 ? [{ href: asset("/blog/"), rotulo: "Blog" }] : []),
   { href: asset("/sobre/"), rotulo: "Sobre" },
 ];

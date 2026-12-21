@@ -1,5 +1,5 @@
 ---
-title: "Aplicativo para exploração mineral e coleta geoquímica - TerraNode"
+title: "Aplicativo para exploração mineral e geoquímica - TerraNode"
 description: "Faça mapeamento geológico, coleta geoquímica e quarteamento com templates prontos, coleta offline criptografada e direitos minerários no mapa."
 setor: "Exploração mineral"
 h1: "Coleta de campo para exploração mineral e pesquisa geológica"

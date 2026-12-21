@@ -1,7 +1,9 @@
 ---
 // Data-driven so the same component serves the home page and any frontmatter-supplied
 // FAQ, and so FAQPage JSON-LD is emitted from one place wherever it is mounted.
-import { DIAS_DE_TESTE } from "../lib/cta";
+import { TESTE } from "../lib/planos";
+
+const limitesDoTeste = new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(TESTE.limites);
 
 export interface FaqItem { q: string; a: string; badge?: string }
 
@@ -17,7 +19,7 @@ interface Props {
 const defaultItems: FaqItem[] = [
   {
     q: "Como funciona o teste grátis?",
-    a: `Você cria a conta e usa o TerraNode por ${DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada. Durante o teste, a exportação de coletas e os relatórios ficam de fora, e o armazenamento é de 5 GB.`,
+    a: `Você cria a conta e usa o TerraNode por ${TESTE.dias} dias com os recursos do plano ${TESTE.nomeDoPlano}, sem pagar nada. Durante o teste: ${limitesDoTeste}.`,
     badge: "Mais perguntada",
   },
   {

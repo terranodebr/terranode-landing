@@ -17,6 +17,7 @@ import CtaCadastro from "../components/home/CtaCadastro.astro";
 import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
 import { asset } from "../lib/asset";
 import { getRecursos } from "../lib/recursos";
+import { faqHome as faq } from "../lib/home";
 import { getSolucoes, palcosSetor } from "../lib/solucoes";
 import { numeros } from "../lib/numeros";
 import segRealista from "../assets/seguranca-realista.webp";
@@ -174,29 +175,6 @@ const casos = [
   },
 ];
 
-const faq = [
-  {
-    // Trial terms: TESTE in lib/planos.ts (/precos/).
-    q: "Como funciona o teste grátis?",
-    a: `Você cria a conta e usa o TerraNode por ${DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada. Durante o teste, a exportação de coletas e os relatórios ficam de fora, e o armazenamento é de 5 GB.`,
-  },
-  {
-    q: "O que preciso para começar?",
-    a: "Um navegador para o painel web e celulares Android para a equipe de campo. Depois de criar a conta, você publica o primeiro formulário e a equipe já pode coletar, com ou sem sinal.",
-  },
-  {
-    q: "Funciona mesmo sem nenhum sinal?",
-    a: "Sim. O aplicativo guarda formulários, fotos, áudios e geometrias no dispositivo, criptografados, e sincroniza tudo automaticamente quando a conexão volta.",
-  },
-  {
-    q: "O TerraNode funciona com o meu ArcGIS?",
-    a: "Sim. Conecte o ArcGIS Online ou Enterprise da sua organização por OAuth ou chave de API e escolha as camadas, tabelas e Image Services que vão para o catálogo, com a simbologia. O TerraNode só lê do portal: nada é alterado no seu ArcGIS.",
-  },
-  {
-    q: "Meus dados de campo ficam com quem?",
-    a: "Com você. Os dados pertencem à sua organização e podem ser exportados a qualquer momento nos formatos abertos usuais de GIS. Os arquivos coletados offline ficam criptografados no aparelho e continuam criptografados no servidor.",
-  },
-];
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -402,7 +380,8 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       <div class="tn-rec-head tn-rec-publicos__head" data-anim-bloco>
         <span class="tn-rec-pilula" data-anim="up">FEITO NO BRASIL</span>
         <h2 class="tn-rec-h2" data-anim="words">Seus dados de campo ficam com você</h2>
-        <p class="tn-rec-lead" data-anim="blur">Os dados pertencem à sua organização e podem ser exportados a qualquer momento nos formatos abertos usuais de GIS. O que é coletado offline fica criptografado nas duas pontas: no aparelho e no servidor.</p>
+        <p class="tn-rec-lead" data-anim="blur">Os dados pertencem à sua organização e podem ser exportados a qualquer momento* nos formatos abertos usuais de GIS. O que é coletado offline fica criptografado nas duas pontas: no aparelho e no servidor.</p>
+        <p class="tn-nota-asterisco" data-anim="blur">*Nos planos que incluem exportação. <a href={asset("/precos/#comparar")} data-mp-cta="seguranca_precos_exportacao">Veja o que cada plano exporta</a>.</p>
         <div class="tn-rec-publicos__pilulas" data-anim-group="pop">
           <span>Data residency no Brasil</span>
           <span>LGPD por arquitetura</span>

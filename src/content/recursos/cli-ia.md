@@ -1,5 +1,5 @@
 ---
-title: "Integre agentes de IA ao TerraNode pela linha de comando · TerraNode"
+title: "CLI e IA: agentes de IA na linha de comando · TerraNode"
 description: "Peça em português e deixe um agente de IA no terminal criar catálogos, enviar arquivos, convidar a equipe e gerar chaves de API pelo CLI tn do TerraNode."
 recurso: "CLI e IA"
 h1: "Peça em português. O agente de IA faz pelo terminal."

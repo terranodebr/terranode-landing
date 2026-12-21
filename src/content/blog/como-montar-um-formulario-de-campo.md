@@ -1,5 +1,5 @@
 ---
-title: "Como montar um formulário de campo que valida na hora · TerraNode"
+title: "Como montar um formulário de campo que valida · TerraNode"
 description: "Monte um formulário de coleta com campos que conferem CPF, limites e fotos no celular, e com perguntas que só aparecem quando fazem sentido."
 h1: "O formulário que só pergunta o necessário"
 subtitulo: "Da ficha de papel a um formulário que confere a resposta no campo e esconde as perguntas que não se aplicam."

@@ -1,5 +1,5 @@
 ---
-title: "Catálogo de mapas para projetos de campo · TerraNode"
+title: "Catálogos de mapas para projetos de campo · TerraNode"
 description: "Importe shapefiles, GeoPackages, imagens e planilhas, ou sincronize do ArcGIS. Estilize vetores e rasters uma vez e todo projeto de campo recebe o mesmo mapa."
 recurso: "Catálogos"
 h1: "Seus dados prontos para qualquer projeto."

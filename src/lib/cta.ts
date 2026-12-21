@@ -1,3 +1,5 @@
+import { TESTE } from "./planos";
+
 /**
  * Sign-up page of the app, where every CTA on the site leads. The route is the
  * app's /cadastro (terranode-backend, frontend/app). The production host is inferred from
@@ -31,5 +33,5 @@ export function linkCadastro(origem: OrigemBlog | undefined, content: PosicaoCta
   return `${CADASTRO}?${utm}`;
 }
 
-/** Length of the free trial. Keep in step with TESTE.dias in lib/planos.ts (/precos/). */
-export const DIAS_DE_TESTE = 21;
+/** Length of the free trial, from TESTE in lib/planos.ts (/precos/). */
+export const DIAS_DE_TESTE = TESTE.dias;
