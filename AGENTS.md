@@ -28,14 +28,14 @@ As vantagens são as que a home promete a um early tester. Não prometa no cart�
 
 ### Todo CTA do blog leva UTMs
 
-Escreva o link da lista de espera sem parâmetros no Markdown. O build acrescenta os UTMs em todos os links para a lista de espera das páginas do blog, inclusive os do cabeçalho e do rodapé. A função é `listaDeEspera()`, em `src/lib/cta.ts`.
+Escreva o link da lista de espera sem parâmetros no Markdown. O build acrescenta os UTMs em todos os links para a lista de espera das páginas do blog, inclusive os do rodapé. O cabeçalho não leva à lista de espera: tem "Entrar" e "Começar teste grátis", que vão para o app. A função é `listaDeEspera()`, em `src/lib/cta.ts`.
 
 | Parâmetro | Valor |
 | --- | --- |
 | `utm_source` | `blog` |
 | `utm_medium` | `artigo` em uma página de artigo, `indice` em `/blog/` |
 | `utm_campaign` | o slug do artigo, ou `indice` em `/blog/` |
-| `utm_content` | a posição do link: `corpo`, `convite`, `fechamento`, `cabecalho` ou `rodape` |
+| `utm_content` | a posição do link: `corpo`, `convite`, `fechamento` ou `rodape` |
 
 Exemplo, para o link no corpo de um artigo:
 

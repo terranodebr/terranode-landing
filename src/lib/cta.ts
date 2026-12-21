@@ -10,7 +10,7 @@ export interface OrigemBlog {
 }
 
 /** Where on the page the link sits. */
-export type PosicaoCta = "corpo" | "convite" | "fechamento" | "cabecalho" | "rodape";
+export type PosicaoCta = "corpo" | "convite" | "fechamento" | "rodape";
 
 /** The waitlist URL, tagged when the link is on a blog page and bare everywhere else. */
 export function listaDeEspera(origem: OrigemBlog | undefined, content: PosicaoCta): string {
@@ -30,6 +30,9 @@ export function listaDeEspera(origem: OrigemBlog | undefined, content: PosicaoCt
  * QA's (app.qa.terranode.com.br): confirm it before launch.
  */
 export const CADASTRO = "https://app.terranode.com.br/cadastro";
+
+/** Login of the app: its root route shows the login page and sends a signed-in user on to /home. Same inferred host. */
+export const ENTRAR = "https://app.terranode.com.br/";
 
 /** Length of the free trial. Keep in step with TESTE.dias in lib/planos.ts (/precos/). */
 export const DIAS_DE_TESTE = 21;

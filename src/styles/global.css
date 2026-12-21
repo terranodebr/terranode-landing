@@ -168,6 +168,12 @@ a:hover { color: var(--tn-accent); }
 @media (prefers-reduced-motion: reduce) { .tn-nav-menu__lista, .tn-nav-menu.is-aberto .tn-nav-menu__lista { transition: none; transform: none; } .tn-nav-menu__painel { transition: none; } }
 .tn-header__actions { display: flex; align-items: center; gap: 12px; }
 .tn-header__cta { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: var(--tn-ink); background: #fff; border-radius: 8px; padding: 10px 18px; }
+.tn-header__cta-curto { display: none; }
+/* Login: a quiet outline beside the solid trial button. */
+.tn-header__entrar { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: #fff; border: 1px solid var(--tn-on-dark-16); border-radius: 8px; padding: 9px 16px; transition: border-color 0.15s, background 0.15s; }
+.tn-header__entrar:hover { color: #fff; border-color: var(--tn-on-dark-55); background: var(--tn-on-dark-8); }
+/* Mid widths: the short trial label, so the bar holds one row for longer. */
+@media (max-width: 1100px) { .tn-header__cta-longo { display: none; } .tn-header__cta-curto { display: inline; } }
 
 /* Phone menu (Header.astro): a button beside the CTA opens a panel under the header with
    the same links. Desktop never shows either. */
@@ -180,6 +186,8 @@ a:hover { color: var(--tn-accent); }
   .tn-header { position: relative; flex-wrap: nowrap; }
   .tn-header__actions { gap: 8px; }
   .tn-header__cta { padding: 10px 14px; white-space: nowrap; }
+  .tn-header__cta-longo, .tn-header__entrar { display: none; }
+  .tn-header__cta-curto { display: inline; }
   .tn-header__menu { display: inline-flex; }
   .tn-menu-movel { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 60; padding-top: 8px; visibility: hidden; pointer-events: none; transition: visibility 0s linear 130ms; }
   .is-menu-aberto .tn-menu-movel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
@@ -193,6 +201,11 @@ a:hover { color: var(--tn-accent); }
   .tn-menu-movel__recurso { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #fff; }
   a.tn-menu-movel__recurso:hover, a.tn-menu-movel__recurso:active { background: var(--menu-hover); color: #fff; }
   .tn-menu-movel__recurso--breve .tn-nav-menu__nome { color: var(--tn-on-dark-75); }
+  .tn-menu-movel__acoes { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--menu-borda); }
+  .tn-menu-movel__entrar, .tn-menu-movel__teste { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; text-align: center; }
+  .tn-menu-movel__entrar { color: #fff; border: 1px solid var(--menu-borda); }
+  .tn-menu-movel__entrar:hover { color: #fff; background: var(--menu-hover); }
+  .tn-menu-movel__teste, .tn-menu-movel__teste:hover { color: var(--tn-ink); background: #fff; }
   /* The home's floating header already sits inside the page gutter. */
   .tn-home .tn-menu-movel__lista { margin: 0; }
 }
