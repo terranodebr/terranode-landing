@@ -15,6 +15,7 @@ import PorQueTerraNode from "../components/home/PorQueTerraNode.astro";
 import ArcGIS from "../components/home/ArcGIS.astro";
 import { asset } from "../lib/asset";
 import { getRecursos } from "../lib/recursos";
+import { faqHome as faq } from "../lib/home";
 import { getSolucoes, palcosSetor } from "../lib/solucoes";
 import { numeros } from "../lib/numeros";
 import campoMarca from "../assets/campo-marca.webp";
@@ -32,7 +33,7 @@ import ucMineracao from "../assets/uc-mineracao.webp";
 
 const title = "TerraNode · Coleta GIS offline integrada ao ArcGIS";
 const description =
-  "Coleta de dados geoespaciais em campo, 100% offline e integrada ao ArcGIS Online e Enterprise. Arquivos criptografados no aparelho e no servidor, dados no Brasil e LGPD por arquitetura.";
+  "Coleta de dados geoespaciais em campo, 100% offline e integrada ao ArcGIS Online e Enterprise, com criptografia no aparelho e no servidor e dados no Brasil.";
 
 const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
 
@@ -174,28 +175,6 @@ const casos = [
   },
 ];
 
-const faq = [
-  {
-    q: "Quando o TerraNode será lançado?",
-    a: "Estamos em beta fechado com equipes de campo selecionadas. O lançamento público está previsto para os próximos meses, e quem está na lista é avisado primeiro.",
-  },
-  {
-    q: "O que um early tester recebe?",
-    a: "Acesso antecipado para sua equipe, onboarding acompanhado e um canal direto com o time do produto. Em troca, pedimos feedback das campanhas reais de campo.",
-  },
-  {
-    q: "Funciona mesmo sem nenhum sinal?",
-    a: "Sim. O aplicativo guarda formulários, fotos, áudios e geometrias no dispositivo, criptografados, e sincroniza tudo automaticamente quando a conexão volta.",
-  },
-  {
-    q: "O TerraNode funciona com o meu ArcGIS?",
-    a: "Sim. Conecte o ArcGIS Online ou Enterprise da sua organização por OAuth ou chave de API e escolha as camadas, tabelas e Image Services que vão para o catálogo, com a simbologia. O TerraNode só lê do portal: nada é alterado no seu ArcGIS.",
-  },
-  {
-    q: "Meus dados de campo ficam com quem?",
-    a: "Com você. Os dados pertencem à sua organização e podem ser exportados a qualquer momento* nos formatos abertos usuais de GIS. Os arquivos coletados offline ficam criptografados no aparelho e continuam criptografados no servidor. *Nos planos que incluem exportação: a página de preços mostra o que cada plano exporta.",
-  },
-];
 const faqLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -256,7 +235,7 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         <ul class="tn-home-provas" data-anim-group="up">
           <li><strong>100%</strong> offline</li>
           <li><strong>±3 cm</strong> com GNSS externo</li>
-          <li><strong>iOS · Android</strong> nativos</li>
+          <li><strong>Android</strong> nativo</li>
           <li><strong>ArcGIS</strong> Online e Enterprise</li>
         </ul>
       </div>
@@ -340,14 +319,14 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         <div class="tn-home-video__texto">
           <span class="tn-rec-pilula">APLICATIVO NATIVO</span>
           <h2 class="tn-rec-h2">Feito para durar o dia inteiro no campo</h2>
-          <p class="tn-rec-lead">O TerraNode é um app nativo para iOS e Android, não um site dentro de um navegador. Veja a coleta acontecendo em condição real, com sol na tela e sem sinal.</p>
+          <p class="tn-rec-lead">O TerraNode é um app nativo para Android, não um site dentro de um navegador. Veja a coleta acontecendo em condição real, com sol na tela e sem sinal.</p>
           {aplicativo && (
             <a href={asset("/recursos/aplicativo/")} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="home_app_aplicativo">Ver o aplicativo</a>
           )}
         </div>
         <div class="tn-home-video__meta">
           <span class="tn-rec-palco__status"><span class="tn-rec-palco__dot"></span>Coleta real · sem cortes</span>
-          <span class="tn-rec-palco__status">iOS · Android</span>
+          <span class="tn-rec-palco__status">Android</span>
         </div>
       </div>
     </section>

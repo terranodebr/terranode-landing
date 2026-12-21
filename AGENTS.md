@@ -1,0 +1,74 @@
+# AGENTS.md
+
+Regras para quem escreve ou altera este site, pessoa ou agente. O `README.md` explica como rodar o projeto.
+
+## Blog
+
+Os artigos ficam em `src/content/blog/`, um arquivo Markdown por artigo. O layout é `src/layouts/Artigo.astro`.
+
+### Todo artigo tem um CTA
+
+Nenhum artigo é publicado sem um CTA para a lista de espera. O layout garante um, o cartão "Entrar na lista de espera" no fim de cada artigo. Não remova esse cartão.
+
+O corpo pode ter outros CTAs, onde fizerem sentido para o texto. O link é `https://form.typeform.com/to/ZVQYTFV5`. A citação do beta que alguns artigos trazem depois da introdução é um exemplo, e não é obrigatória.
+
+### O convite no meio do artigo
+
+Para um CTA mais forte no corpo, escreva `<!-- lista-de-espera -->` numa linha própria, no ponto do texto em que o leitor está mais convencido, em geral logo depois da seção que mostra o produto. O layout troca a marca por um cartão escuro com a tela do app, as vantagens de quem entra como early tester e o botão para a lista de espera. O componente é `src/components/blog/Convite.astro`.
+
+Use uma marca só por artigo. O título e o texto do cartão têm um padrão, e cada artigo pode trocar os dois no frontmatter:
+
+```yaml
+convite:
+  titulo: "Sua próxima campanha com o dado no Brasil e criptografado desde o celular"
+  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. ..."
+```
+
+As vantagens são as que a home promete a um early tester. Não prometa no cartão o que o produto ainda não entrega.
+
+### Todo CTA do blog leva UTMs
+
+Escreva o link da lista de espera sem parâmetros no Markdown. O build acrescenta os UTMs em todos os links para a lista de espera das páginas do blog, inclusive os do cabeçalho e do rodapé. A função é `listaDeEspera()`, em `src/lib/cta.ts`.
+
+| Parâmetro | Valor |
+| --- | --- |
+| `utm_source` | `blog` |
+| `utm_medium` | `artigo` em uma página de artigo, `indice` em `/blog/` |
+| `utm_campaign` | o slug do artigo, ou `indice` em `/blog/` |
+| `utm_content` | a posição do link: `corpo`, `convite`, `fechamento`, `cabecalho` ou `rodape` |
+
+Exemplo, para o link no corpo de um artigo:
+
+```
+https://form.typeform.com/to/ZVQYTFV5?utm_source=blog&utm_medium=artigo&utm_campaign=como-revisar-coletas-de-campo&utm_content=corpo
+```
+
+Ao criar um CTA novo em uma página do blog, use `listaDeEspera()` com uma posição nova em `PosicaoCta`, e acrescente a posição à tabela acima. Não escreva UTMs à mão.
+
+## Título e meta description
+
+Toda página publicada tem `title` e `description` próprios. Nas coleções de `src/content/`, os dois ficam no frontmatter. Nas páginas de `src/pages/`, ficam nas constantes passadas ao `Base`. O `Base` (`src/layouts/Base.astro`) escreve os dois no `<title>`, no `<meta name="description">` e nas tags `og:` e `twitter:`.
+
+### O título leva as palavras do endereço
+
+O `<title>` contém as palavras do fim do endereço da página, sem contar acentos e no mesmo número. `/solucoes/telecom/` pede "telecom" no título, e `/recursos/catalogos/` pede "Catálogos", no plural. Palavras curtas como "de", "do" e "ao" podem ficar de fora. O H1 não conta, porque auditorias como a do Ubersuggest comparam o endereço só com o `<title>`.
+
+O título continua escrito para busca. Mantenha a frase que a página quer ranquear e acrescente a palavra do endereço, como em "Aplicativo de telecom para vistoria de sites - TerraNode".
+
+### O título tem de 30 a 60 caracteres
+
+Contando o " · TerraNode" ou " - TerraNode" do fim. Acima de 60, o Google corta o título no resultado e o Ubersuggest marca como longo; abaixo de 30, marca como curto. Quando a frase não cabe, encurte a frase, não a palavra do endereço. O sufixo pode sair quando o título já traz "TerraNode" ou quando não há espaço, como em "Integrações com ArcGIS, Google Sheets e Survey123".
+
+Não troque o endereço de uma página publicada para cumprir essa regra. O GitHub Pages não faz redirecionamento, e a troca quebra links e perde o histórico da página na busca. Mude o título.
+
+### A descrição
+
+A descrição tem até 160 caracteres e diz o que a pessoa encontra ou consegue fazer na página, com a palavra principal do título. Cada página tem a sua: não copie a descrição de outra.
+
+## Texto fora dos links
+
+Toda página publicada tem pelo menos 300 palavras fora de links. Auditorias como a do Ubersuggest não contam o texto dentro de `<a>`, nem o do cabeçalho e do rodapé. Uma página de índice em que cada card é um link inteiro, como `/blog/` e `/solucoes/`, fica quase vazia para elas, por mais texto que os cards tenham.
+
+Numa página assim, escreva uma seção de texto corrido fora dos cards, que diga para quem é a página e o que ela reúne. `/blog/` e `/solucoes/` usam o layout da seção "O que nos move" de `/sobre/` (`tn-sobre-missao` e `tn-sobre-valores`). O texto segue as mesmas regras do resto do site: só fatos que o produto já entrega e que outras páginas publicadas já afirmam.
+
+Para conferir, rode `npm run build` e conte as palavras de `dist/<página>/index.html` depois de tirar `<header>`, `<footer>`, `<nav>`, `<script>`, `<style>` e todo `<a>…</a>`.
