@@ -8,7 +8,7 @@ import Header from "../components/Header.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
 import Convite from "../components/blog/Convite.astro";
 import { asset } from "../lib/asset";
-import { WAITLIST, listaDeEspera, type OrigemBlog } from "../lib/cta";
+import { CADASTRO, DIAS_DE_TESTE, linkCadastro, type OrigemBlog } from "../lib/cta";
 import {
   autorDe, categorias, dataPorExtenso, getArtigos, minutosDeLeitura, paginasRelacionadas,
   type Artigo,
@@ -24,11 +24,11 @@ const d = entry.data;
 
 const utm: OrigemBlog = { medium: "artigo", campaign: entry.id };
 
-// Authors write the bare waitlist link in the Markdown and it gets its UTMs here (AGENTS.md).
+// Authors write the bare sign-up link in the Markdown and it gets its UTMs here (AGENTS.md).
 const prosa = ajustarLinks(await Astro.slots.render("default"))
-  .replaceAll(`href="${WAITLIST}"`, `href="${listaDeEspera(utm, "corpo").replaceAll("&", "&amp;")}"`);
-// The waitlist invitation goes where the author wrote <!-- lista-de-espera -->, once at most.
-const MARCA_CONVITE = "<!-- lista-de-espera -->";
+  .replaceAll(`href="${CADASTRO}"`, `href="${linkCadastro(utm, "corpo").replaceAll("&", "&amp;")}"`);
+// The free-trial invitation goes where the author wrote <!-- teste-gratis -->, once at most.
+const MARCA_CONVITE = "<!-- teste-gratis -->";
 const [prosaAntes, prosaDepois, ...sobra] = prosa.split(MARCA_CONVITE);
 if (sobra.length > 0) {
   throw new Error(`O artigo "${entry.id}" tem mais de um ${MARCA_CONVITE}. Use um só.`);
@@ -169,11 +169,11 @@ const passos = ["Baixe o projeto antes de sair", "Colete sem sinal", "Envie quan
     <section class="tn-rec-secao tn-rec-secao--curta">
       <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
-          <span class="tn-rec-cap__rotulo">LANÇAMENTO EM BREVE</span>
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {DIAS_DE_TESTE} DIAS</span>
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Leve sua próxima campanha de campo para o TerraNode</h2>
-          <p class="tn-rec-lead" data-anim="blur">Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.</p>
+          <p class="tn-rec-lead" data-anim="blur">Crie a conta e use o TerraNode por {DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada.</p>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={listaDeEspera(utm, "fechamento")} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="blog_artigo_fechamento">Entrar na lista de espera</a>
+            <a href={linkCadastro(utm, "fechamento")} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="blog_artigo_fechamento">Começar teste grátis</a>
           </div>
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">

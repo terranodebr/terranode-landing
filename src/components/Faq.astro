@@ -1,6 +1,8 @@
 ---
 // Data-driven so the same component serves the home page and any frontmatter-supplied
 // FAQ, and so FAQPage JSON-LD is emitted from one place wherever it is mounted.
+import { DIAS_DE_TESTE } from "../lib/cta";
+
 export interface FaqItem { q: string; a: string; badge?: string }
 
 interface Props {
@@ -14,13 +16,13 @@ interface Props {
 
 const defaultItems: FaqItem[] = [
   {
-    q: "Quando o TerraNode será lançado?",
-    a: "Estamos em beta fechado com equipes de campo selecionadas. O lançamento público está previsto para os próximos meses, e quem está na lista é avisado primeiro.",
+    q: "Como funciona o teste grátis?",
+    a: `Você cria a conta e usa o TerraNode por ${DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada. Durante o teste, a exportação de coletas e os relatórios ficam de fora, e o armazenamento é de 5 GB.`,
     badge: "Mais perguntada",
   },
   {
-    q: "O que um early tester recebe?",
-    a: "Acesso antecipado para sua equipe, onboarding acompanhado e um canal direto com o time do produto. Em troca, pedimos feedback das campanhas reais de campo.",
+    q: "O que preciso para começar?",
+    a: "Um navegador para o painel web e celulares Android para a equipe de campo. Depois de criar a conta, você publica o primeiro formulário e a equipe já pode coletar, com ou sem sinal.",
   },
   {
     q: "Funciona mesmo sem nenhum sinal?",
@@ -35,7 +37,7 @@ const defaultItems: FaqItem[] = [
 const {
   id = "faq",
   eyebrow = "PERGUNTAS FREQUENTES",
-  title = "Antes de entrar na lista",
+  title = "Antes de começar",
   items = defaultItems,
   tema = "claro",
 } = Astro.props;

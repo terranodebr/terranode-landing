@@ -92,7 +92,7 @@ faq:
 
 fechamento:
   titulo: "Suas camadas do ArcGIS em campo, sem licença por coletor."
-  texto: "Conecte o portal, gere o formulário a partir de uma camada e convide a equipe por e-mail. Entre na lista de espera e teste com um levantamento real da sua equipe."
+  texto: "Conecte o portal, gere o formulário a partir de uma camada e convide a equipe por e-mail. Comece o teste grátis com um levantamento real da sua equipe."
 
 fontes:
   - label: "ArcGIS Field Maps, página de compra"

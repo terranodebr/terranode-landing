@@ -7,7 +7,7 @@ import Base from "../../layouts/Base.astro";
 import Header from "../Header.astro";
 import Animacoes from "../recursos/Animacoes.astro";
 import { asset } from "../../lib/asset";
-import { listaDeEspera, type OrigemBlog } from "../../lib/cta";
+import { DIAS_DE_TESTE, linkCadastro, type OrigemBlog } from "../../lib/cta";
 import { categorias, dataPorExtenso, type Artigo } from "../../lib/blog";
 
 interface Props {
@@ -76,10 +76,10 @@ const presentes = Object.entries(categorias).filter(([id]) =>
     <section class="tn-rec-secao tn-rec-secao--curta">
       <div class="tn-rec-cta tn-blog-cta" data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
-          <span class="tn-rec-cap__rotulo">LANÇAMENTO EM BREVE</span>
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {DIAS_DE_TESTE} DIAS</span>
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Leve sua próxima campanha de campo para o TerraNode</h2>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={listaDeEspera(utm, "fechamento")} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="blog_indice_fechamento">Entrar na lista de espera</a>
+            <a href={linkCadastro(utm, "fechamento")} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="blog_indice_fechamento">Começar teste grátis</a>
           </div>
         </div>
       </div>

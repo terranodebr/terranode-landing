@@ -13,7 +13,6 @@ capa:
 recursos: [aplicativo, formularios]
 convite:
   titulo: "Sua próxima saída de campo sem depender de sinal"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 O sinal costuma acabar antes de a equipe chegar ao ponto. Em uma vistoria de linha de transmissão ou em um levantamento em área rural, o dia inteiro pode passar sem 4G. Se o trabalho depende de internet para abrir o mapa ou enviar o formulário, a equipe volta com metade do que foi buscar, ou com fotos soltas na galeria sem saber de qual ponto são.
@@ -22,7 +21,7 @@ O app do TerraNode guarda no celular tudo o que a coleta precisa e envia os dado
 
 Este guia acompanha um dia de campo da véspera até a volta. As telas são do app real, com um projeto de exemplo chamado Supressão Floripa. O guia parte de um projeto já criado. Se você ainda precisa colocar as camadas da equipe nele, comece por [como levar um Shapefile para o campo](/blog/como-levar-um-shapefile-para-o-campo/).
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Na véspera, com internet
 
@@ -99,7 +98,7 @@ Com tudo enviado, toque em **Encerrar**. A sessão fecha de vez. Você não cons
 
 Em qualquer dia, não desinstale o app com coletas pendentes. Desinstalar apaga o que ainda não subiu. Se o app [desconectar a sua conta](https://docs.terranode.com.br/app/enviar-dados/#o-aplicativo-foi-desconectado), entre de novo com a mesma conta, e os dados continuam no aparelho.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## Antes da próxima saída
 

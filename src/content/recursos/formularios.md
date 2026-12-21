@@ -96,7 +96,6 @@ complemento:
 
 fechamento:
   titulo: "Monte o formulário do seu levantamento."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Arraste treze tipos de campo e ajuste as regras de cada um."
     - "Gere os campos a partir de uma camada do catálogo."

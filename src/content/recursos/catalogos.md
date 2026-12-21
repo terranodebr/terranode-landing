@@ -79,7 +79,6 @@ complemento:
 
 fechamento:
   titulo: "Importe e estilize uma vez."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Importe shapefiles, GeoPackages e imagens, ou sincronize do ArcGIS."
     - "Estilize vetores e rasters uma vez, com prévia ao vivo ou pedindo em linguagem natural para a IA."

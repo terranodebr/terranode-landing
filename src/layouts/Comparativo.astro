@@ -8,6 +8,8 @@ import Header from "../components/Header.astro";
 import Faq from "../components/Faq.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
 import { asset } from "../lib/asset";
+import { CADASTRO } from "../lib/cta";
+import { EMPRESA } from "../lib/empresa";
 import { icone, passosTerranode } from "../lib/fluxo";
 import type { Comparativo } from "../lib/comparativos";
 import { palcosSetor } from "../lib/solucoes";
@@ -20,7 +22,6 @@ const { entry } = Astro.props;
 const d = entry.data;
 const palco = palcosSetor[d.setor];
 
-const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
 
 // Two-tone H1: "TerraNode" bright, "vs <concorrente>" muted.
 const corte = d.h1.indexOf(" vs ");
@@ -61,7 +62,7 @@ const volta = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" strok
         <p class="tn-rec-lead tn-rec-hero__lead">{d.subtitulo}</p>
         <div class="tn-rec-acoes" data-anim="up">
           <a href="#lado-a-lado" class="tn-rec-btn" data-mp-cta="comparativo_hero_tabela">Ver critério por critério</a>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="comparativo_hero_primary">Entrar na lista de espera</a>
+          <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="comparativo_hero_teste_gratis">Começar teste grátis</a>
         </div>
       </div>
 
@@ -204,7 +205,7 @@ const volta = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" strok
         {d.fontes.map((f, i) => (
           <>{i > 0 && " · "}<a href={f.url} target="_blank" rel="noopener nofollow">{f.label}</a></>
         ))}.
-        Preços e recursos de outras empresas mudam. Viu algo desatualizado? <a href={WAITLIST} target="_blank" rel="noopener">Avise o time</a>.
+        Preços e recursos de outras empresas mudam. Viu algo desatualizado? <a href={`mailto:${EMPRESA.email}`}>Avise o time</a>.
       </p>
     </section>
 
@@ -226,7 +227,7 @@ const volta = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" strok
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">{d.fechamento.titulo}</h2>
           <p class="tn-rec-lead" data-anim="blur">{d.fechamento.texto}</p>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="comparativo_fechamento_primary">Entrar na lista de espera</a>
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="comparativo_fechamento_teste_gratis">Começar teste grátis</a>
           </div>
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">

@@ -13,7 +13,6 @@ capa:
 recursos: [aplicativo, formularios]
 convite:
   titulo: "Saiba o que foi conferido antes de entregar os dados"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 Toda campanha de campo termina com alguém conferindo o que chegou, e sempre aparece alguma coisa: a foto do poste que saiu escura, o código de amostra repetido, o ponto que caiu do outro lado da rua.
@@ -22,7 +21,7 @@ Em muitas equipes, essa conferência acontece fora do sistema. Alguém abre uma 
 
 No TerraNode, a conferência faz parte do projeto. Cada coleta espera uma decisão, um revisor aprova ou rejeita com um comentário, e a decisão fica guardada junto da coleta.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Antes da campanha, ligue a regra
 
@@ -68,7 +67,7 @@ Quando a campanha termina, o gestor usa **Concluir projeto**. A janela avisa qua
 
 A exportação leva todas as coletas, qualquer que seja o estado. Cada uma sai com uma coluna que diz o estado da revisão, então quem recebe o arquivo consegue separar as validadas das outras.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## Para a próxima campanha
 

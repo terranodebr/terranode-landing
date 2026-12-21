@@ -13,14 +13,13 @@ capa:
   alt: "Janela Processando os arquivos sobre um catálogo, com o cartão Processando ao lado listando cada camada do .zip como Concluído, Na fila ou Processando"
 convite:
   titulo: "Envie a pasta como ela está e leve as camadas para o campo"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 Uma pasta de projeto raramente chega arrumada. A deste exemplo tem quatro Shapefiles do IBGE em uma subpasta, uma planilha com duas abas, uma imagem de satélite e um PDF de metadados. Antes de levar esse material para o campo, alguém precisa descobrir o que serve, conferir os sistemas de referência e fazer tudo aparecer no mesmo mapa.
 
 A pasta entra no TerraNode como um único `.zip` e termina como sete fontes de dados no catálogo: quatro camadas do IBGE, duas abas da planilha e um raster. No caminho, ele abre o pacote, encontra as camadas, procura coordenadas nas planilhas e prepara cada fonte separadamente.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## O TerraNode abre a pasta inteira
 
@@ -66,7 +65,7 @@ Nos Shapefiles, os acentos dentro dos dados dependem da codificação do texto, 
 
 O GeoTIFF segue outro caminho. Ele fica guardado como Cloud Optimized GeoTIFF, sem perda de qualidade, em um formato que o mapa carrega por partes. As estatísticas de cada banda saem do arquivo inteiro, e não de uma amostra. Na primeira abertura, uma imagem RGB aparece em cor verdadeira, enquanto um raster de elevação recebe uma rampa entre o mínimo e o máximo.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## Três decisões continuam com quem envia
 

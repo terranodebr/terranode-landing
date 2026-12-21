@@ -85,7 +85,7 @@ faq:
 
 fechamento:
   titulo: "Coleta com revisão, em português."
-  texto: "Para quem tem o campo no centro do trabalho: formulário, coleta offline e revisão ponto a ponto. Entre na lista de espera e fale direto com quem constrói o produto."
+  texto: "Para quem tem o campo no centro do trabalho: formulário, coleta offline e revisão ponto a ponto. Comece o teste grátis de 21 dias com a sua equipe."
 
 fontes:
   - label: "Felt, preços"

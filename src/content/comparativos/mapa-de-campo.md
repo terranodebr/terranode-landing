@@ -42,7 +42,7 @@ tabela:
     terranode: "CSV, GeoJSON, Shapefile"
     concorrente: "Não detalhado"
   - criterio: "Disponibilidade"
-    terranode: "Beta fechado"
+    terranode: "Disponível, com teste grátis de 21 dias"
     concorrente: "Disponível, com teste grátis"
 
 fluxo:
@@ -75,7 +75,7 @@ diferencas:
 
 ondeMelhor:
   titulo: "Onde o Mapa de Campo vai melhor"
-  texto: "O Mapa de Campo já está disponível, com teste sem cartão de crédito e preço por pessoa. Tem dashboards com indicadores e gráficos para acompanhar a operação em tela cheia. Se sua equipe precisa começar esta semana, ele resolve."
+  texto: "O Mapa de Campo tem teste sem cartão de crédito e preço por pessoa. Tem dashboards com indicadores e gráficos para acompanhar a operação em tela cheia, que o TerraNode ainda não oferece."
 
 faq:
   - q: "O TerraNode é uma alternativa ao Mapa de Campo?"
@@ -88,7 +88,7 @@ faq:
 
 fechamento:
   titulo: "Seu próximo levantamento, validado ponto a ponto."
-  texto: "Se a sua equipe já coleta offline, o próximo passo é garantir que só dado revisado saia do projeto. Entre na lista de espera e monte o primeiro formulário com o nosso time."
+  texto: "Se a sua equipe já coleta offline, o próximo passo é garantir que só dado revisado saia do projeto. Comece o teste grátis e monte o primeiro formulário com a sua equipe."
 
 fontes:
   - label: "Mapa de Campo, site oficial"
