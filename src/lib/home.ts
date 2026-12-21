@@ -19,6 +19,6 @@ export const faqHome = [
   },
   {
     q: "Meus dados de campo ficam com quem?",
-    a: "Com você. Os dados pertencem à sua organização e podem ser exportados a qualquer momento nos formatos abertos usuais de GIS. Os arquivos coletados offline ficam criptografados no aparelho e continuam criptografados no servidor.",
+    a: "Com você. Os dados pertencem à sua organização e podem ser exportados a qualquer momento* nos formatos abertos usuais de GIS. Os arquivos coletados offline ficam criptografados no aparelho e continuam criptografados no servidor. *Nos planos que incluem exportação: a página de preços mostra o que cada plano exporta.",
   },
 ];
