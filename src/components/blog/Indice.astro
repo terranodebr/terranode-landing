@@ -27,7 +27,7 @@ const presentes = Object.entries(categorias).filter(([id]) =>
   artigos.some((a) => a.data.categoria === id),
 );
 ---
-<Base title={title} description={description} rodapeTopo="#0C1312" utm={utm}>
+<Base title={title} description={description} rodapeTopo="#0C1312">
   <Fragment slot="head">
     <link rel="alternate" type="application/rss+xml" title="Blog do TerraNode" href={asset("/blog/rss.xml")}>
   </Fragment>
