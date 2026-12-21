@@ -6,9 +6,9 @@ em https://terranode.com.br.
 O site é **estático**: não existe servidor, banco de dados nem API em produção.
 Todo o HTML é gerado no momento do build e publicado no branch `gh-pages`.
 
-O build faz uma única chamada de rede. A página `/precos/` lê os planos em
-`https://api.terranode.com.br/api/v1/pricing`, a mesma API que o aplicativo usa
-para cobrar. Veja [Página de preços](#página-de-preços).
+A única página que depende de uma API é `/precos/`. Quando alguém a abre, o
+navegador busca os planos em `https://api.terranode.com.br/api/v1/pricing`, a
+mesma API que o aplicativo usa para cobrar. Veja [Página de preços](#página-de-preços).
 
 ---
 
@@ -45,7 +45,6 @@ Para parar, `Ctrl+C` no terminal.
 | `npm run dev` | Sobe o servidor de desenvolvimento em http://localhost:4321 |
 | `npm run build` | Gera o site estático em `dist/` |
 | `npm run preview` | Serve o conteúdo de `dist/` para conferir o build final |
-| `npm run precos` | Atualiza `src/data/precos.json` com os planos de produção |
 
 > `npm run dev` é o que você usa no dia a dia. `npm run build` só é necessário
 > para conferir como o site fica em produção — o deploy roda sozinho no CI.
@@ -192,30 +191,41 @@ O texto começa com um parágrafo, e as seções usam `##`.
 
 ## Página de preços
 
-Os preços, o que cada plano inclui e os adicionais de `/precos/` vêm da API de
-produção, lidos a cada build. Ninguém digita preço neste repositório. Quando um
-plano muda no aplicativo, a página muda no deploy seguinte. Se o site precisa
-refletir a mudança no mesmo dia, rode o workflow `Deploy` à mão em Actions.
+Ninguém digita preço neste repositório. Quando a pessoa abre `/precos/`, o
+navegador faz um request à API de produção e monta com a resposta a
+calculadora, os cartões dos planos, a tabela, os pacotes extras e parte das
+perguntas. Um plano alterado no aplicativo aparece no site em até 5 minutos,
+que é o tempo de cache da API. Não precisa de deploy.
 
 | Arquivo | O que tem |
 | --- | --- |
-| `src/lib/precos-api.ts` | A leitura da API, com três tentativas |
+| `src/pages/precos.astro` | A página e o esqueleto que aparece enquanto a API não responde |
+| `src/lib/precos-pagina.ts` | O request e o HTML montado no navegador |
 | `src/lib/planos.ts` | O texto da página: nomes das linhas da tabela, links, resumo de cada plano, suporte, teste grátis e implementação |
-| `src/lib/precos-calculo.ts` | A conta da calculadora, usada no build e no navegador |
-| `src/data/precos.json` | Cópia da resposta da API |
+| `src/lib/precos-calculo.ts` | A conta da calculadora |
+| `src/lib/precos-perguntas.ts` | As perguntas frequentes |
 
-Sem resposta da API, `npm run dev`, `npm run build` e os previews de PR usam a
-cópia e avisam no terminal. O deploy não usa a cópia. Ele falha, e o site que
-está no ar continua como estava. Rode o deploy de novo quando a API voltar.
+O HTML publicado não tem preço. No lugar de cada bloco que depende da API vai
+um esqueleto com o mesmo formato, para a resposta entrar sem empurrar o resto
+da página. As barras do esqueleto têm o tamanho aproximado do texto que
+substituem. Se o conteúdo de um bloco mudar muito de tamanho, ajuste as medidas
+no começo de `src/pages/precos.astro`.
 
-Para apontar o build para outro ambiente, defina `PRECOS_URL`:
+Se a API não responde, a página troca o esqueleto por um aviso com o botão
+"Tentar de novo" e esconde a tabela. O 404 e o 429 da API chegam sem
+cabeçalho de CORS, então o navegador trata os dois como falha de rede e a
+página mostra o mesmo aviso.
+
+Para testar contra outro ambiente, defina `PUBLIC_PRECOS_URL` antes de subir o
+servidor:
 
 ```bash
-PRECOS_URL=https://api.qa.terranode.com.br/api/v1/pricing npm run dev
+PUBLIC_PRECOS_URL=https://api.qa.terranode.com.br/api/v1/pricing npm run dev
 ```
 
-O build avisa no terminal, com o prefixo `[precos]`, quando a API traz um
-recurso de plano ou um adicional que a página ainda não mostra.
+Em `npm run dev`, o console do navegador avisa, com o prefixo `[precos]`,
+quando a API traz um recurso de plano ou um adicional que a página ainda não
+mostra.
 
 ## Publicação
 

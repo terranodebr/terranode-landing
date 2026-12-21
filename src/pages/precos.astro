@@ -1,127 +1,34 @@
 ---
 // /precos/: the plans and what each one costs, light like the home page. The page's main
 // device is a calculator: pick the billing, the collectors and the add-ons, and every card
-// shows its total. Without JavaScript the calculator stays hidden and the cards show each
-// plan's base price. Prices and plan features come from the app's pricing API, read at
-// build time (src/lib/planos.ts).
+// shows its total.
+//
+// No price is written here. When the page opens, the browser asks the app's pricing API
+// for the plans and writes the calculator, the cards, the table, the add-on cards and the
+// questions from the answer (src/lib/precos-pagina.ts). What this file renders in their
+// place is a placeholder with the same shape, so the answer fills it in without moving the
+// rest of the page.
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
-import { COMPARACAO, IMPLEMENTACAO, INTEGRACOES, MESES_GRATIS, PACOTES, PLANOS, TESTE, type Plano } from "../lib/planos";
-import { EXTRAS_CALCULADORA, brl, mensalNoAnual, rotuloAnual, rotuloColetores, total } from "../lib/precos-calculo";
+import { ESQUELETO, IMPLEMENTACAO, TESTE } from "../lib/planos";
+import { EXTRAS_CALCULADORA, brl } from "../lib/precos-calculo";
+import { htmlPerguntas } from "../lib/precos-pagina";
+import { perguntas, perguntasLd } from "../lib/precos-perguntas";
 import { WAITLIST } from "../lib/cta";
 import { asset } from "../lib/asset";
 import campoMarca from "../assets/campo-marca.webp";
 
-const lista = (itens: string[]) => new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(itens);
-/** Prices in running text that leaves the page (meta tags) take an ordinary space. */
-const semNbsp = (texto: string) => texto.replaceAll("\u00a0", " ");
-
-const maisBarato = Math.min(...PLANOS.map((p) => p.mensal));
 const title = "Preços e planos para coleta em campo · TerraNode";
-const description = semNbsp(
-  `Preços do TerraNode em reais, a partir de ${brl(maisBarato)} por mês. Compare os planos ${lista(PLANOS.map((p) => p.nome))} e calcule o valor para a sua equipe.`,
-);
+const description =
+  "Preços do TerraNode em reais. Compare os planos Essencial, Profissional e Corporativo e calcule o valor para a sua equipe, com teste grátis de 21 dias.";
 
-// The calculator's starting point and the collectors slider's range. The number field goes past it.
-const incluidos = PLANOS.flatMap((p) => p.coletores ?? []);
-const EQUIPE_INICIAL = Math.min(...incluidos, 5);
-const COLETORES_FAIXA = { min: EQUIPE_INICIAL, max: 50 };
-
-const planoDoTeste = PLANOS.find((p) => p.id === TESTE.plano);
-const limitesDoTeste = lista(TESTE.limites);
+const limitesDoTeste = new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(TESTE.limites);
 const { valorHora, minimoHoras } = IMPLEMENTACAO;
-const editoresLivres = PLANOS.every((p) => p.recursos.editor_seats === null);
-const projetosLivres = PLANOS.every((p) => p.recursos.active_projects === null);
-const temAnualMaisBarato = PLANOS.some((p) => p.anual < p.mensal * 12);
 
-/** What a card shows before the calculator runs: the plan alone, for the team it includes. */
-const base = (p: Plano) => total(p, EQUIPE_INICIAL)!;
-
-// The answers below are written from the same numbers as the cards, so they can't disagree.
-const comColetorExtra = PLANOS.filter((p) => p.coletorExtra && p.coletores !== null);
-const exemplo = comColetorExtra[0];
-const equipeDoExemplo = exemplo ? exemplo.coletores! + 3 : 0;
-const integracoes = PLANOS.map((p, i) => {
-  const novas = INTEGRACOES[i];
-  const jaTinha = INTEGRACOES.slice(0, i).some((l) => l.length);
-  if (!novas.length) return jaTinha ? "" : `O ${p.nome} não tem integrações.`;
-  return `O ${p.nome} ${jaTinha ? "acrescenta" : "conecta"} ${lista(novas)}.`;
-}).filter(Boolean).join(" ");
-const comPacoteCriptografado = PLANOS.filter((p) => p.recursos.field_encryption === true);
-const pacoteDe = (recurso: string) => PACOTES.find((k) => k.recurso === recurso);
-const armazenamento = pacoteDe("disk_space_gb");
-const creditos = pacoteDe("ai_credits");
-const cadaUm = (mensal: number | null) => (mensal === null ? "" : `, por ${brl(mensal)} por mês cada`);
-
-const faq = [
-  {
-    q: "Já posso contratar?",
-    a: "Ainda não. O TerraNode está em pré-lançamento, e quem está na lista de espera é avisado primeiro quando a contratação abrir.",
-  },
-  {
-    q: "Quem entra na conta do preço?",
-    a:
-      `Só os coletores, as pessoas que registram dados em campo pelo aplicativo.${editoresLivres ? " Gestores e editores não entram na conta." : ""} Cada plano já inclui um número de coletores no valor mensal. Uma equipe menor paga o mesmo valor.` +
-      (exemplo
-        ? ` Acima disso, cada coletor extra custa ${lista(comColetorExtra.map((p, i) => `${brl(p.coletorExtra!.mensal)}${i === 0 ? " por mês" : ""} no ${p.nome}`))}. Com ${equipeDoExemplo} coletores no ${exemplo.nome}, são ${brl(total(exemplo, equipeDoExemplo)!.mensal)} por mês.`
-        : ""),
-  },
-  {
-    q: `O que o teste grátis de ${TESTE.dias} dias inclui?`,
-    a: `${planoDoTeste ? `Os recursos do plano ${planoDoTeste.nome}` : "Os recursos do produto"}, com três limites: não exporta coletas, não gera relatórios e tem 5 GB de armazenamento.`,
-  },
-  {
-    q: "Quais planos têm integrações?",
-    a: `${integracoes} Para outros sistemas, a implementação customizada custa ${brl(valorHora)} por hora, com mínimo de ${minimoHoras} horas.`,
-  },
-  ...(comPacoteCriptografado.length && comPacoteCriptografado.length < PLANOS.length
-    ? [{
-        q: `A criptografia só existe no ${comPacoteCriptografado[0].nome}?`,
-        a: `Não. Em todos os planos, as coletas ficam criptografadas no aparelho, na transmissão e no servidor. O ${comPacoteCriptografado[0].nome} acrescenta a opção de criptografar também o pacote offline do projeto no aparelho, com mapas e camadas.`,
-      }]
-    : []),
-  ...(temAnualMaisBarato
-    ? [{
-        q: "Tem desconto no pagamento anual?",
-        a: MESES_GRATIS
-          ? `Sim. No pagamento anual, você paga ${12 - MESES_GRATIS} meses e usa 12. O desconto vale para a conta inteira: plano, coletores extras e pacotes extras.`
-          : "Sim. Escolha o pagamento anual na calculadora, no início da página, para ver quanto cada plano custa por ano.",
-      }]
-    : []),
-  ...(armazenamento
-    ? [{
-        q: "Posso comprar mais armazenamento?",
-        a: `Sim, em pacotes de ${armazenamento.tamanho} GB${cadaUm(armazenamento.mensal)}. A calculadora no início da página soma os pacotes ao valor do plano.`,
-      }]
-    : []),
-  ...(creditos
-    ? [{
-        q: "Posso comprar mais créditos de IA?",
-        a: `Sim, em pacotes de ${creditos.tamanho} créditos por mês${cadaUm(creditos.mensal)}. A calculadora também soma esses pacotes.`,
-      }]
-    : []),
-];
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
-const ofertasLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: "TerraNode",
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Android, iOS, Web",
-  offers: PLANOS.map((p) => ({
-    "@type": "Offer",
-    name: `Plano ${p.nome}`,
-    description: p.coletores === null ? "Coletores ilimitados, por mês" : `${p.coletores} coletores incluídos no plano, por mês`,
-    price: (p.mensal / 100).toFixed(2),
-    priceCurrency: "BRL",
-  })),
-};
+// The questions that need no price. The browser writes the rest once it has the prices.
+const faq = perguntas();
 
 const participar = [
   "Deixe seu e-mail na lista",
@@ -129,16 +36,21 @@ const participar = [
   "Early testers usam antes e ajudam a definir o que entra primeiro",
 ];
 
-const destaque = (p: Plano) => (p.id === TESTE.plano ? "tn-cmp-tabela__tn" : undefined);
-const colunas = PLANOS.length + 1;
-
-const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-const certo = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 12h10"/></svg>';
+// The placeholder's measures, close to what the API's answer takes up today.
+const extras = Object.entries(EXTRAS_CALCULADORA);
+const colunas = ESQUELETO.planos.length + 1;
+const ITENS_DO_CARTAO = [23, 25, 26, 28, 32, 12, 20, 40, 28, 42, 14, 39];
+const PERGUNTAS_COM_PRECO = [30, 42, 37, 41, 37];
+/**
+ * A bar standing for a text of about this many letters. It is made of spaces, so it wraps
+ * where the text would, and a narrow screen gives it the same number of lines. The
+ * zero-width space after each one is what lets a line break there.
+ */
+const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(Math.round(letras * 1.62))}</span>`;
 ---
 <Base title={title} description={description} rodapeTopo="#0C1312">
   <Animacoes />
-  <div class="tn-rec tn-home">
+  <div class="tn-rec tn-home" data-precos>
 
     <div class="tn-rec-topo" data-rolagem-offset><Header /></div>
 
@@ -147,88 +59,80 @@ const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       <div class="tn-rec-hero__texto" data-anim-bloco>
         <span class="tn-rec-pilula" data-anim="up">PREÇOS</span>
         <h1 class="tn-rec-h1" data-anim="words">Preço em reais, <span class="tn-rec-h1__apagado">sem surpresa com o câmbio.</span></h1>
-        <p class="tn-rec-lead tn-rec-hero__lead" data-anim="blur">Todos os planos têm {projetosLivres ? "projetos, formulários" : "formulários"} e coletas ilimitados. O que muda é o armazenamento, os relatórios, a IA, as integrações e o prazo de suporte.</p>
+        <p class="tn-rec-lead tn-rec-hero__lead" data-anim="blur">Todos os planos têm projetos, formulários e coletas ilimitados. O que muda é o armazenamento, os relatórios, a IA, as integrações e o prazo de suporte.</p>
       </div>
     </section>
 
     <!-- Planos -->
     <section id="planos" class="tn-rec-secao tn-tema-claro tn-precos-planos">
-      <div class="tn-precos-calc" data-precos-calc data-anim="up" hidden>
-        <div class="tn-precos-calc__topo">
-          <h2 class="tn-precos-calc__titulo">Calcule o valor para a sua equipe</h2>
-          <fieldset class="tn-precos-cobranca">
-            <legend class="tn-precos-sr">Forma de pagamento</legend>
-            <label><input type="radio" name="tn-precos-cobranca" value="mensal" checked data-precos-cobranca><span>Mensal</span></label>
-            <label><input type="radio" name="tn-precos-cobranca" value="anual" data-precos-cobranca><span>Anual{MESES_GRATIS && <em>{MESES_GRATIS} meses grátis</em>}</span></label>
-          </fieldset>
-        </div>
-        <div class="tn-precos-calc__campos">
-          <div class="tn-precos-campo" data-precos-campo="field_seats" data-pacote="1">
-            <div class="tn-precos-campo__linha">
-              <label for="tn-precos-equipe">Coletores em campo</label>
-              <input id="tn-precos-equipe" type="number" min="1" max="9999" step="1" inputmode="numeric" value={EQUIPE_INICIAL}>
-            </div>
-            <input type="range" min={COLETORES_FAIXA.min} max={COLETORES_FAIXA.max} step="1" value={EQUIPE_INICIAL} aria-label="Coletores em campo">
-            <div class="tn-precos-campo__limites" aria-hidden="true"><span>{COLETORES_FAIXA.min}</span><span>{COLETORES_FAIXA.max}</span></div>
-            {editoresLivres && <p class="tn-precos-campo__ajuda">Gestores e editores não entram na conta.</p>}
+      <!-- The browser replaces everything in here with the calculator and the cards. -->
+      <div class="tn-precos-conteudo" data-precos-planos data-precos-so-com-precos data-anim-skip aria-busy="true">
+        <p class="tn-precos-sr" role="status">Carregando os preços.</p>
+        <div class="tn-precos-calc" aria-hidden="true" inert>
+          <div class="tn-precos-calc__topo">
+            <h2 class="tn-precos-calc__titulo">Calcule o valor para a sua equipe</h2>
+            <fieldset class="tn-precos-cobranca" disabled>
+              <label><input type="radio" checked><span>Mensal</span></label>
+              <label><input type="radio"><span>Anual</span></label>
+            </fieldset>
           </div>
-          {PACOTES.map((k) => (
-            <div class="tn-precos-campo" data-precos-campo={k.recurso} data-pacote={k.tamanho}>
-              <div class="tn-precos-campo__linha">
-                <label for={`tn-precos-${k.recurso}`}>{k.rotulo}</label>
-                <span class="tn-precos-campo__unidade"><input id={`tn-precos-${k.recurso}`} type="number" min="0" max={k.campoMax} step={k.tamanho} inputmode="numeric" value="0"> {k.unidade}</span>
+          <div class="tn-precos-calc__campos">
+            {[{ rotulo: "Coletores em campo", ajuda: 40 }, ...extras.map(([, e]) => ({ rotulo: e.rotulo, ajuda: 35 + e.unidade.length }))].map(({ rotulo, ajuda }) => (
+              <div class="tn-precos-campo">
+                <div class="tn-precos-campo__linha">
+                  <label>{rotulo}</label>
+                  <input type="number" disabled>
+                </div>
+                <input type="range" value="0" disabled>
+                <div class="tn-precos-campo__limites"><span set:html={barra(2)} /><span set:html={barra(6)} /></div>
+                <p class="tn-precos-campo__ajuda" set:html={barra(ajuda)} />
               </div>
-              <input type="range" min="0" max={k.faixaMax} step={k.tamanho} value="0" aria-label={`${k.rotulo}, em ${k.unidade}`}>
-              <div class="tn-precos-campo__limites" aria-hidden="true"><span>0</span><span>{k.faixaMax.toLocaleString("pt-BR")} {k.unidade}</span></div>
-              <p class="tn-precos-campo__ajuda">Pacotes de {k.tamanho} {k.unidade}{k.mensal !== null && `, a ${brl(k.mensal)}/mês cada`}.</p>
-            </div>
+            ))}
+          </div>
+        </div>
+        <div class="tn-precos-grade" aria-hidden="true">
+          {ESQUELETO.planos.map(({ id, resumo }, i) => (
+            <article class:list={["tn-precos-plano", id === TESTE.plano && "tn-precos-plano--destaque tn-tema-escuro"]}>
+              <div class="tn-precos-plano__topo">
+                <div class="tn-precos-plano__nome-linha">
+                  <h2 class="tn-precos-plano__nome" set:html={barra(11)} />
+                  {id === TESTE.plano && <span class="tn-precos-plano__selo">{TESTE.dias} DIAS GRÁTIS</span>}
+                </div>
+                <p class="tn-precos-plano__resumo" set:html={barra(resumo.length)} />
+              </div>
+              <div class="tn-precos-plano__preco">
+                <span class="tn-rec-cap__rotulo" set:html={barra(20)} />
+                <p class="tn-precos-plano__valor" set:html={barra(7)} />
+                <p class="tn-precos-plano__anual" set:html={barra(38)} />
+                <p class="tn-precos-plano__regra" set:html={barra(58)} />
+                {extras.map(() => <p class="tn-precos-plano__regra" set:html={barra(27)} />)}
+              </div>
+              <span class:list={["tn-rec-btn tn-esq-botao", id === TESTE.plano && "tn-rec-btn--claro"]}>&nbsp;</span>
+              <div class="tn-precos-plano__itens">
+                {i > 0 && <p class="tn-precos-plano__herda" set:html={barra(22)} />}
+                <ul class="tn-precos-lista">
+                  {ITENS_DO_CARTAO.slice(0, ITENS_DO_CARTAO.length - Math.max(0, 2 - i)).map((letras) => <li set:html={barra(letras)} />)}
+                </ul>
+              </div>
+            </article>
           ))}
         </div>
       </div>
-      <p class="tn-precos-sr" aria-live="polite" data-precos-status></p>
-
-      <div class="tn-precos-grade" data-anim-group="up">
-        {PLANOS.map((p) => (
-          <article
-            class:list={["tn-precos-plano", p.id === TESTE.plano && "tn-precos-plano--destaque tn-tema-escuro"]}
-            data-plano={p.nome}
-            data-calculo={JSON.stringify({ mensal: p.mensal, anual: p.anual, incluido: p.incluido, adicionais: p.adicionais })}
-          >
-            <div class="tn-precos-plano__topo">
-              <div class="tn-precos-plano__nome-linha">
-                <h2 class="tn-precos-plano__nome">{p.nome}</h2>
-                {p.id === TESTE.plano && <span class="tn-precos-plano__selo">{TESTE.dias} DIAS GRÁTIS</span>}
-              </div>
-              <p class="tn-precos-plano__resumo">{p.resumo}</p>
-            </div>
-            <div class="tn-precos-plano__preco">
-              <span class="tn-rec-cap__rotulo" data-plano-coletores>{rotuloColetores(p.coletores, EQUIPE_INICIAL).toUpperCase()}</span>
-              <p class="tn-precos-plano__valor"><span data-plano-total>{brl(base(p).mensal)}</span><small data-plano-periodo>/mês</small></p>
-              <p class="tn-precos-plano__anual" data-plano-anual>{rotuloAnual(base(p), false)}</p>
-              {p.coletores !== null && (
-                <p class="tn-precos-plano__regra">{p.coletores} coletores incluídos no plano.{p.coletorExtra && ` Coletor extra: ${brl(p.coletorExtra.mensal)}/mês.`}</p>
-              )}
-              {Object.keys(EXTRAS_CALCULADORA).filter((r) => r in p.recursos).map((r) => (
-                <p class="tn-precos-plano__regra" data-plano-extra={r}>{EXTRAS_CALCULADORA[r].linha(p.incluido[r], 0)}</p>
-              ))}
-            </div>
-            <a
-              href={WAITLIST}
-              target="_blank"
-              rel="noopener"
-              class:list={["tn-rec-btn", p.id === TESTE.plano && "tn-rec-btn--claro"]}
-              data-mp-cta={`precos_plano_${p.id}`}
-            >{p.id === "corporativo" ? "Falar com o time" : "Entrar na lista de espera"}</a>
-            <div class="tn-precos-plano__itens">
-              {p.herda && <p class="tn-precos-plano__herda">{p.herda}</p>}
-              <ul class="tn-precos-lista">
-                {p.inclui.map((item) => <li>{item}</li>)}
-              </ul>
-            </div>
-          </article>
-        ))}
+      <div class="tn-precos-estado" data-precos-erro hidden>
+        <p class="tn-precos-estado__titulo">Não conseguimos carregar os preços agora.</p>
+        <p>Os valores vêm direto do aplicativo, e ele não respondeu. Tente de novo em instantes, ou fale com o time.</p>
+        <div class="tn-rec-acoes">
+          <button type="button" class="tn-rec-btn" data-precos-de-novo>Tentar de novo</button>
+          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn" data-mp-cta="precos_erro_falar_com_time">Falar com o time</a>
+        </div>
       </div>
-
+      <noscript>
+        <style>{"[data-precos-esq], [data-precos-so-com-precos] { display: none; } .tn-precos-extras { --extras: 1 !important; }"}</style>
+        <div class="tn-precos-estado">
+          <p class="tn-precos-estado__titulo">Os preços precisam de JavaScript.</p>
+          <p>Esta página busca os valores direto do aplicativo. Ative o JavaScript no navegador, ou fale com o time pela lista de espera.</p>
+        </div>
+      </noscript>
     </section>
 
     <!-- The trial borrows the Profissional plan, so it sits right under the cards. -->
@@ -236,7 +140,7 @@ const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       <div class="tn-precos-teste__texto" data-anim-bloco>
         <span class="tn-rec-pilula" data-anim="up">TESTE GRÁTIS</span>
         <h2 class="tn-precos-teste__titulo" data-anim="words">Leve o TerraNode para o campo. <span class="tn-precos-teste__gratis">Grátis por {TESTE.dias} dias.</span></h2>
-        <p class="tn-precos-teste__lead" data-anim="blur">Monte o formulário, coloque a equipe em campo e veja os pontos chegando no painel{planoDoTeste && `, com os recursos do plano ${planoDoTeste.nome}`}.</p>
+        <p class="tn-precos-teste__lead" data-anim="blur">Monte o formulário, coloque a equipe em campo e veja os pontos chegando no painel, com os recursos do plano {TESTE.nomeDoPlano}.</p>
         <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-anim="up" data-mp-cta="precos_teste">Entrar na lista de espera</a>
         <p class="tn-precos-teste__nota" data-anim="up">O TerraNode está em pré-lançamento, e quem está na lista é avisado primeiro. Durante o teste: {limitesDoTeste}.</p>
       </div>
@@ -246,69 +150,37 @@ const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     </section>
 
     <!-- Tabela -->
-    <section id="comparar" class="tn-rec-secao tn-rec-secao--linha tn-tema-claro">
+    <section id="comparar" class="tn-rec-secao tn-rec-secao--linha tn-tema-claro" data-precos-so-com-precos>
       <div class="tn-rec-head" data-anim-bloco>
         <span class="tn-rec-pilula" data-anim="up">PLANO A PLANO</span>
         <h2 class="tn-rec-h2" data-anim="words">O que cada plano inclui</h2>
       </div>
-      <div class="tn-cmp-tabela__caixa tn-precos-tabela__caixa" data-anim="up">
-        <table class="tn-cmp-tabela tn-precos-tabela">
+      <!-- The rows are known ahead; the browser fills in the plans and their values. -->
+      <div class="tn-cmp-tabela__caixa tn-precos-tabela__caixa" data-precos-tabela data-anim-skip>
+        <table class="tn-cmp-tabela tn-precos-tabela" aria-hidden="true">
           <thead>
             <tr>
-              <th scope="col"><span class="tn-precos-sr">Recurso</span></th>
-              {PLANOS.map((p) => <th scope="col" class={destaque(p)}>{p.nome}</th>)}
+              <th scope="col"></th>
+              {ESQUELETO.planos.map(({ id }) => <th scope="col" class={id === TESTE.plano ? "tn-cmp-tabela__tn" : undefined} set:html={barra(11)} />)}
             </tr>
           </thead>
-          <tbody>
-            <tr class="tn-precos-tabela__grupo"><th scope="rowgroup" colspan={colunas}>Equipe e preço</th></tr>
-            <tr>
-              <th scope="row">Preço por mês, no pagamento mensal</th>
-              {PLANOS.map((p) => <td data-rotulo={p.nome} class={destaque(p)}>{brl(p.mensal)}</td>)}
-            </tr>
-            {temAnualMaisBarato && (
-              <tr>
-                <th scope="row">Preço por mês, no pagamento anual</th>
-                {PLANOS.map((p) => <td data-rotulo={p.nome} class={destaque(p)}>{brl(mensalNoAnual(p))}</td>)}
-              </tr>
-            )}
-            <tr>
-              <th scope="row">Coletores incluídos no plano</th>
-              {PLANOS.map((p) => <td data-rotulo={p.nome} class={destaque(p)}>{p.coletores ?? "Ilimitados"}</td>)}
-            </tr>
-            {comColetorExtra.length > 0 && (
-              <tr>
-                <th scope="row">Coletor extra, por mês</th>
-                {PLANOS.map((p) => <td data-rotulo={p.nome} class={destaque(p)}>{p.coletorExtra ? brl(p.coletorExtra.mensal) : ""}</td>)}
-              </tr>
-            )}
-            {PACOTES.map((k) => (
-              <tr>
-                <th scope="row">{EXTRAS_CALCULADORA[k.recurso].naTabela(k.tamanho)}</th>
-                {PLANOS.map((p) => <td data-rotulo={p.nome} class={destaque(p)}>{p.adicionais[k.recurso] ? brl(p.adicionais[k.recurso].mensal) : ""}</td>)}
-              </tr>
-            ))}
-          </tbody>
-          {COMPARACAO.map((g) => (
+          {[
+            {
+              grupo: "Equipe e preço",
+              linhas: [
+                ...["Preço por mês, no pagamento mensal", "Preço por mês, no pagamento anual", "Coletores incluídos no plano", "Coletor extra, por mês"].map((nome) => ({ nome, letras: undefined, externo: false })),
+                // The pack's size comes with the prices, so its row has no name yet.
+                ...extras.map(([, e]) => ({ nome: "", letras: e.naTabela(100).length, externo: false })),
+              ],
+            },
+            ...ESQUELETO.grupos,
+          ].map((g) => (
             <tbody>
               <tr class="tn-precos-tabela__grupo"><th scope="rowgroup" colspan={colunas}>{g.grupo}</th></tr>
               {g.linhas.map((l) => (
                 <tr>
-                  <th scope="row">
-                    {!l.link ? l.nome : l.link.startsWith("http") ? (
-                      <a href={l.link} target="_blank" rel="noopener" class="tn-precos-tabela__link" data-mp-cta="precos_tabela_docs">{l.nome}<span class="tn-precos-sr"> (documentação, abre em nova aba)</span><span aria-hidden="true"> ↗</span></a>
-                    ) : (
-                      <a href={asset(l.link)} class="tn-precos-tabela__link" data-mp-cta="precos_tabela_recurso">{l.nome}</a>
-                    )}
-                  </th>
-                  {l.valores.map((v, i) => (
-                    <td data-rotulo={PLANOS[i].nome} class={destaque(PLANOS[i])}>
-                      {v === true ? (
-                        <span class="tn-precos-tabela__sim"><span set:html={certo} /><span class="tn-precos-sr">Incluído</span></span>
-                      ) : v === false ? (
-                        <span class="tn-precos-tabela__nao"><span set:html={fora} /><span class="tn-precos-sr">Não incluído</span></span>
-                      ) : v}
-                    </td>
-                  ))}
+                  {l.nome ? <th scope="row">{l.nome}{l.externo && " ↗"}</th> : <th scope="row" set:html={barra(l.letras ?? 30)} />}
+                  {ESQUELETO.planos.map(({ id }) => <td class={id === TESTE.plano ? "tn-cmp-tabela__tn" : undefined} set:html={barra(l.nome ? (l.letras ?? 8) : 6)} />)}
                 </tr>
               ))}
             </tbody>
@@ -323,13 +195,14 @@ const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         <span class="tn-rec-pilula" data-anim="up">ALÉM DO PLANO</span>
         <h2 class="tn-rec-h2" data-anim="words">Pacotes extras e integrações sob medida</h2>
       </div>
-      <div class="tn-precos-extras" style={`--extras: ${PACOTES.filter((k) => k.mensal !== null).length + 1}`} data-anim-group="up">
-        {PACOTES.filter((k) => k.mensal !== null).map((k) => (
-          <article class="tn-precos-extra">
-            <h3 class="tn-precos-extra__nome">{EXTRAS_CALCULADORA[k.recurso].nomePacote}</h3>
-            <p class="tn-precos-extra__valor">{brl(k.mensal!)}<small>/mês</small></p>
-            <p class="tn-precos-extra__texto">{EXTRAS_CALCULADORA[k.recurso].soma(k.tamanho)}</p>
-            <a href="#planos" class="tn-rec-btn" data-mp-cta={`precos_pacote_${k.recurso}`}>Calcular o valor</a>
+      <!-- The browser puts one card per add-on pack before the custom work card. -->
+      <div class="tn-precos-extras" style={`--extras: ${extras.length + 1}`} data-precos-extras data-anim-skip>
+        {extras.map(([, e]) => (
+          <article class="tn-precos-extra" data-precos-pacote data-precos-esq aria-hidden="true">
+            <h3 class="tn-precos-extra__nome">{e.nomePacote}</h3>
+            <p class="tn-precos-extra__valor" set:html={barra(8)} />
+            <p class="tn-precos-extra__texto" set:html={barra(56)} />
+            <span class="tn-rec-btn tn-esq-botao">Calcular o valor</span>
           </article>
         ))}
         <article class="tn-precos-extra">
@@ -347,12 +220,11 @@ const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         <span class="tn-rec-pilula" data-anim="up">PERGUNTAS FREQUENTES</span>
         <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Antes de escolher um plano</h2>
       </div>
-      <div class="tn-home-perguntas__lista tn-precos-perguntas" data-anim-group="up">
-        {faq.map((f, i) => (
-          <details class="tn-home-pergunta" open={i === 0}>
-            <summary>{f.q}<span class="tn-home-pergunta__icone" set:html={abre} /></summary>
-            <p>{f.a}</p>
-          </details>
+      <!-- Built with the questions that need no price; the browser writes the full list. -->
+      <div class="tn-home-perguntas__lista tn-precos-perguntas" data-precos-perguntas data-anim-skip>
+        <Fragment set:html={htmlPerguntas(faq)} />
+        {PERGUNTAS_COM_PRECO.map((letras) => (
+          <div class="tn-home-pergunta tn-esq-pergunta" data-precos-esq aria-hidden="true" set:html={barra(letras)} />
         ))}
       </div>
     </section>
@@ -376,104 +248,10 @@ const fora = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       </div>
     </section>
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(ofertasLd)} />
+  <script type="application/ld+json" data-precos-perguntas-ld set:html={JSON.stringify(perguntasLd(faq))} />
 </Base>
 
 <script>
-  import { COLETORES, EXTRAS_CALCULADORA, brl, mensalNoAnual, rotuloAnual, rotuloColetores, total, type PlanoCalculo } from "../lib/precos-calculo";
-
-  // The calculator. Each slider covers the usual range and its number field takes any value;
-  // each keeps the other in step, and every card recomputes its total. The plans' numbers
-  // come with the page, on each card.
-  const raiz = document.querySelector<HTMLElement>("[data-precos-calc]");
-  const status = document.querySelector<HTMLElement>("[data-precos-status]");
-
-  if (raiz) {
-    raiz.hidden = false;
-    const cobranca = [...raiz.querySelectorAll<HTMLInputElement>("[data-precos-cobranca]")];
-
-    // One field for the collectors and one for each add-on sold in packs.
-    const campos = [...raiz.querySelectorAll<HTMLElement>("[data-precos-campo]")].map((el) => {
-      const numero = el.querySelector<HTMLInputElement>('input[type="number"]')!;
-      const faixa = el.querySelector<HTMLInputElement>('input[type="range"]')!;
-      const pacote = Number(el.dataset.pacote) || 1;
-      // A typed value stays inside the field's limits, and rounds up to the next pack.
-      const le = (v: number) => Math.ceil(Math.min(Math.max(Math.round(v), Number(numero.min)), Number(numero.max)) / pacote) * pacote;
-      return { recurso: el.dataset.precosCampo!, numero, faixa, le, valor: le(Number(numero.value)) };
-    });
-
-    const cartoes = [...document.querySelectorAll<HTMLElement>("[data-plano]")].map((el) => ({
-      nome: el.dataset.plano!,
-      plano: JSON.parse(el.dataset.calculo!) as PlanoCalculo,
-      total: el.querySelector<HTMLElement>("[data-plano-total]")!,
-      periodo: el.querySelector<HTMLElement>("[data-plano-periodo]")!,
-      rotulo: el.querySelector<HTMLElement>("[data-plano-coletores]")!,
-      anual: el.querySelector<HTMLElement>("[data-plano-anual]")!,
-      extras: [...el.querySelectorAll<HTMLElement>("[data-plano-extra]")],
-    }));
-
-    // The sliders paint their own filled part from this variable.
-    const pinta = (faixa: HTMLInputElement) => {
-      const { min, max, value } = faixa;
-      faixa.style.setProperty("--p", String((Number(value) - Number(min)) / (Number(max) - Number(min))));
-    };
-
-    const atualiza = () => {
-      const anual = cobranca.find((c) => c.checked)?.value === "anual";
-      const extras: Record<string, number> = {};
-      let coletores = 1;
-      for (const c of campos) {
-        c.faixa.value = String(c.valor);
-        pinta(c.faixa);
-        if (c.recurso === COLETORES) coletores = c.valor;
-        else extras[c.recurso] = c.valor;
-      }
-      const resumo: string[] = [];
-      for (const c of cartoes) {
-        c.rotulo.textContent = rotuloColetores(c.plano.incluido[COLETORES], coletores).toUpperCase();
-        for (const linha of c.extras) {
-          const recurso = linha.dataset.planoExtra!;
-          const incluido = c.plano.incluido[recurso];
-          const extra = extras[recurso] ?? 0;
-          linha.textContent = EXTRAS_CALCULADORA[recurso].linha(incluido === null ? null : incluido + extra, extra);
-        }
-        const t = total(c.plano, coletores, extras);
-        // The plan sells no add-on for something the visitor asked for.
-        if (!t) {
-          c.total.textContent = "Sob consulta";
-          c.periodo.hidden = true;
-          c.anual.textContent = "Este plano não vende esse extra. Fale com o time.";
-          resumo.push(`${c.nome}: sob consulta`);
-          continue;
-        }
-        const exibido = brl(anual ? mensalNoAnual(t) : t.mensal);
-        c.total.textContent = exibido;
-        c.periodo.hidden = false;
-        c.anual.textContent = rotuloAnual(t, anual);
-        resumo.push(`${c.nome}: ${exibido} por mês`);
-      }
-      if (status) status.textContent = resumo.join(". ");
-    };
-
-    for (const c of campos) {
-      c.faixa.addEventListener("input", () => {
-        c.valor = Number(c.faixa.value);
-        c.numero.value = c.faixa.value;
-        atualiza();
-      });
-      // Mid-edit the field can be empty or below its minimum: keep the last total until there's a number.
-      c.numero.addEventListener("input", () => {
-        if (c.numero.value === "" || Number(c.numero.value) < Number(c.numero.min)) return;
-        c.valor = c.le(Number(c.numero.value));
-        atualiza();
-      });
-      c.numero.addEventListener("blur", () => { c.numero.value = String(c.valor); });
-    }
-    for (const c of cobranca) c.addEventListener("change", atualiza);
-
-    // Browsers restore form values on reload, so read the fields rather than assume the defaults.
-    atualiza();
-    for (const c of campos) c.numero.value = String(c.valor);
-  }
+  import { inicia } from "../lib/precos-pagina";
+  inicia();
 </script>

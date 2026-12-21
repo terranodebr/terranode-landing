@@ -2092,6 +2092,27 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-precos-hero { padding-bottom: clamp(36px, 5vw, 56px); }
 .tn-rec-secao.tn-precos-planos { padding-top: 0; gap: 14px; scroll-margin-top: 90px; }
 
+/* What the browser fills in once the pricing API answers. Until then it holds a placeholder
+   of the same shape, so the answer doesn't push the rest of the page around. */
+.tn-precos-conteudo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+/* A placeholder bar: a run of spaces with a background, sitting in the text's own element.
+   It takes the text's line height and wraps where the text would. The smaller font makes
+   the bar thinner than the line. */
+.tn-esq { font-size: 0.6em; vertical-align: 0.12em; border-radius: 100px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: currentColor; opacity: 0.12; animation: tn-esq 1.5s ease-in-out infinite; }
+.tn-esq-botao { pointer-events: none; color: transparent; opacity: 0.45; }
+.tn-esq-pergunta { box-sizing: border-box; padding: 18px 20px; font-weight: 600; font-size: 15.5px; color: var(--rec-text); }
+@keyframes tn-esq { 50% { opacity: 0.05; } }
+@media (prefers-reduced-motion: reduce) { .tn-esq { animation: none; } }
+.tn-precos-calc[inert] input { opacity: 0.5; }
+/* The API didn't answer: the placeholder goes, and so do the sections that are only prices. */
+.tn-precos-falhou [data-precos-esq], .tn-precos-falhou [data-precos-so-com-precos] { display: none; }
+.tn-precos-falhou .tn-precos-extras { --extras: 1 !important; }
+.tn-precos-estado { box-sizing: border-box; width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: clamp(40px, 8vw, 88px) clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); text-align: center; }
+.tn-precos-estado[hidden] { display: none; }
+.tn-precos-estado p { margin: 0; max-width: 480px; font-weight: 500; font-size: 15px; line-height: 1.55; color: var(--rec-muted); text-wrap: pretty; }
+.tn-precos-estado .tn-precos-estado__titulo { font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; color: var(--rec-text); }
+.tn-precos-estado .tn-rec-acoes { margin-top: 10px; }
+
 /* The calculator: the billing switch over two sliders. */
 .tn-precos-calc { box-sizing: border-box; width: 100%; max-width: var(--container-max); display: flex; flex-direction: column; gap: clamp(20px, 2.6vw, 28px); padding: clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); box-shadow: 0 12px 30px -24px rgba(22, 32, 31, 0.35); }
 .tn-precos-calc[hidden] { display: none; }

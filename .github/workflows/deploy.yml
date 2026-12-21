@@ -48,12 +48,7 @@ jobs:
 
       - run: npm ci
 
-      # /precos/ reads the plans from the production API. Here a failed read stops the
-      # deploy and the live site stays as it is; without this the build would publish
-      # the copy in src/data/precos.json, which may carry an old price.
       - run: npm run build
-        env:
-          PRECOS_OBRIGATORIO: "1"
 
       # Saves the sitemap that is live now, so the step after publishing can tell which
       # pages this deploy changed. See scripts/indexnow.mjs.

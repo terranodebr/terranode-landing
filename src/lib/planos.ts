@@ -1,11 +1,25 @@
 // Plans and prices for /precos/. The prices, what each plan includes and the add-ons come
-// from the pricing API (precos-api.ts), so the page says what the app charges. This file
-// holds what the API doesn't carry: the page's wording and links, and the facts that aren't
-// plan features (support, the trial, custom work). Build-only: the browser gets its numbers
-// from the page, and the arithmetic from precos-calculo.ts.
+// from the app's pricing API, which the visitor's browser asks when the page opens
+// (precos-pagina.ts), so the page says what the app charges. This file turns that answer
+// into what the page shows, and holds what the API doesn't carry: the page's wording and
+// links, and the facts that aren't plan features (support, the trial, custom work).
 
-import { catalogo } from "./precos-api";
 import { COLETORES, EXTRAS_CALCULADORA, type Adicional, type PlanoCalculo } from "./precos-calculo";
+
+/** GET /pricing as the API documents it. Amounts are in centavos; a `null` feature is unlimited. */
+export interface Catalogo {
+  currency: string;
+  features: { key: string; kind: string; label: string; unit: string; unit_label: string }[];
+  plans: {
+    slug: string;
+    name: string;
+    description: string;
+    monthly_price_cents: number;
+    annual_price_cents: number;
+    features: Record<string, number | boolean | null>;
+    add_ons: { slug: string; name: string; feature: string; increment: number; monthly_price_cents: number; annual_price_cents: number }[];
+  }[];
+}
 
 /** The public docs, for comparison rows whose detail has no page on this site. */
 const DOCS = "https://docs.terranode.com.br";
@@ -44,6 +58,7 @@ const TEXTOS: Record<string, { resumo: string; canais: string; prazo: string; su
 export const TESTE = {
   dias: 21,
   plano: "profissional",
+  nomeDoPlano: "Profissional",
   limites: ["sem exportação de coletas", "sem relatórios", "5 GB de armazenamento"],
 };
 
@@ -66,6 +81,8 @@ interface Linha {
   cartao?: ((r: Recursos, plano: string, anterior?: Recursos) => string) | null;
   /** How the integrations answer in the FAQ names it. */
   integracao?: string;
+  /** About how many letters the cell's text has, where it is long: the placeholder's bar takes as many. */
+  letras?: number;
 }
 
 const tem = (chave: string) => (r: Recursos) => r[chave] === true;
@@ -124,6 +141,7 @@ const GRUPOS: { grupo: string; linhas: Linha[] }[] = [
         nome: "Geração",
         chaves: ["scheduled_reports"],
         celula: (r) => (r.scheduled_reports ? "Sob demanda e agendada" : "Sob demanda"),
+        letras: 22,
         cartao: (r) => (r.scheduled_reports ? "Relatórios agendados" : "Relatórios sob demanda"),
       },
       {
@@ -155,6 +173,7 @@ const GRUPOS: { grupo: string; linhas: Linha[] }[] = [
         link: DOCS + "/dados-de-campo/",
         chaves: ["project_export_records", "project_export_tracks"],
         celula: exportacao,
+        letras: 26,
         cartao: (r, _plano, anterior) => {
           const ganhouTrajetos = anterior && anterior.project_export_tracks === 0 && anterior.project_export_records === r.project_export_records;
           return ganhouTrajetos ? "Exportação também dos trajetos" : `Exportação de ${String(exportacao(r)).toLowerCase()}`;
@@ -244,31 +263,23 @@ const GRUPOS: { grupo: string; linhas: Linha[] }[] = [
   {
     grupo: "Suporte",
     linhas: [
-      { nome: "Canais", celula: (_r, plano) => TEXTOS[plano]?.canais ?? "", cartao: (_r, plano) => TEXTOS[plano]?.suporte ?? "" },
+      { nome: "Canais", celula: (_r, plano) => TEXTOS[plano]?.canais ?? "", cartao: (_r, plano) => TEXTOS[plano]?.suporte ?? "", letras: 17 },
       { nome: "Prazo de resposta", celula: (_r, plano) => TEXTOS[plano]?.prazo ?? "", cartao: null },
     ],
   },
 ];
 
+/**
+ * What the page already knows before the API answers, for the placeholder it shows while
+ * waiting: the plans it has copy for, and the table's rows.
+ */
+export const ESQUELETO = {
+  planos: Object.entries(TEXTOS).map(([id, t]) => ({ id, resumo: t.resumo })),
+  grupos: GRUPOS.map((g) => ({ grupo: g.grupo, linhas: g.linhas.map((l) => ({ nome: l.nome, letras: l.letras, externo: !!l.link?.startsWith("http") })) })),
+};
+
 /** Plan features the page leaves out on purpose: no page of the site presents them yet. */
 const FORA_DA_PAGINA = ["geofence"];
-
-// A row whose feature the API no longer sends would show every plan as "not included".
-const conhecidos = new Set(catalogo.features.map((f) => f.key));
-const grupos = GRUPOS.map((g) => ({
-  ...g,
-  linhas: g.linhas.filter((l) => {
-    const faltam = (l.chaves ?? []).filter((c) => !conhecidos.has(c));
-    if (faltam.length) console.warn(`[precos] A linha "${l.nome}" saiu da tabela: a API não tem mais ${faltam.join(", ")}.`);
-    return !faltam.length;
-  }),
-})).filter((g) => g.linhas.length);
-
-const usados = new Set([COLETORES, ...FORA_DA_PAGINA, ...GRUPOS.flatMap((g) => g.linhas.flatMap((l) => l.chaves ?? []))]);
-const semLinha = catalogo.features.filter((f) => !usados.has(f.key));
-if (semLinha.length) {
-  console.warn(`[precos] A API tem recursos de plano que a página não mostra: ${semLinha.map((f) => `${f.key} (${f.label})`).join(", ")}. Dê uma linha a cada um em src/lib/planos.ts, ou ponha em FORA_DA_PAGINA.`);
-}
 
 // ---- The plans ----
 
@@ -286,59 +297,7 @@ export interface Plano extends PlanoCalculo {
   inclui: string[];
 }
 
-const numero = (valor: Valor) => (typeof valor === "number" ? valor : null);
-
-export const PLANOS: Plano[] = catalogo.plans.map((p, i, todos) => {
-  const adicionais: Record<string, Adicional> = {};
-  for (const a of p.add_ons) {
-    adicionais[a.feature] = { incremento: a.increment, mensal: a.monthly_price_cents, anual: a.annual_price_cents };
-    if (a.feature !== COLETORES && !EXTRAS_CALCULADORA[a.feature]) {
-      console.warn(`[precos] O adicional "${a.name}" (${a.feature}) do plano ${p.name} não está na calculadora. Veja EXTRAS_CALCULADORA em src/lib/precos-calculo.ts.`);
-    }
-  }
-  const antes = todos[i - 1];
-  const inclui = grupos
-    .flatMap((g) => g.linhas)
-    .flatMap((l) => {
-      if (l.cartao === null) return [];
-      const celula = l.celula(p.features, p.slug);
-      const texto = l.cartao ? l.cartao(p.features, p.slug, antes?.features) : l.nome;
-      if (celula === false || !texto) return [];
-      if (!antes) return [texto];
-      const mudou = celula !== l.celula(antes.features, antes.slug) || (l.cartao ? texto !== l.cartao(antes.features, antes.slug) : false);
-      return mudou ? [texto] : [];
-    });
-  return {
-    id: p.slug,
-    nome: p.name,
-    resumo: TEXTOS[p.slug]?.resumo ?? p.description,
-    mensal: p.monthly_price_cents,
-    anual: p.annual_price_cents,
-    coletores: numero(p.features[COLETORES]),
-    coletorExtra: adicionais[COLETORES],
-    incluido: Object.fromEntries([COLETORES, ...Object.keys(EXTRAS_CALCULADORA)].map((r) => [r, numero(p.features[r])])),
-    adicionais,
-    recursos: p.features,
-    herda: antes ? `Tudo do ${antes.name}, e:` : undefined,
-    inclui,
-  };
-});
-
-export const COMPARACAO = grupos.map((g) => ({
-  grupo: g.grupo,
-  linhas: g.linhas.map((l) => ({ nome: l.nome, link: l.link, valores: PLANOS.map((p) => l.celula(p.recursos, p.id)) })),
-}));
-
-/** For each plan, the integrations it has that the plan before it lacks. */
-export const INTEGRACOES = PLANOS.map((p, i) =>
-  grupos
-    .flatMap((g) => g.linhas)
-    .filter((l) => l.integracao && l.celula(p.recursos, p.id) === true && (i === 0 || l.celula(PLANOS[i - 1].recursos, PLANOS[i - 1].id) !== true))
-    .map((l) => l.integracao!),
-);
-
-// ---- Add-ons sold in packs: the calculator's other fields, and the "beyond the plan" cards ----
-
+/** An add-on sold in packs: one of the calculator's other fields, and a "beyond the plan" card. */
 export interface Pacote {
   recurso: string;
   rotulo: string;
@@ -352,21 +311,111 @@ export interface Pacote {
   campoMax: number;
 }
 
-export const PACOTES: Pacote[] = Object.entries(EXTRAS_CALCULADORA).flatMap(([recurso, campo]) => {
-  const ofertas = PLANOS.flatMap((p) => p.adicionais[recurso] ?? []);
-  if (!ofertas.length) return [];
-  const tamanho = Math.min(...ofertas.map((o) => o.incremento));
-  const mesmoPreco = ofertas.every((o) => o.mensal === ofertas[0].mensal && o.incremento === ofertas[0].incremento);
-  return [{ recurso, rotulo: campo.rotulo, unidade: campo.unidade, tamanho, mensal: mesmoPreco ? ofertas[0].mensal : null, faixaMax: tamanho * campo.pacotesNaFaixa, campoMax: tamanho * campo.pacotesNoCampo }];
-});
+export interface Precos {
+  planos: Plano[];
+  comparacao: { grupo: string; linhas: { nome: string; link?: string; valores: Celula[] }[] }[];
+  /** For each plan, the integrations it has that the plan before it lacks. */
+  integracoes: string[][];
+  pacotes: Pacote[];
+  /**
+   * Months the annual billing gives away, when the plans and every add-on give the same
+   * whole number. `null` otherwise: the page then shows each annual price and makes no claim.
+   */
+  mesesGratis: number | null;
+}
 
-/**
- * Months the annual billing gives away, when the plans and every add-on give the same
- * whole number. `null` otherwise: the page then shows each annual price and makes no claim.
- */
-export const MESES_GRATIS = (() => {
-  const precos = PLANOS.flatMap((p) => [p, ...Object.values(p.adicionais)]).filter((x) => x.mensal > 0);
-  const meses = new Set(precos.map((x) => 12 - x.anual / x.mensal));
+const numero = (valor: Valor) => (typeof valor === "number" ? valor : null);
+
+/** Throws when the answer isn't a catalog the page can show. */
+export function confere(dados: unknown): Catalogo {
+  const c = dados as Catalogo;
+  const ok =
+    Array.isArray(c?.plans) &&
+    Array.isArray(c?.features) &&
+    c.plans.length > 0 &&
+    c.plans.every((p) => p.slug && Number.isFinite(p.monthly_price_cents) && Number.isFinite(p.annual_price_cents) && p.features && Array.isArray(p.add_ons));
+  if (!ok) throw new Error("resposta sem planos, ou em um formato que a página não conhece");
+  if (c.currency !== "BRL") throw new Error(`moeda ${c.currency}: a página só escreve preços em reais`);
+  return c;
+}
+
+/** What the page shows, from the API's answer. `avisa` hears what the page had to leave out. */
+export function montaPrecos(catalogo: Catalogo, avisa: (texto: string) => void = () => {}): Precos {
+  // A row whose feature the API no longer sends would show every plan as "not included".
+  const conhecidos = new Set(catalogo.features.map((f) => f.key));
+  const grupos = GRUPOS.map((g) => ({
+    ...g,
+    linhas: g.linhas.filter((l) => {
+      const faltam = (l.chaves ?? []).filter((c) => !conhecidos.has(c));
+      if (faltam.length) avisa(`A linha "${l.nome}" saiu da tabela: a API não tem mais ${faltam.join(", ")}.`);
+      return !faltam.length;
+    }),
+  })).filter((g) => g.linhas.length);
+  const linhas = grupos.flatMap((g) => g.linhas);
+
+  const usados = new Set([COLETORES, ...FORA_DA_PAGINA, ...GRUPOS.flatMap((g) => g.linhas.flatMap((l) => l.chaves ?? []))]);
+  const semLinha = catalogo.features.filter((f) => !usados.has(f.key));
+  if (semLinha.length) {
+    avisa(`A API tem recursos de plano que a página não mostra: ${semLinha.map((f) => `${f.key} (${f.label})`).join(", ")}. Dê uma linha a cada um em src/lib/planos.ts, ou ponha em FORA_DA_PAGINA.`);
+  }
+
+  const planos: Plano[] = catalogo.plans.map((p, i, todos) => {
+    const adicionais: Record<string, Adicional> = {};
+    for (const a of p.add_ons) {
+      adicionais[a.feature] = { incremento: a.increment, mensal: a.monthly_price_cents, anual: a.annual_price_cents };
+      if (a.feature !== COLETORES && !EXTRAS_CALCULADORA[a.feature]) {
+        avisa(`O adicional "${a.name}" (${a.feature}) do plano ${p.name} não está na calculadora. Veja EXTRAS_CALCULADORA em src/lib/precos-calculo.ts.`);
+      }
+    }
+    const antes = todos[i - 1];
+    const inclui = linhas.flatMap((l) => {
+      if (l.cartao === null) return [];
+      const celula = l.celula(p.features, p.slug);
+      const texto = l.cartao ? l.cartao(p.features, p.slug, antes?.features) : l.nome;
+      if (celula === false || !texto) return [];
+      if (!antes) return [texto];
+      const mudou = celula !== l.celula(antes.features, antes.slug) || (l.cartao ? texto !== l.cartao(antes.features, antes.slug) : false);
+      return mudou ? [texto] : [];
+    });
+    return {
+      id: p.slug,
+      nome: p.name,
+      resumo: TEXTOS[p.slug]?.resumo ?? p.description,
+      mensal: p.monthly_price_cents,
+      anual: p.annual_price_cents,
+      coletores: numero(p.features[COLETORES]),
+      coletorExtra: adicionais[COLETORES],
+      incluido: Object.fromEntries([COLETORES, ...Object.keys(EXTRAS_CALCULADORA)].map((r) => [r, numero(p.features[r])])),
+      adicionais,
+      recursos: p.features,
+      herda: antes ? `Tudo do ${antes.name}, e:` : undefined,
+      inclui,
+    };
+  });
+
+  const comparacao = grupos.map((g) => ({
+    grupo: g.grupo,
+    linhas: g.linhas.map((l) => ({ nome: l.nome, link: l.link, valores: planos.map((p) => l.celula(p.recursos, p.id)) })),
+  }));
+
+  const integracoes = planos.map((p, i) =>
+    linhas
+      .filter((l) => l.integracao && l.celula(p.recursos, p.id) === true && (i === 0 || l.celula(planos[i - 1].recursos, planos[i - 1].id) !== true))
+      .map((l) => l.integracao!),
+  );
+
+  const pacotes: Pacote[] = Object.entries(EXTRAS_CALCULADORA).flatMap(([recurso, campo]) => {
+    const ofertas = planos.flatMap((p) => p.adicionais[recurso] ?? []);
+    if (!ofertas.length) return [];
+    const tamanho = Math.min(...ofertas.map((o) => o.incremento));
+    const mesmoPreco = ofertas.every((o) => o.mensal === ofertas[0].mensal && o.incremento === ofertas[0].incremento);
+    return [{ recurso, rotulo: campo.rotulo, unidade: campo.unidade, tamanho, mensal: mesmoPreco ? ofertas[0].mensal : null, faixaMax: tamanho * campo.pacotesNaFaixa, campoMax: tamanho * campo.pacotesNoCampo }];
+  });
+
+  const comPreco = planos.flatMap((p) => [p, ...Object.values(p.adicionais)]).filter((x) => x.mensal > 0);
+  const meses = new Set(comPreco.map((x) => 12 - x.anual / x.mensal));
   const [unico] = meses;
-  return meses.size === 1 && Number.isInteger(unico) && unico > 0 ? unico : null;
-})();
+  const mesesGratis = meses.size === 1 && Number.isInteger(unico) && unico > 0 ? unico : null;
+
+  return { planos, comparacao, integracoes, pacotes, mesesGratis };
+}

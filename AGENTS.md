@@ -75,11 +75,12 @@ Para conferir, rode `npm run build` e conte as palavras de `dist/<página>/index
 
 ## Preços
 
-Nenhum preço, limite de plano ou valor de adicional é escrito à mão no site. Tudo isso vem da API de preços de produção, lida no build por `src/lib/precos-api.ts`. O `README.md` explica o mecanismo.
+Nenhum preço, limite de plano ou valor de adicional é escrito à mão no site. O navegador busca tudo isso na API de preços de produção quando a pessoa abre `/precos/`. O `README.md` explica o mecanismo.
 
 Em `src/lib/planos.ts` fica só o que a API não informa: o nome e o link de cada linha da tabela, o resumo de cada plano, os canais e prazos de suporte, o teste grátis e a implementação customizada. Esses textos são afirmações sobre o produto e mudam com aprovação de quem responde pelo comercial.
 
 Uma linha da tabela que depende do plano declara em `chaves` o recurso da API que ela lê, e a célula sai do valor da API. Não escreva `true` ou `false` fixo para um recurso que a API informa.
 
-Outras páginas que citam preço ou limite de plano importam de `src/lib/planos.ts`. Não copie o número para o texto.
+Outras páginas não citam preço nem limite de plano. Elas apontam para `/precos/`.
 
+Ao mudar o HTML que `src/lib/precos-pagina.ts` monta, mude também o esqueleto em `src/pages/precos.astro`, que ocupa o lugar dele até a API responder. Os dois precisam ter a mesma altura.
