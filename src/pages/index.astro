@@ -14,6 +14,7 @@ import SegArcos from "../components/home/SegArcos.astro";
 import PorQueTerraNode from "../components/home/PorQueTerraNode.astro";
 import ArcGIS from "../components/home/ArcGIS.astro";
 import CtaCadastro from "../components/home/CtaCadastro.astro";
+import { CADASTRO } from "../lib/cta";
 import { asset } from "../lib/asset";
 import { getRecursos } from "../lib/recursos";
 import { getSolucoes, palcosSetor } from "../lib/solucoes";
@@ -251,7 +252,7 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
         <p class="tn-rec-lead tn-rec-hero__lead">Formulários offline, GPS de precisão e as camadas do seu ArcGIS no campo. Sua equipe coleta o dia inteiro sem sinal, e o dado chega validado no escritório.</p>
         <div class="tn-rec-acoes" data-anim="up">
           <a href="#como-funciona" class="tn-rec-btn" data-mp-cta="hero_como_funciona">Ver como funciona</a>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="hero_primary">Entrar na lista de espera</a>
+          <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="hero_teste_gratis">Começar teste grátis</a>
         </div>
         <ul class="tn-home-provas" data-anim-group="up">
           <li><strong>100%</strong> offline</li>
