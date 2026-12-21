@@ -1,6 +1,6 @@
 # Política de Privacidade do TerraNode
 
-**Versão:** v1.0  **Publicação:** 4 de dezembro de 2026  **Vigência:** a partir de 4 de janeiro de 2027  **Histórico:** CHANGELOG.md
+**Versão:** v1.1  **Publicação:** [ABERTO: data]  **Vigência:** [ABERTO: dia em que terranodebr/terranode-landing#68 entra no ar]  **Histórico:** CHANGELOG.md
 
 ## 1. Sobre esta Política
 O TerraNode é uma plataforma de coleta e gestão de dados geoespaciais usada por
@@ -94,7 +94,6 @@ sincronização, e não entram em backups do aparelho.
 | Mixpanel | analytics do site e do produto | EUA | não |
 | Google Firebase | notificações no app | EUA | não |
 | ViaCEP | endereço a partir do CEP no faturamento | Brasil | não |
-| Typeform | formulário da lista de espera do site | União Europeia | não |
 
 Também compartilhamos com autoridades quando a lei exigir e com a Organização,
 conforme o contrato.
@@ -114,7 +113,6 @@ erro configurados para não conter dados pessoais nem o IP.
 | Fornecedor | País | Mecanismo |
 |---|---|---|
 | MapTiler | Suíça | execução de contrato (art. 33, IX, combinado com o art. 7º, V) |
-| Typeform | União Europeia | decisão de adequação (art. 33, I; Resolução CD/ANPD nº 32/2026) |
 | Resend | EUA | execução de contrato (art. 33, IX, combinado com o art. 7º, V) |
 | Mixpanel | EUA | cláusulas-padrão (art. 33, II, b), em formalização com o fornecedor |
 | Google Firebase | EUA | execução de contrato (art. 33, IX, combinado com o art. 7º, V) |
