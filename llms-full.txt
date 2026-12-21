@@ -37,7 +37,7 @@ Sim. Conecte o ArcGIS Online ou Enterprise da sua organização por OAuth ou cha
 
 **Meus dados de campo ficam com quem?**
 
-Com você. Os dados pertencem à sua organização e podem ser exportados a qualquer momento nos formatos abertos usuais de GIS. Os arquivos coletados offline ficam criptografados no aparelho e continuam criptografados no servidor.
+Com você. Os dados pertencem à sua organização e podem ser exportados a qualquer momento* nos formatos abertos usuais de GIS. Os arquivos coletados offline ficam criptografados no aparelho e continuam criptografados no servidor. *Nos planos que incluem exportação: a página de preços mostra o que cada plano exporta.
 
 # Funcionalidades
 

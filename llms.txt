@@ -24,6 +24,7 @@ Fatos principais:
 - [Aplicativo](https://terranode.com.br/recursos/aplicativo/): App nativo para Android que coleta dados em campo sem internet: formulários, fotos, GPS e mapas do projeto, com sincronização automática quando o sinal volta.
 - [Segurança e LGPD](https://terranode.com.br/recursos/seguranca/): Dados de campo criptografados no aparelho, na transmissão e no servidor, com servidores no Brasil e isolamento por organização no próprio banco de dados.
 - [CLI e IA](https://terranode.com.br/recursos/cli-ia/): Peça em português e deixe um agente de IA no terminal criar catálogos, enviar arquivos, convidar a equipe e gerar chaves de API pelo CLI tn do TerraNode.
+- [Preços](https://terranode.com.br/precos/): planos e calculadora de preço por coletor, em reais
 
 ## Soluções por setor
 
