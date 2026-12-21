@@ -14,7 +14,7 @@ import SegArcos from "../components/home/SegArcos.astro";
 import PorQueTerraNode from "../components/home/PorQueTerraNode.astro";
 import ArcGIS from "../components/home/ArcGIS.astro";
 import CtaCadastro from "../components/home/CtaCadastro.astro";
-import { CADASTRO } from "../lib/cta";
+import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
 import { asset } from "../lib/asset";
 import { getRecursos } from "../lib/recursos";
 import { getSolucoes, palcosSetor } from "../lib/solucoes";
@@ -35,7 +35,6 @@ const title = "TerraNode · Coleta GIS offline integrada ao ArcGIS";
 const description =
   "Coleta de dados geoespaciais em campo, 100% offline e integrada ao ArcGIS Online e Enterprise, com criptografia no aparelho e no servidor e dados no Brasil.";
 
-const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
 
 const palcoHero = palcosSetor.energia;
 
@@ -177,12 +176,13 @@ const casos = [
 
 const faq = [
   {
-    q: "Quando o TerraNode será lançado?",
-    a: "Estamos em beta fechado com equipes de campo selecionadas. O lançamento público está previsto para os próximos meses, e quem está na lista é avisado primeiro.",
+    // Trial terms: TESTE in lib/planos.ts (/precos/).
+    q: "Como funciona o teste grátis?",
+    a: `Você cria a conta e usa o TerraNode por ${DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada. Durante o teste, a exportação de coletas e os relatórios ficam de fora, e o armazenamento é de 5 GB.`,
   },
   {
-    q: "O que um early tester recebe?",
-    a: "Acesso antecipado para sua equipe, onboarding acompanhado e um canal direto com o time do produto. Em troca, pedimos feedback das campanhas reais de campo.",
+    q: "O que preciso para começar?",
+    a: "Um navegador para o painel web e celulares Android para a equipe de campo. Depois de criar a conta, você publica o primeiro formulário e a equipe já pode coletar, com ou sem sinal.",
   },
   {
     q: "Funciona mesmo sem nenhum sinal?",
@@ -204,9 +204,9 @@ const faqLd = {
 };
 
 const participar = [
-  "Deixe seu e-mail na lista",
-  "Escolha: só o aviso do lançamento, ou o grupo de early testers",
-  "Early testers usam antes e ajudam a definir o que entra primeiro",
+  "Crie a conta da sua organização",
+  "Publique o primeiro formulário e convide a equipe",
+  `Use por ${DIAS_DE_TESTE} dias com o plano Profissional, sem pagar nada`,
 ];
 
 // Security: everything between the office and the field travels encrypted, both ways.
@@ -243,9 +243,9 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
     <!-- Hero -->
     <section class="tn-rec-hero tn-home-hero tn-tema-claro">
       <div class="tn-rec-hero__texto" data-anim-bloco>
-        <a href="#como-funciona" class="tn-rec-selo" data-anim="up">
-          <span class="tn-rec-selo__tag">EM BREVE</span>
-          Coleta de dados em campo
+        <a href={CADASTRO} class="tn-rec-selo" data-anim="up" data-mp-cta="hero_selo_teste_gratis">
+          <span class="tn-rec-selo__tag">{DIAS_DE_TESTE} DIAS GRÁTIS</span>
+          Teste com o plano Profissional
           <span class="tn-rec-selo__seta" set:html={seta} />
         </a>
         <h1 class="tn-rec-h1">Do campo ao mapa, <span class="tn-rec-h1__apagado">sem perder um ponto.</span></h1>
@@ -392,7 +392,7 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       </div>
       <p class="tn-home-casos__rodape" data-anim="up">
         Seu levantamento não está na lista? É só montar o formulário do seu jeito.
-        <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="use_cases_footer">Entrar na lista de espera <span set:html={seta} /></a>
+        <a href={CADASTRO} data-mp-cta="use_cases_teste_gratis">Começar teste grátis <span set:html={seta} /></a>
       </p>
     </section>
 
@@ -431,16 +431,16 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
       </div>
     </section>
 
-    <!-- Como participar + perguntas -->
+    <!-- Como começar o teste + perguntas -->
     <section id="faq" class="tn-rec-secao tn-tema-claro">
       <div class="tn-home-faq">
         <div class="tn-home-participar tn-tema-escuro" data-anim="up" data-anim-bloco>
-          <span class="tn-rec-cap__rotulo">LANÇAMENTO EM BREVE</span>
-          <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Seja avisado no lançamento ou use antes de todo mundo</h2>
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {DIAS_DE_TESTE} DIAS</span>
+          <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Comece hoje e leve o TerraNode para a próxima campanha</h2>
           <ol class="tn-rec-passos" data-anim-group="left">
             {participar.map((p, i) => <li><span class="tn-rec-passos__num">{i + 1}</span>{p}</li>)}
           </ol>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="participar_cta">Entrar na lista</a>
+          <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="participar_teste_gratis">Começar teste grátis</a>
         </div>
         <div class="tn-home-perguntas" data-anim-bloco>
           <span class="tn-rec-pilula" data-anim="up">PERGUNTAS FREQUENTES</span>
