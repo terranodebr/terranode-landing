@@ -1,0 +1,356 @@
+{
+  "currency": "BRL",
+  "max_addon_quantity": 100000,
+  "features": [
+    {
+      "key": "field_seats",
+      "kind": "capacity",
+      "label": "Assentos de campo",
+      "unit": "seats",
+      "unit_label": "assentos"
+    },
+    {
+      "key": "editor_seats",
+      "kind": "capacity",
+      "label": "Assentos de escritório",
+      "unit": "seats",
+      "unit_label": "assentos"
+    },
+    {
+      "key": "active_projects",
+      "kind": "capacity",
+      "label": "Projetos ativos",
+      "unit": "projects",
+      "unit_label": "projetos"
+    },
+    {
+      "key": "disk_space_gb",
+      "kind": "capacity",
+      "label": "Armazenamento",
+      "unit": "GB",
+      "unit_label": "GB"
+    },
+    {
+      "key": "project_export_records",
+      "kind": "per_use",
+      "label": "Registros por exportação",
+      "unit": "records",
+      "unit_label": "registros"
+    },
+    {
+      "key": "project_export_tracks",
+      "kind": "per_use",
+      "label": "Trajetos por exportação",
+      "unit": "tracks",
+      "unit_label": "trajetos"
+    },
+    {
+      "key": "report_templates",
+      "kind": "capacity",
+      "label": "Modelos de relatório",
+      "unit": "templates",
+      "unit_label": "modelos"
+    },
+    {
+      "key": "ai_credits",
+      "kind": "quota",
+      "label": "Créditos de IA por mês",
+      "unit": "credits",
+      "unit_label": "créditos"
+    },
+    {
+      "key": "scheduled_reports",
+      "kind": "bool",
+      "label": "Relatórios agendados",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "report_customization",
+      "kind": "bool",
+      "label": "Customização de relatórios",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "external_gnss",
+      "kind": "bool",
+      "label": "GNSS Externo",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "project_events_view",
+      "kind": "bool",
+      "label": "Histórico de eventos do projeto",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "field_encryption",
+      "kind": "bool",
+      "label": "Criptografia de campos",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "arcgis_online_integration",
+      "kind": "bool",
+      "label": "Integração com ArcGIS Online",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "arcgis_enterprise_integration",
+      "kind": "bool",
+      "label": "Integração com ArcGIS Enterprise",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "google_sheets_integration",
+      "kind": "bool",
+      "label": "Integração com Google Sheets",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "microsoft_integration",
+      "kind": "bool",
+      "label": "Integração com Microsoft",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "sso",
+      "kind": "bool",
+      "label": "Login único (SSO)",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "geofence",
+      "kind": "bool",
+      "label": "Cercas geográficas",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "api_access",
+      "kind": "bool",
+      "label": "Chaves de API",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "webhooks",
+      "kind": "bool",
+      "label": "Webhooks",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "ogc_api",
+      "kind": "bool",
+      "label": "OGC API Features",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "device_revocation",
+      "kind": "bool",
+      "label": "Revogação de dispositivos",
+      "unit": "",
+      "unit_label": ""
+    },
+    {
+      "key": "device_remote_wipe",
+      "kind": "bool",
+      "label": "Apagamento remoto de dispositivos",
+      "unit": "",
+      "unit_label": ""
+    }
+  ],
+  "plans": [
+    {
+      "slug": "essencial",
+      "name": "Essencial",
+      "description": "",
+      "version": 1,
+      "monthly_price_cents": 99900,
+      "annual_price_cents": 999000,
+      "features": {
+        "field_seats": 5,
+        "editor_seats": null,
+        "active_projects": null,
+        "disk_space_gb": 5,
+        "project_export_records": null,
+        "project_export_tracks": 0,
+        "report_templates": 3,
+        "ai_credits": 50,
+        "scheduled_reports": false,
+        "report_customization": false,
+        "external_gnss": false,
+        "project_events_view": false,
+        "field_encryption": false,
+        "arcgis_online_integration": false,
+        "arcgis_enterprise_integration": false,
+        "google_sheets_integration": false,
+        "microsoft_integration": false,
+        "sso": false,
+        "geofence": false,
+        "api_access": false,
+        "webhooks": false,
+        "ogc_api": false,
+        "device_revocation": false,
+        "device_remote_wipe": false
+      },
+      "add_ons": [
+        {
+          "slug": "armazenamento-10gb",
+          "name": "Armazenamento adicional (10 GB)",
+          "feature": "disk_space_gb",
+          "increment": 10,
+          "monthly_price_cents": 15000,
+          "annual_price_cents": 150000
+        },
+        {
+          "slug": "creditos-ia-100",
+          "name": "Créditos de IA adicionais (100/mês)",
+          "feature": "ai_credits",
+          "increment": 100,
+          "monthly_price_cents": 10000,
+          "annual_price_cents": 100000
+        },
+        {
+          "slug": "usuario-adicional",
+          "name": "Usuário adicional",
+          "feature": "field_seats",
+          "increment": 1,
+          "monthly_price_cents": 20000,
+          "annual_price_cents": 200000
+        }
+      ]
+    },
+    {
+      "slug": "profissional",
+      "name": "Profissional",
+      "description": "",
+      "version": 1,
+      "monthly_price_cents": 175000,
+      "annual_price_cents": 1750000,
+      "features": {
+        "field_seats": 5,
+        "editor_seats": null,
+        "active_projects": null,
+        "disk_space_gb": 50,
+        "project_export_records": null,
+        "project_export_tracks": null,
+        "report_templates": null,
+        "ai_credits": 100,
+        "scheduled_reports": true,
+        "report_customization": false,
+        "external_gnss": true,
+        "project_events_view": false,
+        "field_encryption": false,
+        "arcgis_online_integration": true,
+        "arcgis_enterprise_integration": false,
+        "google_sheets_integration": true,
+        "microsoft_integration": true,
+        "sso": false,
+        "geofence": true,
+        "api_access": false,
+        "webhooks": false,
+        "ogc_api": true,
+        "device_revocation": false,
+        "device_remote_wipe": false
+      },
+      "add_ons": [
+        {
+          "slug": "armazenamento-10gb",
+          "name": "Armazenamento adicional (10 GB)",
+          "feature": "disk_space_gb",
+          "increment": 10,
+          "monthly_price_cents": 15000,
+          "annual_price_cents": 150000
+        },
+        {
+          "slug": "creditos-ia-100",
+          "name": "Créditos de IA adicionais (100/mês)",
+          "feature": "ai_credits",
+          "increment": 100,
+          "monthly_price_cents": 10000,
+          "annual_price_cents": 100000
+        },
+        {
+          "slug": "usuario-adicional",
+          "name": "Usuário adicional",
+          "feature": "field_seats",
+          "increment": 1,
+          "monthly_price_cents": 35000,
+          "annual_price_cents": 350000
+        }
+      ]
+    },
+    {
+      "slug": "corporativo",
+      "name": "Corporativo",
+      "description": "",
+      "version": 1,
+      "monthly_price_cents": 499900,
+      "annual_price_cents": 4999000,
+      "features": {
+        "field_seats": 10,
+        "editor_seats": null,
+        "active_projects": null,
+        "disk_space_gb": 100,
+        "project_export_records": null,
+        "project_export_tracks": null,
+        "report_templates": null,
+        "ai_credits": 250,
+        "scheduled_reports": true,
+        "report_customization": true,
+        "external_gnss": true,
+        "project_events_view": true,
+        "field_encryption": true,
+        "arcgis_online_integration": true,
+        "arcgis_enterprise_integration": true,
+        "google_sheets_integration": true,
+        "microsoft_integration": true,
+        "sso": true,
+        "geofence": true,
+        "api_access": true,
+        "webhooks": true,
+        "ogc_api": true,
+        "device_revocation": true,
+        "device_remote_wipe": true
+      },
+      "add_ons": [
+        {
+          "slug": "armazenamento-10gb",
+          "name": "Armazenamento adicional (10 GB)",
+          "feature": "disk_space_gb",
+          "increment": 10,
+          "monthly_price_cents": 15000,
+          "annual_price_cents": 150000
+        },
+        {
+          "slug": "creditos-ia-100",
+          "name": "Créditos de IA adicionais (100/mês)",
+          "feature": "ai_credits",
+          "increment": 100,
+          "monthly_price_cents": 10000,
+          "annual_price_cents": 100000
+        },
+        {
+          "slug": "usuario-adicional",
+          "name": "Usuário adicional",
+          "feature": "field_seats",
+          "increment": 1,
+          "monthly_price_cents": 49900,
+          "annual_price_cents": 499000
+        }
+      ]
+    }
+  ]
+}

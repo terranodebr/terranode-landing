@@ -2097,7 +2097,8 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-precos-calc[hidden] { display: none; }
 .tn-precos-calc__topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
 .tn-precos-calc__titulo { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; color: var(--rec-text); }
-.tn-precos-calc__campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(32px, 5vw, 64px); }
+/* One field per add-on the API sells, so the count varies: they wrap instead of squeezing. */
+.tn-precos-calc__campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px clamp(28px, 4vw, 56px); }
 
 .tn-precos-cobranca { display: inline-flex; gap: 2px; margin: 0; padding: 3px; min-width: 0; border: 1px solid var(--rec-line); border-radius: 100px; background: var(--rec-bg); }
 .tn-precos-cobranca label { position: relative; cursor: pointer; }
@@ -2180,7 +2181,7 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-precos-tabela__nao { color: var(--rec-faint); }
 
 /* Beyond the plan. */
-.tn-precos-extras { width: 100%; max-width: 980px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tn-precos-extras { width: 100%; max-width: min(var(--container-max), calc(var(--extras, 2) * 490px)); display: grid; grid-template-columns: repeat(var(--extras, 2), minmax(0, 1fr)); gap: 14px; }
 .tn-precos-extra { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); }
 .tn-precos-extra__nome { margin: 0; font-weight: 600; font-size: 17px; line-height: 1.3; letter-spacing: -0.015em; color: var(--rec-text); text-wrap: balance; }
 .tn-precos-extra__valor { margin: 6px 0 0; font-weight: 600; font-size: 36px; line-height: 1.05; letter-spacing: -0.035em; color: var(--rec-text); }

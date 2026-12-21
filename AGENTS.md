@@ -72,3 +72,14 @@ Toda página publicada tem pelo menos 300 palavras fora de links. Auditorias com
 Numa página assim, escreva uma seção de texto corrido fora dos cards, que diga para quem é a página e o que ela reúne. `/blog/` e `/solucoes/` usam o layout da seção "O que nos move" de `/sobre/` (`tn-sobre-missao` e `tn-sobre-valores`). O texto segue as mesmas regras do resto do site: só fatos que o produto já entrega e que outras páginas publicadas já afirmam.
 
 Para conferir, rode `npm run build` e conte as palavras de `dist/<página>/index.html` depois de tirar `<header>`, `<footer>`, `<nav>`, `<script>`, `<style>` e todo `<a>…</a>`.
+
+## Preços
+
+Nenhum preço, limite de plano ou valor de adicional é escrito à mão no site. Tudo isso vem da API de preços de produção, lida no build por `src/lib/precos-api.ts`. O `README.md` explica o mecanismo.
+
+Em `src/lib/planos.ts` fica só o que a API não informa: o nome e o link de cada linha da tabela, o resumo de cada plano, os canais e prazos de suporte, o teste grátis e a implementação customizada. Esses textos são afirmações sobre o produto e mudam com aprovação de quem responde pelo comercial.
+
+Uma linha da tabela que depende do plano declara em `chaves` o recurso da API que ela lê, e a célula sai do valor da API. Não escreva `true` ou `false` fixo para um recurso que a API informa.
+
+Outras páginas que citam preço ou limite de plano importam de `src/lib/planos.ts`. Não copie o número para o texto.
+

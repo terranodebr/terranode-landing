@@ -1,205 +1,372 @@
-// Plans and prices for /precos/. The cards, the comparison table, the calculator and the
-// Offer JSON-LD all read from here, so a price only ever changes in one place.
+// Plans and prices for /precos/. The prices, what each plan includes and the add-ons come
+// from the pricing API (precos-api.ts), so the page says what the app charges. This file
+// holds what the API doesn't carry: the page's wording and links, and the facts that aren't
+// plan features (support, the trial, custom work). Build-only: the browser gets its numbers
+// from the page, and the arithmetic from precos-calculo.ts.
 
-/** Storage each plan includes, in GB. */
-const GB = { essencial: 5, profissional: 10, corporativo: 50 };
+import { catalogo } from "./precos-api";
+import { COLETORES, EXTRAS_CALCULADORA, type Adicional, type PlanoCalculo } from "./precos-calculo";
 
 /** The public docs, for comparison rows whose detail has no page on this site. */
 const DOCS = "https://docs.terranode.com.br";
 
-export interface Plano {
-  id: "essencial" | "profissional" | "corporativo";
-  nome: string;
-  resumo: string;
-  /** Monthly price in reais, which covers `minimo` collectors. */
-  preco: number;
-  /** Smallest number of collectors the plan is sold to. Only collectors are billed: managers and editors don't count. */
-  minimo: number;
-  /** Monthly price of each collector above `minimo`. */
-  extra: number;
-  /** Storage included, in GB. */
-  gb: number;
-  /** Line above the list when the plan inherits another one. */
-  herda?: string;
-  inclui: string[];
-}
-
-export const PLANOS: Plano[] = [
-  {
-    id: "essencial",
-    nome: "Essencial",
-    resumo: "Coleta ilimitada, relatórios sob demanda e exportação dos seus dados.",
-    preco: 1500,
-    minimo: 5,
-    extra: 300,
-    gb: GB.essencial,
-    inclui: [
-      "Projetos, formulários e coletas ilimitados",
-      "Importação de formulários do Survey123 (XLSForm)",
-      `${GB.essencial} GB de armazenamento`,
-      "Relatórios sob demanda, com 3 modelos",
-      "Fontes de dados públicas",
-      "Exportação de coletas e mídias",
-      "Exportação de dados GIS privados (vetor e raster)",
-      "Suporte por e-mail em até 48h",
-    ],
-  },
-  {
-    id: "profissional",
-    nome: "Profissional",
-    resumo: "Relatórios agendados, IA e integração com ArcGIS Online, Google Sheets e Microsoft 365.",
-    preco: 2250,
-    minimo: 5,
-    extra: 450,
-    gb: GB.profissional,
-    herda: "Tudo do Essencial, e:",
-    inclui: [
-      `${GB.profissional} GB de armazenamento`,
-      "Relatórios agendados, com 5 modelos",
-      "100 créditos de IA",
-      "Exportação também dos trajetos",
-      "Exportação de dados GIS públicos e privados (vetor e raster)",
-      "Log de atividades do projeto",
-      "Integração com ArcGIS Online",
-      "Integração com Google Sheets e Microsoft 365",
-      "CLI tn",
-      "Suporte por e-mail em até 24h",
-    ],
-  },
-  {
-    id: "corporativo",
-    nome: "Corporativo",
-    resumo: "SSO, API, ArcGIS Enterprise e controle dos aparelhos em campo.",
-    preco: 8000,
-    minimo: 10,
-    extra: 800,
-    gb: GB.corporativo,
-    herda: "Tudo do Profissional, e:",
-    inclui: [
-      `${GB.corporativo} GB de armazenamento`,
-      "Todos os modelos de relatório",
-      "Customização de relatório",
-      "500 créditos de IA",
-      "Pacote offline criptografado no aparelho",
-      "Revogar dispositivo em campo",
-      "Integração com ArcGIS Enterprise",
-      "SSO",
-      "API e webhooks",
-      "Suporte por e-mail e WhatsApp em até 8h",
-    ],
-  },
-];
-
-/** The trial runs on the plan named here, with these limits on top. */
-export const TESTE = {
-  dias: 21,
-  plano: "profissional" as Plano["id"],
-  limites: ["sem exportação de coletas", "sem relatórios", "5 GB de armazenamento"],
-};
-
-/** Annual billing: the customer pays this many months and uses twelve, on the whole bill. */
-export const MESES_PAGOS_NO_ANUAL = 10;
-
-export const EXTRAS = {
-  armazenamento: { pacoteGb: 10, preco: 100 },
-  implementacao: { valorHora: 300, minimoHoras: 100 },
-};
+/** A plan feature as the API sends it: a count, a switch, or `null` for unlimited. */
+type Valor = number | boolean | null | undefined;
+type Recursos = Record<string, Valor>;
 
 /** A table cell: text, or true/false for included/not included. */
 export type Celula = string | boolean;
 
-export interface GrupoComparacao {
-  grupo: string;
-  /** Each row's values follow the order of PLANOS. */
-  linhas: {
-    nome: string;
-    valores: [Celula, Celula, Celula];
-    /** A page on this site (/recursos/...) or in the docs. Rows with no such page have none. */
-    link?: string;
-  }[];
+// ---- Written here, by plan: the API has no field for these ----
+
+const TEXTOS: Record<string, { resumo: string; canais: string; prazo: string; suporte: string }> = {
+  essencial: {
+    resumo: "Coleta ilimitada, relatórios sob demanda e exportação dos seus dados.",
+    canais: "E-mail",
+    prazo: "Até 48h",
+    suporte: "Suporte por e-mail em até 48h",
+  },
+  profissional: {
+    resumo: "Relatórios agendados, GNSS externo e integração com ArcGIS Online, Google Sheets e Microsoft 365.",
+    canais: "E-mail",
+    prazo: "Até 24h",
+    suporte: "Suporte por e-mail em até 24h",
+  },
+  corporativo: {
+    resumo: "SSO, API, ArcGIS Enterprise e controle dos aparelhos em campo.",
+    canais: "E-mail e WhatsApp",
+    prazo: "Até 8h",
+    suporte: "Suporte por e-mail e WhatsApp em até 8h",
+  },
+};
+
+/** The trial runs on the plan named here, with these limits on top. Not in the API. */
+export const TESTE = {
+  dias: 21,
+  plano: "profissional",
+  limites: ["sem exportação de coletas", "sem relatórios", "5 GB de armazenamento"],
+};
+
+/** Custom work, in centavos per hour. Not in the API. */
+export const IMPLEMENTACAO = { valorHora: 30000, minimoHoras: 100 };
+
+// ---- The comparison table ----
+
+interface Linha {
+  nome: string;
+  /** A page on this site (/recursos/...) or in the docs. Rows with no such page have none. */
+  link?: string;
+  /** The API features the row reads. A row with none is a fact written here by hand. */
+  chaves?: string[];
+  celula: (r: Recursos, plano: string) => Celula;
+  /**
+   * The row's line on a plan card, shown where the plan differs from the one before it.
+   * `null` keeps the row off the cards. Left out, the line is the row's name.
+   */
+  cartao?: ((r: Recursos, plano: string, anterior?: Recursos) => string) | null;
+  /** How the integrations answer in the FAQ names it. */
+  integracao?: string;
 }
 
-export const COMPARACAO: GrupoComparacao[] = [
+const tem = (chave: string) => (r: Recursos) => r[chave] === true;
+
+/** A count: `null` is unlimited, zero is not included. */
+const conta = (valor: Valor, ilimitado: string, texto: (n: number) => string = String): Celula =>
+  valor === null ? ilimitado : valor ? texto(Number(valor)) : false;
+
+function exportacao(r: Recursos): Celula {
+  const coletas = r.project_export_records;
+  const trajetos = r.project_export_tracks;
+  if (coletas === 0) return trajetos === 0 ? false : "Trajetos";
+  const limite = typeof coletas === "number" ? `, até ${coletas.toLocaleString("pt-BR")} coletas por exportação` : "";
+  return (trajetos === 0 ? "Coletas e mídias" : "Coletas, mídias e trajetos") + limite;
+}
+
+const GRUPOS: { grupo: string; linhas: Linha[] }[] = [
   {
     grupo: "Uso",
     linhas: [
-      { nome: "Projetos", link: DOCS + "/projetos/", valores: ["Ilimitados", "Ilimitados", "Ilimitados"] },
-      { nome: "Formulários", link: "/recursos/formularios/", valores: ["Ilimitados", "Ilimitados", "Ilimitados"] },
-      { nome: "Coletas", link: "/recursos/aplicativo/", valores: ["Ilimitadas", "Ilimitadas", "Ilimitadas"] },
-      { nome: "Importar formulários do Survey123 (XLSForm)", link: "/recursos/integracoes/#survey123", valores: [true, true, true] },
-      { nome: "Armazenamento", valores: [`${GB.essencial} GB`, `${GB.profissional} GB`, `${GB.corporativo} GB`] },
+      {
+        nome: "Projetos ativos",
+        link: DOCS + "/projetos/",
+        chaves: ["active_projects"],
+        celula: (r) => conta(r.active_projects, "Ilimitados"),
+        cartao: (r) =>
+          r.active_projects === null ? "Projetos, formulários e coletas ilimitados" : `${r.active_projects} projetos ativos, com formulários e coletas ilimitados`,
+      },
+      { nome: "Formulários", link: "/recursos/formularios/", celula: () => "Ilimitados", cartao: null },
+      { nome: "Coletas", link: "/recursos/aplicativo/", celula: () => "Ilimitadas", cartao: null },
+      {
+        nome: "Gestores e editores",
+        chaves: ["editor_seats"],
+        celula: (r) => conta(r.editor_seats, "Ilimitados"),
+        cartao: (r) => (r.editor_seats === null ? "Gestores e editores ilimitados" : `${r.editor_seats} gestores e editores`),
+      },
+      {
+        nome: "Importar formulários do Survey123 (XLSForm)",
+        link: "/recursos/integracoes/#survey123",
+        celula: () => true,
+        cartao: () => "Importação de formulários do Survey123 (XLSForm)",
+      },
+      {
+        nome: "Armazenamento",
+        chaves: ["disk_space_gb"],
+        celula: (r) => conta(r.disk_space_gb, "Ilimitado", (n) => `${n} GB`),
+        cartao: (r) => (r.disk_space_gb === null ? "Armazenamento ilimitado" : `${r.disk_space_gb} GB de armazenamento`),
+      },
+      { nome: "GNSS externo", link: "/recursos/aplicativo/", chaves: ["external_gnss"], celula: tem("external_gnss") },
     ],
   },
   {
     grupo: "Relatórios",
     linhas: [
-      { nome: "Geração", valores: ["Sob demanda", "Sob demanda e agendada", "Sob demanda e agendada"] },
-      { nome: "Modelos de relatório", valores: ["3", "5", "Todos"] },
-      { nome: "Customização de relatório", valores: [false, false, true] },
+      {
+        nome: "Geração",
+        chaves: ["scheduled_reports"],
+        celula: (r) => (r.scheduled_reports ? "Sob demanda e agendada" : "Sob demanda"),
+        cartao: (r) => (r.scheduled_reports ? "Relatórios agendados" : "Relatórios sob demanda"),
+      },
+      {
+        nome: "Modelos de relatório",
+        chaves: ["report_templates"],
+        celula: (r) => conta(r.report_templates, "Todos"),
+        cartao: (r) => (r.report_templates === null ? "Todos os modelos de relatório" : `${r.report_templates} modelos de relatório`),
+      },
+      { nome: "Customização de relatório", chaves: ["report_customization"], celula: tem("report_customization") },
     ],
   },
   {
     grupo: "IA",
-    linhas: [{ nome: "Créditos de IA", valores: [false, "100", "500"] }],
+    linhas: [
+      {
+        nome: "Créditos de IA por mês",
+        chaves: ["ai_credits"],
+        celula: (r) => conta(r.ai_credits, "Ilimitados"),
+        cartao: (r) => (r.ai_credits === null ? "Créditos de IA ilimitados" : `${r.ai_credits} créditos de IA por mês`),
+      },
+    ],
   },
   {
     grupo: "Dados",
     linhas: [
-      { nome: "Fontes de dados públicas", link: DOCS + "/catalogos/dados-publicos/", valores: [true, true, true] },
-      { nome: "Exportação de dados", link: DOCS + "/dados-de-campo/", valores: ["Coletas e mídias", "Coletas, mídias e trajetos", "Coletas, mídias e trajetos"] },
-      { nome: "Exportação de dados GIS (vetor e raster)", link: DOCS + "/catalogos/usar-em-outras-ferramentas/", valores: ["Privados", "Públicos e privados", "Públicos e privados"] },
-      { nome: "Log de atividades do projeto", valores: [false, true, true] },
+      { nome: "Fontes de dados públicas", link: DOCS + "/catalogos/dados-publicos/", celula: () => true },
+      {
+        nome: "Exportação de dados",
+        link: DOCS + "/dados-de-campo/",
+        chaves: ["project_export_records", "project_export_tracks"],
+        celula: exportacao,
+        cartao: (r, _plano, anterior) => {
+          const ganhouTrajetos = anterior && anterior.project_export_tracks === 0 && anterior.project_export_records === r.project_export_records;
+          return ganhouTrajetos ? "Exportação também dos trajetos" : `Exportação de ${String(exportacao(r)).toLowerCase()}`;
+        },
+      },
+      {
+        nome: "Leitura dos catálogos por OGC API Features",
+        link: DOCS + "/catalogos/usar-em-outras-ferramentas/",
+        chaves: ["ogc_api"],
+        celula: tem("ogc_api"),
+        cartao: () => "Catálogos no QGIS e em outras ferramentas, por OGC API Features",
+      },
+      { nome: "Log de atividades do projeto", chaves: ["project_events_view"], celula: tem("project_events_view") },
     ],
   },
   {
     grupo: "Integrações e automação",
     linhas: [
-      { nome: "ArcGIS Online", link: "/recursos/integracoes/#arcgis", valores: [false, true, true] },
-      { nome: "ArcGIS Enterprise", link: "/recursos/integracoes/#arcgis", valores: [false, false, true] },
-      { nome: "Google Sheets e Microsoft 365", link: "/recursos/integracoes/#planilhas", valores: [false, true, true] },
-      { nome: "CLI tn", link: "/recursos/cli-ia/", valores: [false, true, true] },
-      { nome: "API e webhooks", link: DOCS + "/desenvolvedores/api/", valores: [false, false, true] },
+      {
+        nome: "ArcGIS Online",
+        link: "/recursos/integracoes/#arcgis",
+        chaves: ["arcgis_online_integration"],
+        celula: tem("arcgis_online_integration"),
+        cartao: () => "Integração com ArcGIS Online",
+        integracao: "ArcGIS Online",
+      },
+      {
+        nome: "ArcGIS Enterprise",
+        link: "/recursos/integracoes/#arcgis",
+        chaves: ["arcgis_enterprise_integration"],
+        celula: tem("arcgis_enterprise_integration"),
+        cartao: () => "Integração com ArcGIS Enterprise",
+        integracao: "ArcGIS Enterprise",
+      },
+      {
+        nome: "Google Sheets",
+        link: "/recursos/integracoes/#planilhas",
+        chaves: ["google_sheets_integration"],
+        celula: tem("google_sheets_integration"),
+        cartao: () => "Integração com Google Sheets",
+        integracao: "Google Sheets",
+      },
+      {
+        nome: "Microsoft 365",
+        link: "/recursos/integracoes/#planilhas",
+        chaves: ["microsoft_integration"],
+        celula: tem("microsoft_integration"),
+        cartao: () => "Integração com Microsoft 365",
+        integracao: "Microsoft 365",
+      },
+      // The CLI signs in with an API key, so the same feature unlocks both.
+      { nome: "CLI tn", link: "/recursos/cli-ia/", chaves: ["api_access"], celula: tem("api_access"), cartao: null },
+      { nome: "API", link: DOCS + "/desenvolvedores/api/", chaves: ["api_access"], celula: tem("api_access"), cartao: () => "API e CLI tn" },
+      { nome: "Webhooks", link: DOCS + "/desenvolvedores/webhooks/", chaves: ["webhooks"], celula: tem("webhooks") },
     ],
   },
   {
     grupo: "Segurança e controle",
     linhas: [
-      { nome: "Coletas criptografadas no aparelho, na transmissão e no servidor", link: "/recursos/seguranca/#criptografia", valores: [true, true, true] },
-      { nome: "Pacote offline criptografado no aparelho", link: "/recursos/seguranca/#criptografia", valores: [false, false, true] },
-      { nome: "Revogar dispositivo em campo", link: DOCS + "/dados-de-campo/#revogar-um-dispositivo", valores: [false, false, true] },
-      { nome: "SSO", valores: [false, false, true] },
+      {
+        nome: "Coletas criptografadas no aparelho, na transmissão e no servidor",
+        link: "/recursos/seguranca/#criptografia",
+        celula: () => true,
+        cartao: null,
+      },
+      {
+        nome: "Pacote offline criptografado no aparelho",
+        link: "/recursos/seguranca/#criptografia",
+        chaves: ["field_encryption"],
+        celula: tem("field_encryption"),
+      },
+      {
+        nome: "Revogar dispositivo em campo",
+        link: DOCS + "/organizacao/chaves-e-dispositivos/#revogar",
+        chaves: ["device_revocation"],
+        celula: tem("device_revocation"),
+      },
+      {
+        nome: "Apagar os dados de um aparelho à distância",
+        link: DOCS + "/organizacao/chaves-e-dispositivos/#apagar-os-dados-de-um-aparelho",
+        chaves: ["device_remote_wipe"],
+        celula: tem("device_remote_wipe"),
+      },
+      { nome: "SSO", chaves: ["sso"], celula: tem("sso") },
     ],
   },
   {
     grupo: "Suporte",
     linhas: [
-      { nome: "Canais", valores: ["E-mail", "E-mail", "E-mail e WhatsApp"] },
-      { nome: "Prazo de resposta", valores: ["Até 48h", "Até 24h", "Até 8h"] },
+      { nome: "Canais", celula: (_r, plano) => TEXTOS[plano]?.canais ?? "", cartao: (_r, plano) => TEXTOS[plano]?.suporte ?? "" },
+      { nome: "Prazo de resposta", celula: (_r, plano) => TEXTOS[plano]?.prazo ?? "", cartao: null },
     ],
   },
 ];
 
-/** "R$ 1.500". The no-break space keeps the currency and the number on one line. */
-export const brl = (valor: number) => `R$ ${valor.toLocaleString("pt-BR")}`;
+/** Plan features the page leaves out on purpose: no page of the site presents them yet. */
+const FORA_DA_PAGINA = ["geofence"];
 
-/** Monthly total: below the included collectors, the plan's price is what's paid. Storage is sold in whole packs. */
-export const totalMensal = (plano: Pick<Plano, "preco" | "minimo" | "extra">, coletores: number, gbExtras = 0) =>
-  plano.preco +
-  plano.extra * Math.max(0, coletores - plano.minimo) +
-  EXTRAS.armazenamento.preco * Math.ceil(gbExtras / EXTRAS.armazenamento.pacoteGb);
+// A row whose feature the API no longer sends would show every plan as "not included".
+const conhecidos = new Set(catalogo.features.map((f) => f.key));
+const grupos = GRUPOS.map((g) => ({
+  ...g,
+  linhas: g.linhas.filter((l) => {
+    const faltam = (l.chaves ?? []).filter((c) => !conhecidos.has(c));
+    if (faltam.length) console.warn(`[precos] A linha "${l.nome}" saiu da tabela: a API não tem mais ${faltam.join(", ")}.`);
+    return !faltam.length;
+  }),
+})).filter((g) => g.linhas.length);
 
-/** What annual billing costs for the year, from a monthly total. */
-export const totalAnual = (mensal: number) => mensal * MESES_PAGOS_NO_ANUAL;
+const usados = new Set([COLETORES, ...FORA_DA_PAGINA, ...GRUPOS.flatMap((g) => g.linhas.flatMap((l) => l.chaves ?? []))]);
+const semLinha = catalogo.features.filter((f) => !usados.has(f.key));
+if (semLinha.length) {
+  console.warn(`[precos] A API tem recursos de plano que a página não mostra: ${semLinha.map((f) => `${f.key} (${f.label})`).join(", ")}. Dê uma linha a cada um em src/lib/planos.ts, ou ponha em FORA_DA_PAGINA.`);
+}
 
-/** The same annual bill per month, rounded to the real for display. */
-export const mensalNoAnual = (mensal: number) => Math.round(totalAnual(mensal) / 12);
+// ---- The plans ----
 
-/** The card's line about annual billing, which depends on the billing the visitor picked. */
-export const rotuloAnual = (mensal: number, anual: boolean) =>
-  anual
-    ? `${brl(totalAnual(mensal))} por ano. Economia de ${brl(mensal * 12 - totalAnual(mensal))}.`
-    : `No pagamento anual: ${brl(mensalNoAnual(mensal))}/mês.`;
+export interface Plano extends PlanoCalculo {
+  id: string;
+  nome: string;
+  resumo: string;
+  /** Collectors the price covers. Only collectors are billed. `null` is unlimited. */
+  coletores: number | null;
+  /** What each collector beyond those costs, where the plan sells more. */
+  coletorExtra?: Adicional;
+  recursos: Recursos;
+  /** Line above the list when the plan builds on the one before it. */
+  herda?: string;
+  inclui: string[];
+}
 
-/** The line above the price, saying how many collectors that price is for. */
-export const rotuloColetores = (minimo: number, coletores: number) =>
-  coletores <= minimo ? `${minimo} coletores incluídos` : `${coletores} ${coletores === 1 ? "coletor" : "coletores"}`;
+const numero = (valor: Valor) => (typeof valor === "number" ? valor : null);
+
+export const PLANOS: Plano[] = catalogo.plans.map((p, i, todos) => {
+  const adicionais: Record<string, Adicional> = {};
+  for (const a of p.add_ons) {
+    adicionais[a.feature] = { incremento: a.increment, mensal: a.monthly_price_cents, anual: a.annual_price_cents };
+    if (a.feature !== COLETORES && !EXTRAS_CALCULADORA[a.feature]) {
+      console.warn(`[precos] O adicional "${a.name}" (${a.feature}) do plano ${p.name} não está na calculadora. Veja EXTRAS_CALCULADORA em src/lib/precos-calculo.ts.`);
+    }
+  }
+  const antes = todos[i - 1];
+  const inclui = grupos
+    .flatMap((g) => g.linhas)
+    .flatMap((l) => {
+      if (l.cartao === null) return [];
+      const celula = l.celula(p.features, p.slug);
+      const texto = l.cartao ? l.cartao(p.features, p.slug, antes?.features) : l.nome;
+      if (celula === false || !texto) return [];
+      if (!antes) return [texto];
+      const mudou = celula !== l.celula(antes.features, antes.slug) || (l.cartao ? texto !== l.cartao(antes.features, antes.slug) : false);
+      return mudou ? [texto] : [];
+    });
+  return {
+    id: p.slug,
+    nome: p.name,
+    resumo: TEXTOS[p.slug]?.resumo ?? p.description,
+    mensal: p.monthly_price_cents,
+    anual: p.annual_price_cents,
+    coletores: numero(p.features[COLETORES]),
+    coletorExtra: adicionais[COLETORES],
+    incluido: Object.fromEntries([COLETORES, ...Object.keys(EXTRAS_CALCULADORA)].map((r) => [r, numero(p.features[r])])),
+    adicionais,
+    recursos: p.features,
+    herda: antes ? `Tudo do ${antes.name}, e:` : undefined,
+    inclui,
+  };
+});
+
+export const COMPARACAO = grupos.map((g) => ({
+  grupo: g.grupo,
+  linhas: g.linhas.map((l) => ({ nome: l.nome, link: l.link, valores: PLANOS.map((p) => l.celula(p.recursos, p.id)) })),
+}));
+
+/** For each plan, the integrations it has that the plan before it lacks. */
+export const INTEGRACOES = PLANOS.map((p, i) =>
+  grupos
+    .flatMap((g) => g.linhas)
+    .filter((l) => l.integracao && l.celula(p.recursos, p.id) === true && (i === 0 || l.celula(PLANOS[i - 1].recursos, PLANOS[i - 1].id) !== true))
+    .map((l) => l.integracao!),
+);
+
+// ---- Add-ons sold in packs: the calculator's other fields, and the "beyond the plan" cards ----
+
+export interface Pacote {
+  recurso: string;
+  rotulo: string;
+  unidade: string;
+  /** How much one pack adds. */
+  tamanho: number;
+  /** Monthly price in centavos, when every plan charges the same. Otherwise each card does its own sum. */
+  mensal: number | null;
+  /** Where the calculator's slider ends, and the most its number field takes. */
+  faixaMax: number;
+  campoMax: number;
+}
+
+export const PACOTES: Pacote[] = Object.entries(EXTRAS_CALCULADORA).flatMap(([recurso, campo]) => {
+  const ofertas = PLANOS.flatMap((p) => p.adicionais[recurso] ?? []);
+  if (!ofertas.length) return [];
+  const tamanho = Math.min(...ofertas.map((o) => o.incremento));
+  const mesmoPreco = ofertas.every((o) => o.mensal === ofertas[0].mensal && o.incremento === ofertas[0].incremento);
+  return [{ recurso, rotulo: campo.rotulo, unidade: campo.unidade, tamanho, mensal: mesmoPreco ? ofertas[0].mensal : null, faixaMax: tamanho * campo.pacotesNaFaixa, campoMax: tamanho * campo.pacotesNoCampo }];
+});
+
+/**
+ * Months the annual billing gives away, when the plans and every add-on give the same
+ * whole number. `null` otherwise: the page then shows each annual price and makes no claim.
+ */
+export const MESES_GRATIS = (() => {
+  const precos = PLANOS.flatMap((p) => [p, ...Object.values(p.adicionais)]).filter((x) => x.mensal > 0);
+  const meses = new Set(precos.map((x) => 12 - x.anual / x.mensal));
+  const [unico] = meses;
+  return meses.size === 1 && Number.isInteger(unico) && unico > 0 ? unico : null;
+})();
