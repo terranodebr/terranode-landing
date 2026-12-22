@@ -630,7 +630,7 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 .tn-sol-celular { box-sizing: border-box; aspect-ratio: 921 / 2000; overflow: hidden; border: clamp(4px, 0.8vw, 9px) solid #0B0F0F; border-radius: clamp(20px, 4vw, 44px); background: #0B0F0F; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 60px rgba(0, 0, 0, 0.5); }
 .tn-sol-celular img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* "Participe da fase inicial": the invitation line and its button, sitting together. */
+/* The trial line in the sector hero and its button, sitting together. */
 .tn-sol-convite { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .tn-sol-convite p { margin: 0; max-width: 420px; font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--rec-faint); text-wrap: balance; }
 .tn-sol-chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; font-weight: 500; font-size: 15px; color: var(--rec-muted); text-align: center; }
