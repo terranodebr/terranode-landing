@@ -17,9 +17,9 @@ Daria para perguntar à API de tempos em tempos se chegou alguma coisa. Com um w
 
 ## O aviso
 
-Um webhook é um endereço seu que o TerraNode chama quando algo acontece num projeto. O aviso que interessa aqui é o `batch.completed`.
+Um webhook é um endereço seu que o TerraNode chama quando algo acontece num projeto. Esta integração usa o aviso `batch.completed`.
 
-O celular não envia as coletas uma a uma. Ele as agrupa em um lote a cada sincronização, e o TerraNode não manda um webhook por coleta. O `batch.completed` sai quando tudo o que o lote declarou chegou ao servidor, as fotos também. Quem espera por ele não lê uma inspeção cujas fotos ainda estão subindo.
+O celular agrupa as coletas em um lote a cada sincronização, e o TerraNode avisa por lote, sem um webhook para cada coleta. O `batch.completed` sai quando tudo o que o lote declarou chegou ao servidor, as fotos também. Quem espera por ele não lê uma inspeção cujas fotos ainda estão subindo.
 
 Este é o corpo inteiro de um `batch.completed`, com ids de exemplo:
 
@@ -54,7 +54,7 @@ A mensagem diz o que aconteceu e em qual projeto. As respostas, as fotos e as co
 
 ## O webhook no painel
 
-A chave de API desta série tem o papel de Editor, e webhooks são assunto de Gestor. Quem cadastra este é uma pessoa, no painel.
+A chave de API desta série tem o papel de Editor, e só um Gestor configura webhooks. Por isso quem cadastra este é uma pessoa, no painel.
 
 Em **Configurações**, na seção **Webhooks**, o botão **Novo webhook** abre um assistente de três passos.
 
@@ -62,7 +62,7 @@ Em **Destino** vai o endereço que recebe os avisos. Ele precisa usar HTTPS e ap
 
 Em **Eventos**, marque só o `batch.completed`.
 
-Em **Projetos**, não escolha nenhum. Sem projetos, o webhook recebe os eventos de todos. Isso importa porque o `send` cria um projeto novo a cada rodada, e um webhook limitado ao projeto de hoje não receberia nada da rodada de amanhã.
+Em **Projetos**, não escolha nenhum. Sem projetos, o webhook recebe os eventos de todos. O `send` cria um projeto novo a cada rodada, e um webhook limitado ao projeto de hoje não receberia nada da rodada de amanhã.
 
 Ao lado de cada passo, a prévia mostra a requisição que o seu sistema vai receber.
 
@@ -100,11 +100,9 @@ Received ping (0193f000-0000-7000-8000-000000000005)
 
 ## O que o comando faz com cada aviso
 
-O `receive` faz quatro coisas com cada requisição, nesta ordem.
-
 Primeiro ele confere a assinatura. As entregas seguem a especificação [Standard Webhooks](https://www.standardwebhooks.com/), e cada uma traz os cabeçalhos `webhook-id`, `webhook-timestamp` e `webhook-signature`. A biblioteca `standardwebhooks`, que existe para Python e para Node, refaz a conta com o seu segredo. Ela recusa a mensagem se a assinatura não bater ou se o horário for antigo demais. A conferência usa o corpo como chegou, antes de convertê-lo de JSON, porque converter e escrever de novo muda os bytes e a assinatura deixa de bater. Sem assinatura válida, o comando responde `401` e para. Qualquer pessoa que descubra o endereço pode mandar um `POST` para ele, e é pela assinatura que o comando sabe que a mensagem veio do TerraNode.
 
-Depois ele responde `200`, antes de buscar qualquer coisa. O TerraNode espera a resposta por 10 segundos, e uma entrega sem resposta nesse prazo conta como falha. O trabalho de buscar as inspeções fica para depois da resposta.
+Depois ele responde `200`, antes de buscar qualquer coisa. O TerraNode espera a resposta por 10 segundos, e uma entrega sem resposta nesse prazo conta como falha.
 
 Em seguida ele descarta repetições. A mesma mensagem pode chegar mais de uma vez, e o `webhook-id` é igual em todas as tentativas. O comando guarda em `data/received.txt` os ids que já tratou e ignora os que estão lá.
 
@@ -144,15 +142,15 @@ Numa integração de verdade, o trecho que escreve no arquivo vira a chamada que
 
 ## Quando a entrega falha
 
-Se o seu servidor não responder com um status 2xx em 10 segundos, o TerraNode tenta de novo depois de cerca de 1 minuto, 5 minutos e 30 minutos. Quando cinco entregas seguidas falham em todas as tentativas, o webhook é pausado e os Gestores recebem um e-mail. O que acontece durante a pausa não é enviado depois. Para recuperar esse intervalo, a mesma listagem de coletas funciona sem o filtro de lote.
+Se o seu servidor não responder com um status 2xx em 10 segundos, o TerraNode tenta de novo depois de cerca de 1 minuto, 5 minutos e 30 minutos. Quando cinco entregas seguidas falham em todas as tentativas, o TerraNode pausa o webhook e avisa os Gestores por e-mail. Ele não envia depois o que aconteceu durante a pausa. Para recuperar esse intervalo, a mesma listagem de coletas funciona sem o filtro de lote.
 
-Há um caso que as novas tentativas não cobrem. O `receive` responde `200` antes de buscar as inspeções. Se a busca falhar depois disso, o TerraNode considera a entrega feita e não repete. Por isso o comando só anota o `webhook-id` como tratado depois de gravar as notas. A entrega fica no histórico do webhook por 30 dias, e o botão **Reenviar** manda a mesma mensagem de novo.
+As novas tentativas não cobrem uma falha depois do `200`. O `receive` responde antes de buscar as inspeções. Se a busca falhar, o TerraNode considera a entrega feita e não repete. Por isso o comando só anota o `webhook-id` como tratado depois de gravar as notas. A entrega fica no histórico do webhook por 30 dias, e o botão **Reenviar** manda a mesma mensagem de novo.
 
-Em produção, guarde a mensagem numa fila antes de responder. Assim uma falha na busca é tratada pelo seu sistema, sem ninguém precisar clicar em **Reenviar**.
+Em produção, guarde a mensagem numa fila antes de responder. Assim o seu sistema repete a busca que falhou, e ninguém precisa clicar em **Reenviar**.
 
 ## O que ficou pronto
 
-A lista de postes sai do seu sistema com o `send`, a equipe inspeciona no celular e cada poste não conforme volta com o `receive`, como uma nota com componente, severidade e posição. Ninguém exporta planilha nem redigita resultado.
+A lista de postes sai do seu sistema com o `send`, a equipe inspeciona no celular e cada poste não conforme volta com o `receive`, como uma nota com componente, severidade e posição.
 
 O código final está na tag `artigo-3` do repositório, e a `main` tem a versão mais recente. Os três comandos somam menos de 300 linhas em cada linguagem. Para adaptar, troque o `poles.csv` pela exportação do seu sistema e o arquivo de notas pela chamada que abre a ordem de serviço.
 
