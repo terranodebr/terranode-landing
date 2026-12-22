@@ -7,6 +7,9 @@ categoria: how-tos
 autor: george-silva
 publicadoEm: 2026-12-22
 draft: true
+capa:
+  src: "../../assets/blog/enviar-dados-pela-api-do-terranode/capa.webp"
+  alt: "Ilustração de um notebook sobre uma mesa, com linhas de código na tela, ligado por uma linha laranja a um poste de distribuição com transformador, ao lado de casas numa colina. A linha passa por três pontos: o primeiro está aceso e o segundo brilha."
 setores: [energia]
 recursos: [catalogos, cli-ia]
 ---
@@ -14,6 +17,10 @@ recursos: [catalogos, cli-ia]
 No [primeiro artigo](/blog/criar-chave-de-api-do-terranode/) desta série ficaram prontos a chave de API e o formulário de inspeção. Neste, a lista de postes sai do seu sistema de manutenção em um arquivo CSV, vira uma camada no TerraNode e entra num projeto que a equipe abre no celular.
 
 Quem faz isso é o comando `send`, o segundo do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples). Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-2/python/integracao-simples/send.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-2/javascript/integracao-simples/send.js), cada uma com menos de 150 linhas.
+
+![Diagrama da série em três artigos, um comando por artigo: prepare confere a chave e cria o formulário, send manda os postes e cria o projeto, receive recebe o webhook e grava as notas. O artigo 1 aparece como pronto e o artigo 2, send, está marcado como o atual.](../../assets/blog/enviar-dados-pela-api-do-terranode/tres-comandos.svg)
+
+*Os três comandos da série. Este artigo cobre o `send`.*
 
 ## A lista
 
