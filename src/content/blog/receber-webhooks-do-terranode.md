@@ -7,6 +7,9 @@ categoria: how-tos
 autor: george-silva
 publicadoEm: 2026-12-22
 draft: true
+capa:
+  src: "../../assets/blog/receber-webhooks-do-terranode/capa.webp"
+  alt: "Ilustração de um notebook sobre uma mesa, com linhas de código na tela, ligado por uma linha laranja a um poste de distribuição com transformador, ao lado de casas numa colina. A linha passa por três pontos: os dois primeiros estão acesos e o terceiro brilha."
 setores: [energia]
 recursos: [integracoes, cli-ia]
 ---
@@ -14,6 +17,10 @@ recursos: [integracoes, cli-ia]
 No [segundo artigo](/blog/enviar-dados-pela-api-do-terranode/) a lista de postes virou um projeto no celular da equipe. O eletricista vai a campo e responde ao formulário em cada poste. Quando o celular encontra sinal, as inspeções sobem para o TerraNode. Falta o caminho de volta, das inspeções até o seu sistema de manutenção.
 
 Daria para perguntar à API de tempos em tempos se chegou alguma coisa. Com um webhook, é o TerraNode que avisa. O comando `receive`, o terceiro do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples), recebe esse aviso, busca as inspeções e grava uma nota de manutenção para cada poste não conforme. Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-3/python/integracao-simples/receive.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-3/javascript/integracao-simples/receive.js), com cerca de cem linhas cada.
+
+![Diagrama da série em três artigos, um comando por artigo: prepare confere a chave e cria o formulário, send manda os postes e cria o projeto, receive recebe o webhook e grava as notas. Os artigos 1 e 2 aparecem como prontos e o artigo 3, receive, está marcado como o atual.](../../assets/blog/receber-webhooks-do-terranode/tres-comandos.svg)
+
+*Os três comandos da série. Este artigo cobre o `receive`.*
 
 ## O aviso
 
