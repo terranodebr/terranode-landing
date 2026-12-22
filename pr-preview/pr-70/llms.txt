@@ -62,7 +62,7 @@ Fatos principais:
 
 ## Blog
 
-- [Do sistema de manutenção ao poste, sem redigitar a lista](https://terranode.com.br/pr-preview/pr-70/blog/integracao-api-terranode-primeira-chamada/): Crie uma chave de API e deixe um script criar o formulário de inspeção de postes pela API do TerraNode, em Python ou em JavaScript, com Docker.
+- [Do sistema de manutenção ao poste, sem redigitar a lista](https://terranode.com.br/pr-preview/pr-70/blog/criar-chave-de-api-do-terranode/): Crie uma chave de API e deixe um script criar o formulário de inspeção de postes pela API do TerraNode, em Python ou em JavaScript, com Docker.
 - [Dados públicos que já estão no catálogo](https://terranode.com.br/pr-preview/pr-70/blog/dados-publicos-no-projeto-de-campo/): Use unidades de conservação, terras indígenas, processos minerários e limites municipais no projeto de campo sem baixar nem importar arquivos.
 - [Do campo ao QGIS](https://terranode.com.br/pr-preview/pr-70/blog/como-exportar-coletas-para-o-qgis/): Exporte o projeto do TerraNode em um GeoPackage com coletas, trajetos e fotos, e abra tudo no QGIS para montar o mapa e o relatório.
 - [O formulário que só pergunta o necessário](https://terranode.com.br/pr-preview/pr-70/blog/como-montar-um-formulario-de-campo/): Monte um formulário de coleta com campos que conferem CPF, limites e fotos no celular, e com perguntas que só aparecem quando fazem sentido.

@@ -1673,7 +1673,7 @@ Sim, a partir do plano Team, com um plugin do QGIS. O TerraNode leva o dado vali
 
 ## Do sistema de manutenção ao poste, sem redigitar a lista
 
-URL: https://terranode.com.br/pr-preview/pr-70/blog/integracao-api-terranode-primeira-chamada/
+URL: https://terranode.com.br/pr-preview/pr-70/blog/criar-chave-de-api-do-terranode/
 
 O primeiro de três artigos sobre integrar o TerraNode por API. Aqui ficam prontos a chave, o formulário de inspeção e a primeira chamada.
 
