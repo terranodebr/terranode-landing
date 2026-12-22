@@ -13,7 +13,7 @@ recursos: [catalogos, cli-ia]
 
 No [primeiro artigo](/blog/criar-chave-de-api-do-terranode/) desta série ficaram prontos a chave de API e o formulário de inspeção. Neste, a lista de postes sai do seu sistema de manutenção em um arquivo CSV, vira uma camada no TerraNode e entra num projeto que a equipe abre no celular.
 
-Quem faz isso é o comando `send`, o segundo do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples). Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-2/python/integracao-simples/send.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-2/javascript/integracao-simples/send.js), cada uma com menos de 150 linhas. Este artigo percorre o que o comando faz, na ordem em que faz, e mostra o que vai em cada chamada.
+Quem faz isso é o comando `send`, o segundo do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples). Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-2/python/integracao-simples/send.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-2/javascript/integracao-simples/send.js), cada uma com menos de 150 linhas.
 
 ## A lista
 
@@ -35,7 +35,7 @@ P-0011,-27.59598,-48.55031,Concreto duplo T,AL-09
 P-0012,-27.59595,-48.54990,Concreto circular,AL-09
 ```
 
-No uso de verdade, esse arquivo é a exportação do seu sistema. O TerraNode só exige os nomes de duas colunas. Para o CSV virar pontos no mapa, ele precisa de uma coluna `latitude` e uma `longitude`, com as coordenadas em WGS84. Sem elas, o arquivo entra como uma tabela sem geometria e os postes não aparecem no mapa.
+No uso de verdade, esse arquivo é a exportação do seu sistema. Para virar pontos no mapa, o CSV precisa de uma coluna `latitude` e uma `longitude`, com as coordenadas em WGS84. Sem elas, o arquivo entra como uma tabela sem geometria e os postes não aparecem no mapa.
 
 As outras colunas são suas. A `numero_do_poste` é a que o eletricista vai digitar no formulário, e é por ela que a inspeção volta para o poste certo no terceiro artigo.
 
@@ -53,13 +53,11 @@ TN_COLLECTORS=
 TN_MANAGERS=
 ```
 
-As duas listas existem por causa de duas regras do TerraNode.
-
 Um coletor só recebe no aplicativo os formulários em que foi registrado. Por isso o `send` põe cada pessoa de `TN_COLLECTORS` na equipe do projeto e também no formulário de inspeção.
 
-Um projeto só pode ser editado por quem o criou ou por quem é gestor dele. Aqui quem cria é a chave de API. Se ninguém mais for gestor, nenhuma pessoa consegue ajustar a equipe ou concluir o projeto pelo painel, nem mesmo um Gestor da organização. Ponha em `TN_MANAGERS` quem vai acompanhar a inspeção.
+Só edita um projeto quem o criou ou quem é gestor dele. Aqui quem cria é a chave de API. Se ninguém mais for gestor, nenhuma pessoa consegue ajustar a equipe ou concluir o projeto pelo painel, nem mesmo um Gestor da organização. Ponha em `TN_MANAGERS` quem vai acompanhar a inspeção.
 
-O comando procura cada e-mail entre os membros antes de enviar qualquer coisa. Se um deles não for membro, ele para ali e nada é criado.
+O comando procura cada e-mail entre os membros antes de enviar qualquer coisa. Se um deles não for membro, ele para ali e não cria nada.
 
 ## O envio do arquivo
 
@@ -79,7 +77,7 @@ A resposta traz o `id` do envio e um `upload_url`. A segunda chamada é um `PUT`
 
 Depois o TerraNode processa o arquivo, e isso não é imediato. A terceira chamada é um `GET` no envio, repetido a cada dois segundos até o `status` virar `ready` ou `failed`. Com `ready`, a resposta traz em `data_source_ids` a fonte de dados que o arquivo gerou. Com `failed`, o motivo vem em `error_message`.
 
-Cada envio gera uma fonte de dados nova. Não existe reenviar um arquivo para atualizar a fonte anterior. Por isso o comando põe a data no nome do arquivo e, como você vai ver a seguir, cria um projeto por rodada de inspeção.
+Cada envio gera uma fonte de dados nova. Não há como reenviar um arquivo para atualizar a fonte anterior. Por isso o comando põe a data no nome do arquivo e cria um projeto por rodada de inspeção.
 
 ## O projeto da rodada
 
@@ -157,7 +155,7 @@ Cada execução do `send` é uma rodada. Rodar de novo cria outra fonte de dados
 
 ## O que ficou pronto
 
-A lista de postes saiu de um arquivo e está no celular da equipe, sem ninguém importar nada no painel. O projeto tem a camada dos postes, o formulário de inspeção e as pessoas certas em cada papel. O código deste ponto está na tag `artigo-2` do repositório.
+A lista de postes saiu de um arquivo e está no celular da equipe, sem ninguém importar nada no painel. O projeto tem a camada dos postes, o formulário de inspeção e a equipe, com coletores e gestores. O código deste ponto está na tag `artigo-2` do repositório.
 
 No terceiro artigo a equipe volta do campo. O comando `receive` escuta o webhook que o TerraNode envia quando o celular sincroniza, busca as inspeções e grava uma nota de manutenção para cada poste não conforme.
 
