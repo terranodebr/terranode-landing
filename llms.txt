@@ -2,7 +2,7 @@
 
 > TerraNode é uma plataforma brasileira de coleta de dados geoespaciais em campo. O aplicativo funciona 100% offline, se integra ao ArcGIS Online e ao ArcGIS Enterprise, criptografa os dados no aparelho e no servidor e guarda tudo no Brasil. Os formulários podem ser montados à mão ou gerados por IA a partir de uma descrição do levantamento.
 
-A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. O TerraNode está em beta fechado com equipes de campo selecionadas; o lançamento público está previsto para os próximos meses, e quem entra na lista de espera é avisado primeiro.
+A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar, em https://app.terranode.com.br/cadastro.
 
 Fatos principais:
 

@@ -2,7 +2,7 @@
 
 > TerraNode é uma plataforma brasileira de coleta de dados geoespaciais em campo. O aplicativo funciona 100% offline, se integra ao ArcGIS Online e ao ArcGIS Enterprise, criptografa os dados no aparelho e no servidor e guarda tudo no Brasil. Os formulários podem ser montados à mão ou gerados por IA a partir de uma descrição do levantamento.
 
-A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. O TerraNode está em beta fechado com equipes de campo selecionadas; o lançamento público está previsto para os próximos meses, e quem entra na lista de espera é avisado primeiro.
+A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar, em https://app.terranode.com.br/cadastro.
 
 Fatos principais:
 
@@ -19,13 +19,13 @@ Fatos principais:
 
 URL: https://terranode.com.br/
 
-**Quando o TerraNode será lançado?**
+**Como funciona o teste grátis?**
 
-Estamos em beta fechado com equipes de campo selecionadas. O lançamento público está previsto para os próximos meses, e quem está na lista é avisado primeiro.
+Você cria a conta e usa o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar nada. Durante o teste: sem exportação de coletas, sem relatórios e 5 GB de armazenamento.
 
-**O que um early tester recebe?**
+**O que preciso para começar?**
 
-Acesso antecipado para sua equipe, onboarding acompanhado e um canal direto com o time do produto. Em troca, pedimos feedback das campanhas reais de campo.
+Um navegador para o painel web e celulares Android para a equipe de campo. Depois de criar a conta, você publica o primeiro formulário e a equipe já pode coletar, com ou sem sinal.
 
 **Funciona mesmo sem nenhum sinal?**
 
@@ -82,7 +82,7 @@ O TerraNode mantém catálogos de referência, como mapas base e limites oficiai
 
 ### Importe e estilize uma vez.
 
-Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.
+undefined
 
 ---
 
@@ -134,7 +134,7 @@ Escolha uma camada vetorial da sua organização e o TerraNode gera um campo par
 
 ### Monte o formulário do seu levantamento.
 
-Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.
+undefined
 
 ---
 
@@ -195,7 +195,7 @@ Camadas do ArcGIS e abas do Google Sheets funcionam como as que você envia: ent
 
 ### Leve para o campo o que você já mantém.
 
-Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.
+undefined
 
 ---
 
@@ -259,7 +259,7 @@ Os registros, as fotos e o trajeto de cada pessoa aparecem no mapa do projeto no
 
 ### Leve o projeto para onde o sinal não chega.
 
-Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.
+undefined
 
 ---
 
@@ -304,7 +304,7 @@ O aplicativo guarda tudo criptografado enquanto a equipe coleta offline e envia 
 
 ### Colete com a tranquilidade de saber onde seus dados estão.
 
-Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.
+undefined
 
 ---
 
@@ -343,7 +343,7 @@ O tn ainda não está publicado no pip. Ele roda com Python 3.12 ou mais novo. P
 
 ### Deixe o trabalho repetitivo com o agente.
 
-Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.
+undefined
 
 # Soluções por setor
 
@@ -1347,7 +1347,7 @@ Os dois coletam sem sinal. No TerraNode, cada ponto passa por uma fila de revis�
 | Fila de revisão com validar e rejeitar | Sim | Não informado |
 | Dashboards com gráficos | Painel de projeto | Sim, personalizáveis |
 | Formatos de exportação | CSV, GeoJSON, Shapefile | Não detalhado |
-| Disponibilidade | Beta fechado | Disponível, com teste grátis |
+| Disponibilidade | Disponível, com teste grátis de 21 dias | Disponível, com teste grátis |
 
 ### Diferenças
 
@@ -1356,7 +1356,7 @@ Os dois coletam sem sinal. No TerraNode, cada ponto passa por uma fila de revis�
 
 ### Onde o Mapa de Campo vai melhor
 
-O Mapa de Campo já está disponível, com teste sem cartão de crédito e preço por pessoa. Tem dashboards com indicadores e gráficos para acompanhar a operação em tela cheia. Se sua equipe precisa começar esta semana, ele resolve.
+O Mapa de Campo tem teste sem cartão de crédito e preço por pessoa. Tem dashboards com indicadores e gráficos para acompanhar a operação em tela cheia, que o TerraNode ainda não oferece.
 
 ### Perguntas frequentes
 
@@ -1487,7 +1487,7 @@ O QField leva para o campo um projeto feito no QGIS. O TerraNode monta o formul�
 
 **O TerraNode é gratuito como o QField?**
 
-O preço ainda não foi divulgado. Quem entra na lista de espera usa o TerraNode antes do lançamento.
+Não. O TerraNode é pago, e dá para usar por 21 dias sem pagar, com os recursos do plano Profissional.
 
 ### Fontes (consultadas em 23/10/2026)
 
@@ -1616,7 +1616,7 @@ O resultado vai parar em uma pasta compartilhada, em um arquivo chamado `UCs_fin
 
 Esses dados já estão no catálogo do TerraNode. A equipe do TerraNode mantém cópias das fontes oficiais, e a atualização é automática. Você só escolhe a camada.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### O que já está lá
 
@@ -1688,7 +1688,7 @@ Nessa passagem, os dados costumam se espalhar. As respostas saem em uma planilha
 
 O TerraNode entrega o projeto em um arquivo só. Dentro dele há um GeoPackage com as coletas, os trajetos e o limite do projeto, e uma pasta com as mídias organizadas por coleta.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Antes de exportar, veja o que ainda está no campo
 
@@ -1762,7 +1762,7 @@ O custo aparece no escritório, onde alguém passa dias limpando os dados. O CPF
 
 Um bom formulário digital confere a resposta na hora, com o coletor ainda na frente do poste, e esconde as perguntas que não se aplicam. A seguir, montamos um assim no TerraNode.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Comece pelo que você já tem
 
@@ -1828,7 +1828,7 @@ Por causa dessa planilha, trocar de ferramenta assusta. Ninguém quer redigitar 
 
 No TerraNode não precisa. Você envia o XLSForm, e ele monta o formulário. Nem tudo tem equivalente, e a importação mostra o que ficou de fora para você ajustar.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Encontre a planilha
 
@@ -1902,7 +1902,7 @@ Em muitas equipes, essa conferência acontece fora do sistema. Alguém abre uma 
 
 No TerraNode, a conferência faz parte do projeto. Cada coleta espera uma decisão, um revisor aprova ou rejeita com um comentário, e a decisão fica guardada junto da coleta.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Antes da campanha, ligue a regra
 
@@ -1968,7 +1968,7 @@ Uma pasta de projeto raramente chega arrumada. A deste exemplo tem quatro Shapef
 
 A pasta entra no TerraNode como um único `.zip` e termina como sete fontes de dados no catálogo: quatro camadas do IBGE, duas abas da planilha e um raster. No caminho, ele abre o pacote, encontra as camadas, procura coordenadas nas planilhas e prepara cada fonte separadamente.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### O TerraNode abre a pasta inteira
 
@@ -2036,7 +2036,7 @@ Uma camada de usinas chega ao catálogo como uma coleção de pontos iguais. No 
 
 Vamos acompanhar essa camada até o celular. No catálogo, as usinas ganham cores por tipo, um marcador de barragem e rótulos com seus nomes. O estilo passa para os projetos que usam a camada e segue no pacote offline. Assim, a equipe encontra em campo o mesmo mapa que foi preparado no escritório.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### O desenho começa no catálogo
 
@@ -2128,7 +2128,7 @@ O app do TerraNode guarda no celular tudo o que a coleta precisa e envia os dado
 
 Este guia acompanha um dia de campo da véspera até a volta. As telas são do app real, com um projeto de exemplo chamado Supressão Floripa. O guia parte de um projeto já criado. Se você ainda precisa colocar as camadas da equipe nele, comece por [como levar um Shapefile para o campo](https://terranode.com.br/blog/como-levar-um-shapefile-para-o-campo/).
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Na véspera, com internet
 
@@ -2227,7 +2227,7 @@ Copiar o arquivo para o celular não resolve. Um Shapefile são pelo menos três
 
 No TerraNode, você envia o Shapefile para um catálogo e escolhe a camada em um projeto. O TerraNode monta um pacote offline, e a equipe baixa esse pacote no app. Este guia segue esse caminho, do `.zip` no computador até o teste em modo avião, e termina com um uso a mais, o de deixar a camada preencher o formulário.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### No computador, monte o .zip
 
