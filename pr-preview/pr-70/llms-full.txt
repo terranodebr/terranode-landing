@@ -1718,7 +1718,7 @@ TN_API_URL=https://api.terranode.com.br
 TN_TOKEN=paste-the-api-key-secret-here
 ```
 
-Atenção ao endereço. A API responde em `api.terranode.com.br`. O painel fica em `app.terranode.com.br`, e uma chamada para lá devolve HTML com status 200, o que rende um erro de JSON bem pouco explicativo.
+A API responde em `api.terranode.com.br`. O painel fica em `app.terranode.com.br`, e uma chamada para lá devolve HTML com status 200, o que rende um erro de JSON bem pouco explicativo.
 
 ### O formulário em um arquivo
 
@@ -1734,7 +1734,7 @@ O eletricista responde a um formulário curto em cada poste. No repositório, es
 | Fotos | Fotos | `fotos` | |
 | Observação | Texto longo | `observacao` | |
 
-A terceira coluna é a que interessa à integração. A chave é o nome do campo nas respostas da API, e o código do terceiro artigo lê cada inspeção por ela. Depois da primeira coleta as chaves travam, então vale decidir os nomes antes de alguém ir a campo.
+A chave é o nome do campo nas respostas da API, e é por ela que o código do terceiro artigo lê cada inspeção. Depois da primeira coleta as chaves travam, então vale decidir os nomes antes de alguém ir a campo.
 
 Este é o arquivo inteiro. O `prepare` envia exatamente isso como corpo do `POST /surveys`.
 
@@ -1822,11 +1822,11 @@ Este é o arquivo inteiro. O `prepare` envia exatamente isso como corpo do `POST
 
 `name` e `slug` são o nome e o identificador do formulário. Dentro de `schema`, `x-terranode-order` dá a ordem dos campos, e `properties` traz um campo por chave, com o rótulo, o tipo e as regras.
 
-Duas escolhas desse arquivo existem por causa da integração. A primeira é `allow_new_entry` desligado nos campos de escolha. Um campo de escolha pode aceitar texto novo digitado pelo coletor. Com isso ligado, um dia alguém digita "nao conforme" no celular, o script compara com "Não conforme" e o defeito passa sem nota.
+Nos campos de escolha, `allow_new_entry` está desligado por causa da integração. Com ele ligado, o coletor pode digitar uma opção que não está na lista. Um dia alguém digita "nao conforme" no celular, o script compara com "Não conforme" e o defeito passa sem nota.
 
-A segunda são as regras em `x-terranode-show-when`. Componente, Severidade e Fotos só aparecem quando a situação é "Não conforme". A descrição do dano só aparece quando a severidade é "Alta", e nesse caso é obrigatória, porque um campo obrigatório com condição só é exigido quando está na tela. Num poste em bom estado, o eletricista preenche o número, marca "Conforme" e envia.
+As regras em `x-terranode-show-when` dizem quando cada campo aparece. Componente, Severidade e Fotos só aparecem quando a situação é "Não conforme". A descrição do dano só aparece quando a severidade é "Alta", e nesse caso é obrigatória, porque um campo obrigatório com condição só é exigido quando está na tela. Num poste em bom estado, o eletricista preenche o número, marca "Conforme" e envia.
 
-O mesmo formulário pode ser montado à mão, em **Formulários**, no painel. Com o arquivo, as chaves saem iguais às que o código espera.
+Você pode montar o mesmo formulário à mão, em **Formulários**, no painel. Com o arquivo, as chaves saem iguais às que o código espera.
 
 ### A primeira chamada
 
@@ -1967,7 +1967,7 @@ Quando dá errado, o status diz onde olhar. Com `401`, o token está ausente, ex
 
 ### O que ficou pronto
 
-A chave existe, tem papel de Editor e vence em 90 dias. O formulário está na organização, com as chaves que o código dos próximos artigos vai ler. O código deste ponto está na tag `artigo-1` do repositório, e a `main` tem a versão mais recente.
+A chave tem papel de Editor e vence em 90 dias. O formulário está na organização, com as chaves que o código dos próximos artigos vai ler. O código deste ponto está na tag `artigo-1` do repositório, e a `main` tem a versão mais recente.
 
 No próximo artigo, o `send` pega um CSV de postes e cria com ele um projeto de inspeção, já com o formulário e a equipe.
 
