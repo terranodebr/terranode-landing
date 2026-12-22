@@ -1687,7 +1687,7 @@ Este primeiro artigo cuida do que os outros dois precisam: uma chave de API e o 
 
 ### Os três comandos
 
-Cada artigo acrescenta um comando ao repositório. O deste se chama `preparar`. Ele confirma a chave e cria o formulário de inspeção, se ainda não houver um. No segundo artigo entra o `enviar`, que cria um projeto com a lista de postes no mapa. O terceiro traz o `receber`, um servidor pequeno que o TerraNode avisa por webhook quando a equipe sincroniza, e que grava as notas de manutenção.
+Cada artigo acrescenta um comando ao repositório. O deste se chama `prepare`. Ele confirma a chave e cria o formulário de inspeção, se ainda não houver um. No segundo artigo entra o `send`, que cria um projeto com a lista de postes no mapa. O terceiro traz o `receive`, um servidor pequeno que o TerraNode avisa por webhook quando a equipe sincroniza, e que grava as notas de manutenção.
 
 Os três usam a API pública do TerraNode, a mesma do painel web e do aplicativo. Antes de começar, confira na [página de preços](https://terranode.com.br/pr-preview/pr-70/precos/) se o plano da sua organização inclui chaves de API e webhooks.
 
@@ -1715,14 +1715,14 @@ O `.env` tem duas variáveis e fica fora do Git.
 
 ```bash
 TN_API_URL=https://api.terranode.com.br
-TN_TOKEN=cole-aqui-o-segredo-da-chave
+TN_TOKEN=paste-the-api-key-secret-here
 ```
 
 Atenção ao endereço. A API responde em `api.terranode.com.br`. O painel fica em `app.terranode.com.br`, e uma chamada para lá devolve HTML com status 200, o que rende um erro de JSON bem pouco explicativo.
 
 ### O formulário em um arquivo
 
-O eletricista responde a um formulário curto em cada poste. No repositório, esse formulário é o arquivo `formulario.json`, com sete campos.
+O eletricista responde a um formulário curto em cada poste. No repositório, esse formulário é o arquivo `form.json`, com sete campos.
 
 | Rótulo | Tipo | Chave | Opções |
 | --- | --- | --- | --- |
@@ -1736,7 +1736,7 @@ O eletricista responde a um formulário curto em cada poste. No repositório, es
 
 A terceira coluna é a que interessa à integração. A chave é o nome do campo nas respostas da API, e o código do terceiro artigo lê cada inspeção por ela. Depois da primeira coleta as chaves travam, então vale decidir os nomes antes de alguém ir a campo.
 
-Este é o arquivo inteiro. O `preparar` envia exatamente isso como corpo do `POST /surveys`.
+Este é o arquivo inteiro. O `prepare` envia exatamente isso como corpo do `POST /surveys`.
 
 ```json
 {
@@ -1830,12 +1830,12 @@ O mesmo formulário pode ser montado à mão, em **Formulários**, no painel. Co
 
 ### A primeira chamada
 
-O `preparar` faz até três chamadas. Começa por `GET /auth/me`, que devolve o dono do token e a organização dele. Depois procura o formulário em `/surveys/inspecao-de-postes`. Se a resposta for `404`, ele envia o `formulario.json` com `POST /surveys`, e o formulário passa a existir na organização.
+O `prepare` faz até três chamadas. Começa por `GET /auth/me`, que devolve o dono do token e a organização dele. Depois procura o formulário em `/surveys/inspecao-de-postes`. Se a resposta for `404`, ele envia o `form.json` com `POST /surveys`, e o formulário passa a existir na organização.
 
-Este é o `preparar.py` inteiro. A única dependência é o `httpx`.
+Este é o `prepare.py` inteiro. A única dependência é o `httpx`.
 
 ```python
-"""Confere a chave de API e cria o formulário de inspeção, se ele ainda não existir."""
+"""Checks the API key and creates the inspection form if it does not exist yet."""
 
 import json
 import os
@@ -1850,43 +1850,43 @@ api = httpx.Client(
 )
 
 def main():
-    eu = api.get("/auth/me").raise_for_status().json()
-    organizacao = eu["memberships"][0]
-    print(f"Organização: {organizacao['org_slug']}")
-    print(f"Papel da chave: {organizacao['role']}")
+    me = api.get("/auth/me").raise_for_status().json()
+    membership = me["memberships"][0]
+    print(f"Organization: {membership['org_slug']}")
+    print(f"Key role: {membership['role']}")
 
-    definicao = json.loads(Path("formulario.json").read_text(encoding="utf-8"))
-    resposta = api.get(f"/surveys/{definicao['slug']}")
-    criado = resposta.status_code == 404
-    if criado:
-        resposta = api.post("/surveys", json=definicao)
-    formulario = resposta.raise_for_status().json()
+    definition = json.loads(Path("form.json").read_text(encoding="utf-8"))
+    response = api.get(f"/surveys/{definition['slug']}")
+    created = response.status_code == 404
+    if created:
+        response = api.post("/surveys", json=definition)
+    form = response.raise_for_status().json()
 
-    estado = "criado" if criado else "já existia"
-    print(f"Formulário {estado}: {formulario['name']}, revisão {formulario['revision']}")
-    campos = formulario["schema"]["properties"]
-    for chave in formulario["schema"]["x-terranode-order"]:
-        print(f"  {chave:<19} {campos[chave].get('title') or ''}")
+    state = "created" if created else "already exists"
+    print(f"Form {state}: {form['name']}, revision {form['revision']}")
+    fields = form["schema"]["properties"]
+    for key in form["schema"]["x-terranode-order"]:
+        print(f"  {key:<19} {fields[key].get('title') or ''}")
 
 if __name__ == "__main__":
     try:
         main()
-    except httpx.HTTPStatusError as erro:
-        pedido = erro.request
-        sys.exit(f"Erro {erro.response.status_code} em {pedido.method} {pedido.url.path}: {erro.response.text}")
+    except httpx.HTTPStatusError as error:
+        request = error.request
+        sys.exit(f"Error {error.response.status_code} on {request.method} {request.url.path}: {error.response.text}")
 ```
 
-E este é o `preparar.js`, que usa o `fetch` do próprio Node e não tem dependências.
+E este é o `prepare.js`, que usa o `fetch` do próprio Node e não tem dependências.
 
 ```js
-// Confere a chave de API e cria o formulário de inspeção, se ele ainda não existir.
+// Checks the API key and creates the inspection form if it does not exist yet.
 
 import { readFile } from "node:fs/promises";
 
-const base = `${process.env.TN_API_URL}/api/v1`;
+const baseUrl = `${process.env.TN_API_URL}/api/v1`;
 
-function api(caminho, { method = "GET", body } = {}) {
-  return fetch(base + caminho, {
+function api(path, { method = "GET", body } = {}) {
+  return fetch(baseUrl + path, {
     method,
     headers: {
       Authorization: `Bearer ${process.env.TN_TOKEN}`,
@@ -1896,40 +1896,40 @@ function api(caminho, { method = "GET", body } = {}) {
   });
 }
 
-async function json(resposta) {
-  if (!resposta.ok) {
-    const caminho = new URL(resposta.url).pathname;
-    throw new Error(`Erro ${resposta.status} em ${caminho}: ${await resposta.text()}`);
+async function json(response) {
+  if (!response.ok) {
+    const path = new URL(response.url).pathname;
+    throw new Error(`Error ${response.status} on ${path}: ${await response.text()}`);
   }
-  return resposta.json();
+  return response.json();
 }
 
 async function main() {
-  const eu = await json(await api("/auth/me"));
-  const organizacao = eu.memberships[0];
-  console.log(`Organização: ${organizacao.org_slug}`);
-  console.log(`Papel da chave: ${organizacao.role}`);
+  const me = await json(await api("/auth/me"));
+  const membership = me.memberships[0];
+  console.log(`Organization: ${membership.org_slug}`);
+  console.log(`Key role: ${membership.role}`);
 
-  const definicao = JSON.parse(await readFile("formulario.json", "utf8"));
-  let resposta = await api(`/surveys/${definicao.slug}`);
-  const criado = resposta.status === 404;
-  if (criado) {
-    resposta = await api("/surveys", { method: "POST", body: definicao });
+  const definition = JSON.parse(await readFile("form.json", "utf8"));
+  let response = await api(`/surveys/${definition.slug}`);
+  const created = response.status === 404;
+  if (created) {
+    response = await api("/surveys", { method: "POST", body: definition });
   }
-  const formulario = await json(resposta);
+  const form = await json(response);
 
-  const estado = criado ? "criado" : "já existia";
-  console.log(`Formulário ${estado}: ${formulario.name}, revisão ${formulario.revision}`);
-  const campos = formulario.schema.properties;
-  for (const chave of formulario.schema["x-terranode-order"]) {
-    console.log(`  ${chave.padEnd(19)} ${campos[chave].title ?? ""}`);
+  const state = created ? "created" : "already exists";
+  console.log(`Form ${state}: ${form.name}, revision ${form.revision}`);
+  const fields = form.schema.properties;
+  for (const key of form.schema["x-terranode-order"]) {
+    console.log(`  ${key.padEnd(19)} ${fields[key].title ?? ""}`);
   }
 }
 
 try {
   await main();
-} catch (erro) {
-  console.error(erro.message);
+} catch (error) {
+  console.error(error.message);
   process.exit(1);
 }
 ```
@@ -1940,15 +1940,15 @@ Para rodar:
 
 ```bash
 docker build -t integracao .
-docker run --rm --env-file .env integracao preparar
+docker run --rm --env-file .env integracao prepare
 ```
 
 A saída deve ser parecida com esta:
 
 ```text
-Organização: sua-organizacao
-Papel da chave: editor
-Formulário criado: Inspeção de postes, revisão 1
+Organization: sua-organizacao
+Key role: editor
+Form created: Inspeção de postes, revision 1
   numero_do_poste     Número do poste
   situacao            Situação
   componente          Componente
@@ -1961,15 +1961,15 @@ Formulário criado: Inspeção de postes, revisão 1
 
 O último campo não está no arquivo. O TerraNode acrescenta a localização do envio a todo formulário, e é ela que põe cada inspeção no mapa.
 
-O formulário só precisa ser criado uma vez. Se você rodar o `preparar` de novo, ele encontra o formulário que já existe e só lista os campos.
+O formulário só precisa ser criado uma vez. Se você rodar o `prepare` de novo, ele encontra o formulário que já existe e só lista os campos.
 
-Quando dá errado, o status diz onde olhar. Com `401`, o token está ausente, expirado ou revogado, e o primeiro suspeito é um segredo colado pela metade no `.env`. O `402` vem quando o plano da organização não inclui chaves de API. Um `403` na criação do formulário indica uma chave com papel de Coletor. E se você mexer no `formulario.json` e errar, a API responde `400` com a lista dos campos com problema.
+Quando dá errado, o status diz onde olhar. Com `401`, o token está ausente, expirado ou revogado, e o primeiro suspeito é um segredo colado pela metade no `.env`. O `402` vem quando o plano da organização não inclui chaves de API. Um `403` na criação do formulário indica uma chave com papel de Coletor. E se você mexer no `form.json` e errar, a API responde `400` com a lista dos campos com problema.
 
 ### O que ficou pronto
 
 A chave existe, tem papel de Editor e vence em 90 dias. O formulário está na organização, com as chaves que o código dos próximos artigos vai ler. O código deste ponto está na tag `artigo-1` do repositório, e a `main` tem a versão mais recente.
 
-No próximo artigo, o `enviar` pega um CSV de postes e cria com ele um projeto de inspeção, já com o formulário e a equipe.
+No próximo artigo, o `send` pega um CSV de postes e cria com ele um projeto de inspeção, já com o formulário e a equipe.
 
 Paginação, erros e as outras convenções da API estão na [documentação da API](https://docs.terranode.com.br/desenvolvedores/api/). Regenerar e revogar chaves, em [chaves de API e dispositivos](https://docs.terranode.com.br/organizacao/chaves-e-dispositivos/).
 
