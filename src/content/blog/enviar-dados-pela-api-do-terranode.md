@@ -11,7 +11,7 @@ setores: [energia]
 recursos: [catalogos, cli-ia]
 ---
 
-No [primeiro artigo](/blog/integracao-api-terranode-primeira-chamada/) desta série ficaram prontos a chave de API e o formulário de inspeção. Neste, a lista de postes sai do seu sistema de manutenção em um arquivo CSV, vira uma camada no TerraNode e entra num projeto que a equipe abre no celular.
+No [primeiro artigo](/blog/criar-chave-de-api-do-terranode/) desta série ficaram prontos a chave de API e o formulário de inspeção. Neste, a lista de postes sai do seu sistema de manutenção em um arquivo CSV, vira uma camada no TerraNode e entra num projeto que a equipe abre no celular.
 
 Quem faz isso é o comando `send`, o segundo do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples). Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-2/python/integracao-simples/send.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-2/javascript/integracao-simples/send.js), cada uma com menos de 150 linhas. Este artigo percorre o que o comando faz, na ordem em que faz, e mostra o que vai em cada chamada.
 
