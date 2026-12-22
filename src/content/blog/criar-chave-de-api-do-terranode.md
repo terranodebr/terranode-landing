@@ -2,24 +2,31 @@
 title: "Criar chave de API do TerraNode para integrar seu sistema"
 description: "Crie uma chave de API e deixe um script criar o formulário de inspeção de postes pela API do TerraNode, em Python ou em JavaScript, com Docker."
 h1: "Do sistema de manutenção ao poste, sem redigitar a lista"
-subtitulo: "O primeiro de três artigos sobre integrar o TerraNode por API. Aqui ficam prontos a chave, o formulário de inspeção e a primeira chamada."
+subtitulo: "Este é o primeiro de três artigos sobre a integração do TerraNode via API. Vamos preparar a chave, configurar o formulário de inspeção e fazer a primeira chamada."
 categoria: how-tos
 autor: george-silva
 publicadoEm: 2026-12-22
 draft: true
+capa:
+  src: "../../assets/blog/criar-chave-de-api-do-terranode/capa.webp"
+  alt: "Ilustração de um notebook sobre uma mesa, com linhas de código na tela, ligado por uma linha laranja a um poste de distribuição com transformador, ao lado de casas numa colina. A linha passa por três pontos, e só o primeiro está aceso."
 setores: [energia]
 recursos: [formularios, cli-ia]
 ---
 
 Quem cuida da manutenção de uma rede de distribuição já tem, em algum sistema, a lista dos postes que precisam de inspeção. O caminho dessa lista até o campo costuma ser manual. Alguém exporta para uma planilha e importa no painel. No fim do dia, a mesma pessoa abre as inspeções com defeito e digita as notas de manutenção de volta no sistema de origem.
 
-Esta série de postagens troca esse vai e vem por uma integração com o TerraNode. Ela manda a lista de postes para o TerraNode, espera a equipe sincronizar e grava uma nota de manutenção para cada poste não conforme. O código está no repositório [terranode-examples](https://github.com/terranodebr/terranode-examples), em [Python](https://github.com/terranodebr/terranode-examples/tree/main/python/integracao-simples) e em [JavaScript](https://github.com/terranodebr/terranode-examples/tree/main/javascript/integracao-simples), com as mesmas funções e um Dockerfile em cada versão.
+A ideia desta série é tirar você desse vai e vem. A integração manda a lista de postes para o TerraNode, espera a equipe sincronizar e grava uma nota de manutenção para cada poste não conforme. Todo o código está no [terranode-examples](https://github.com/terranodebr/terranode-examples), em [Python](https://github.com/terranodebr/terranode-examples/tree/main/python/integracao-simples) ou [JavaScript](https://github.com/terranodebr/terranode-examples/tree/main/javascript/integracao-simples), à sua escolha. As duas versões funcionam igual e vêm com Dockerfile.
 
-Este primeiro artigo cuida do que os outros dois precisam: uma chave de API e o formulário da inspeção, que o próprio script cria pela API.
+Neste primeiro artigo, vamos deixar pronto o que os outros dois vão usar: uma chave de API e o formulário de inspeção. E o formulário você nem precisa montar à mão, porque o próprio script cria ele pela API.
 
 ## Os três comandos
 
 Cada artigo acrescenta um comando ao repositório. O deste se chama `prepare`. Ele confirma a chave e cria o formulário de inspeção, se ainda não houver um. No segundo artigo entra o `send`, que cria um projeto com a lista de postes no mapa. O terceiro traz o `receive`, um servidor pequeno que o TerraNode avisa por webhook quando a equipe sincroniza, e que grava as notas de manutenção.
+
+![Diagrama da série em três artigos, um comando por artigo: prepare confere a chave e cria o formulário, send manda os postes e cria o projeto, receive recebe o webhook e grava as notas. O artigo 1, prepare, está marcado como o atual.](../../assets/blog/criar-chave-de-api-do-terranode/tres-comandos.svg)
+
+*Os três comandos da série. Este artigo cobre o `prepare`.*
 
 Os três usam a API pública do TerraNode, a mesma do painel web e do aplicativo. Antes de começar, confira na [página de preços](/precos/) se o plano da sua organização inclui chaves de API e webhooks.
 
@@ -31,7 +38,7 @@ Quem cria a chave é um Gestor. Em **Configurações**, na aba **API**, o botão
 
 Editor é o menor papel que serve aqui. A chave precisa criar o formulário neste artigo e importar dados e criar projetos no segundo, e o papel de Coletor não faz nenhuma dessas coisas. Convidar pessoas e criar outras chaves continua fora do alcance dela, o que limita o dano de um segredo vazado.
 
-O segredo aparece uma vez só, na tela seguinte à criação, e não há como consultar depois. Se você perder, **Regenerar** troca o segredo da mesma chave e o antigo para de funcionar na hora.
+O segredo só vai aparecer uma vez. Copie antes de sair da tela, porque depois não será possível ver de novo. Perdeu? **Regenerar** cria outro para a mesma chave, e o antigo para de funcionar na hora.
 
 <!-- print: aba API em Configurações, com a chave inspecao-de-postes recém-criada e o segredo visível -->
 
@@ -160,7 +167,7 @@ Nos campos de escolha, `allow_new_entry` está desligado por causa da integraç�
 
 As regras em `x-terranode-show-when` dizem quando cada campo aparece. Componente, Severidade e Fotos só aparecem quando a situação é "Não conforme". A descrição do dano só aparece quando a severidade é "Alta", e nesse caso é obrigatória, porque um campo obrigatório com condição só é exigido quando está na tela. Num poste em bom estado, o eletricista preenche o número, marca "Conforme" e envia.
 
-Você pode montar o mesmo formulário à mão, em **Formulários**, no painel. Com o arquivo, as chaves saem iguais às que o código espera.
+Também é possível criar o formulário manualmente, na seção de **Formulários**. Mas usando o arquivo, as chaves saem certinhas, do jeito que o código espera.
 
 ## A primeira chamada
 
@@ -305,7 +312,7 @@ Quando dá errado, o status diz onde olhar. Com `401`, o token está ausente, ex
 
 ## O que ficou pronto
 
-A chave tem papel de Editor e vence em 90 dias. O formulário está na organização, com as chaves que o código dos próximos artigos vai ler. O código deste ponto está na tag `artigo-1` do repositório, e a `main` tem a versão mais recente.
+Pronto! Você já tem uma chave com permissão de **Editor** que é válida por 90 dias, e o formulário está criado na organização. Ele inclui os campos que vamos usar nos próximos artigos. O código deste artigo está na tag `artigo-1`; a versão mais recente está na `main`.
 
 No próximo artigo, o `send` pega um CSV de postes e cria com ele um projeto de inspeção, já com o formulário e a equipe.
 
