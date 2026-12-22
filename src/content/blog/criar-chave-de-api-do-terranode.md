@@ -1,5 +1,5 @@
 ---
-title: "Integração com a API do TerraNode: a primeira chamada"
+title: "Criar chave de API do TerraNode para integrar seu sistema"
 description: "Crie uma chave de API e deixe um script criar o formulário de inspeção de postes pela API do TerraNode, em Python ou em JavaScript, com Docker."
 h1: "Do sistema de manutenção ao poste, sem redigitar a lista"
 subtitulo: "O primeiro de três artigos sobre integrar o TerraNode por API. Aqui ficam prontos a chave, o formulário de inspeção e a primeira chamada."
