@@ -29,8 +29,9 @@
 <p>A chave de API é a credencial de um script. Ela pertence à organização, tem um papel como qualquer membro e não depende da conta de uma pessoa.</p>
 <p>Quem cria a chave é um Gestor. Em <strong>Configurações</strong>, na aba <strong>API</strong>, o botão <strong>Nova chave</strong> pede um nome, as permissões e a validade. Nos exemplos a chave se chama <code>inspecao-de-postes</code>, tem as permissões de <strong>Editor</strong> e vale 90 dias. Evite a opção sem validade. Uma chave que nunca expira continua valendo anos depois, num servidor de que ninguém lembra mais.</p>
 <p>Editor é o menor papel que serve aqui. A chave precisa criar o formulário neste artigo e importar dados e criar projetos no segundo, e o papel de Coletor não faz nenhuma dessas coisas. Convidar pessoas e criar outras chaves continua fora do alcance dela, o que limita o dano de um segredo vazado.</p>
+<p><img alt="Janela Nova chave de API com o nome inspecao-de-postes, as permissões Gestor, Editor e Coletor, com Editor marcado, a validade de 90 dias e o botão Criar chave" loading="lazy" decoding="async" width="939" height="954" src="/pr-preview/pr-70/_astro/nova-chave.DMsForgM_Z2lCPre.webp"></p>
+<p><em>A chave do exemplo: papel de Editor e validade de 90 dias.</em></p>
 <p>O segredo só vai aparecer uma vez. Copie antes de sair da tela, porque depois não será possível ver de novo. Perdeu? <strong>Regenerar</strong> cria outro para a mesma chave, e o antigo para de funcionar na hora.</p>
-<!-- print: aba API em Configurações, com a chave inspecao-de-postes recém-criada e o segredo visível -->
 <h2 id="o-env">O .env</h2>
 <p>Clone o repositório e entre na pasta da sua linguagem. Os comandos abaixo são os do Python, e para JavaScript só muda a pasta.</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">git</span><span style="color:#9ECBFF"> clone</span><span style="color:#9ECBFF"> https://github.com/terranodebr/terranode-examples.git</span></span>
