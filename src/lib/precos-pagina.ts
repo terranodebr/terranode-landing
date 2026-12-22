@@ -36,7 +36,36 @@ export const htmlPerguntas = (itens: Pergunta[]) =>
 /** Where the calculator starts: the smallest team a plan includes. */
 const equipeInicial = (planos: Plano[]) => Math.min(...planos.flatMap((p) => p.coletores ?? []), 5);
 
-function htmlCalculadora({ planos, pacotes, mesesGratis }: Precos): string {
+/** Monthly or annual, over the cards: it changes the price each card shows. */
+const htmlCobranca = ({ mesesGratis }: Precos) => `
+    <fieldset class="tn-precos-cobranca">
+      <legend class="tn-precos-sr">Forma de pagamento</legend>
+      <label><input type="radio" name="tn-precos-cobranca" value="mensal" checked data-precos-cobranca><span>Mensal</span></label>
+      <label><input type="radio" name="tn-precos-cobranca" value="anual" data-precos-cobranca><span>Anual${mesesGratis ? ` <em>${mesesGratis} meses grátis</em>` : ""}</span></label>
+    </fieldset>`;
+
+/**
+ * Each plan's price in one row, at the top of the calculator. It sticks under the header
+ * while the calculator is on screen, so the prices stay in sight while the sliders move.
+ */
+function htmlFixo({ planos }: Precos): string {
+  const base = (p: Plano) => total(p, equipeInicial(planos))!;
+  const itens = planos.map(
+    (p) => `
+        <li class="tn-precos-fixo__plano${p.id === TESTE.plano ? " tn-precos-fixo__plano--destaque" : ""}" data-fixo-plano="${esc(p.id)}">
+          <span class="tn-precos-fixo__nome">${esc(p.nome)}</span>
+          <span class="tn-precos-fixo__valor"><span data-fixo-total>${brl(base(p).mensal)}</span><small data-fixo-periodo>/mês</small></span>
+        </li>`,
+  );
+  return `
+      <div class="tn-precos-fixo">
+        <ul class="tn-precos-fixo__lista" aria-label="Valor de cada plano">${itens.join("")}
+        </ul>
+      </div>`;
+}
+
+function htmlCalculadora(precos: Precos): string {
+  const { planos, pacotes } = precos;
   const inicial = equipeInicial(planos);
   const editoresLivres = planos.every((p) => p.recursos.editor_seats === null);
   const campos = pacotes
@@ -54,14 +83,10 @@ function htmlCalculadora({ planos, pacotes, mesesGratis }: Precos): string {
     )
     .join("");
   return `
+    <div class="tn-precos-ajuste" id="calcular">${htmlFixo(precos)}
     <div class="tn-precos-calc">
       <div class="tn-precos-calc__topo">
         <h2 class="tn-precos-calc__titulo">Calcule o valor para a sua equipe</h2>
-        <fieldset class="tn-precos-cobranca">
-          <legend class="tn-precos-sr">Forma de pagamento</legend>
-          <label><input type="radio" name="tn-precos-cobranca" value="mensal" checked data-precos-cobranca><span>Mensal</span></label>
-          <label><input type="radio" name="tn-precos-cobranca" value="anual" data-precos-cobranca><span>Anual${mesesGratis ? ` <em>${mesesGratis} meses grátis</em>` : ""}</span></label>
-        </fieldset>
       </div>
       <div class="tn-precos-calc__campos">
         <div class="tn-precos-campo" data-precos-campo="${COLETORES}" data-pacote="1">
@@ -74,6 +99,7 @@ function htmlCalculadora({ planos, pacotes, mesesGratis }: Precos): string {
           ${editoresLivres ? '<p class="tn-precos-campo__ajuda">Gestores e editores não entram na conta.</p>' : ""}
         </div>${campos}
       </div>
+    </div>
     </div>
     <p class="tn-precos-sr" aria-live="polite" data-precos-status></p>`;
 }
@@ -161,7 +187,7 @@ const htmlPacotes = ({ pacotes }: Precos) =>
         <h3 class="tn-precos-extra__nome">${esc(EXTRAS_CALCULADORA[k.recurso].nomePacote)}</h3>
         <p class="tn-precos-extra__valor">${brl(k.mensal!)}<small>/mês</small></p>
         <p class="tn-precos-extra__texto">${esc(EXTRAS_CALCULADORA[k.recurso].soma(k.tamanho))}</p>
-        <a href="#planos" class="tn-rec-btn" data-mp-cta="precos_pacote_${esc(k.recurso)}">Calcular o valor</a>
+        <a href="#calcular" class="tn-rec-btn" data-mp-cta="precos_pacote_${esc(k.recurso)}">Calcular o valor</a>
       </article>`,
     )
     .join("");
@@ -184,9 +210,17 @@ const ofertasLd = ({ planos }: Precos) => ({
 // ---- The calculator ----
 
 // Each slider covers the usual range and its number field takes any value; each keeps the
-// other in step, and every card recomputes its total.
+// other in step, and every card and the row of prices over the sliders recompute the total.
 function ligaCalculadora(raiz: HTMLElement, planos: Plano[]) {
   const status = raiz.querySelector<HTMLElement>("[data-precos-status]");
+
+  // The row of prices sticks just under the floating header, whose height changes with the width.
+  const topo = document.querySelector<HTMLElement>("[data-rolagem-offset]");
+  if (topo) {
+    const mede = () => raiz.style.setProperty("--topo", `${topo.offsetHeight}px`);
+    mede();
+    new ResizeObserver(mede).observe(topo);
+  }
   const cobranca = [...raiz.querySelectorAll<HTMLInputElement>("[data-precos-cobranca]")];
 
   // One field for the collectors and one for each add-on sold in packs.
@@ -209,6 +243,7 @@ function ligaCalculadora(raiz: HTMLElement, planos: Plano[]) {
       rotulo: el.querySelector<HTMLElement>("[data-plano-coletores]")!,
       anual: el.querySelector<HTMLElement>("[data-plano-anual]")!,
       extras: [...el.querySelectorAll<HTMLElement>("[data-plano-extra]")],
+      fixo: [...raiz.querySelectorAll<HTMLElement>("[data-fixo-plano]")].find((f) => f.dataset.fixoPlano === plano.id),
     }];
   });
 
@@ -238,10 +273,14 @@ function ligaCalculadora(raiz: HTMLElement, planos: Plano[]) {
         linha.textContent = EXTRAS_CALCULADORA[recurso].linha(incluido === null ? null : incluido + extra, extra);
       }
       const t = total(c.plano, coletores, extras);
+      const fixoTotal = c.fixo?.querySelector<HTMLElement>("[data-fixo-total]");
+      const fixoPeriodo = c.fixo?.querySelector<HTMLElement>("[data-fixo-periodo]");
       // The plan sells no add-on for something the visitor asked for.
       if (!t) {
         c.total.textContent = "Sob consulta";
         c.periodo.hidden = true;
+        if (fixoTotal) fixoTotal.textContent = "Sob consulta";
+        if (fixoPeriodo) fixoPeriodo.hidden = true;
         c.anual.textContent = "Este plano não vende esse extra. Fale com o time.";
         resumo.push(`${c.plano.nome}: sob consulta`);
         continue;
@@ -249,6 +288,8 @@ function ligaCalculadora(raiz: HTMLElement, planos: Plano[]) {
       const exibido = brl(anual ? mensalNoAnual(t) : t.mensal);
       c.total.textContent = exibido;
       c.periodo.hidden = false;
+      if (fixoTotal) fixoTotal.textContent = exibido;
+      if (fixoPeriodo) fixoPeriodo.hidden = false;
       c.anual.textContent = rotuloAnual(t, anual);
       resumo.push(`${c.plano.nome}: ${exibido} por mês`);
     }
@@ -288,7 +329,8 @@ function escreve(precos: Precos) {
   // Each of these holds a placeholder of the same shape until now.
   const planos = q("[data-precos-planos]");
   if (planos) {
-    planos.innerHTML = htmlCalculadora(precos) + htmlCartoes(precos);
+    // The billing switch over the cards, the sliders under them.
+    planos.innerHTML = htmlCobranca(precos) + htmlCartoes(precos) + htmlCalculadora(precos);
     planos.removeAttribute("aria-busy");
     ligaCalculadora(planos, precos.planos);
   }

@@ -1,7 +1,8 @@
 ---
 // /precos/: the plans and what each one costs, light like the home page. The page's main
-// device is a calculator: pick the billing, the collectors and the add-ons, and every card
-// shows its total.
+// device is a calculator: pick the billing over the cards, the collectors and the add-ons
+// under them, and every card shows its total. A row with each plan's price sticks over the
+// sliders, so the totals stay in sight while they move.
 //
 // No price is written here. When the page opens, the browser asks the app's pricing API
 // for the plans and writes the calculator, the cards, the table, the add-on cards and the
@@ -67,31 +68,13 @@ const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(
 
     <!-- Planos -->
     <section id="planos" class="tn-rec-secao tn-tema-claro tn-precos-planos">
-      <!-- The browser replaces everything in here with the calculator and the cards. -->
+      <!-- The browser replaces everything in here with the billing switch, the cards and the calculator. -->
       <div class="tn-precos-conteudo" data-precos-planos data-precos-so-com-precos data-anim-skip aria-busy="true">
         <p class="tn-precos-sr" role="status">Carregando os preços.</p>
-        <div class="tn-precos-calc" aria-hidden="true" inert>
-          <div class="tn-precos-calc__topo">
-            <h2 class="tn-precos-calc__titulo">Calcule o valor para a sua equipe</h2>
-            <fieldset class="tn-precos-cobranca" disabled>
-              <label><input type="radio" checked><span>Mensal</span></label>
-              <label><input type="radio"><span>Anual</span></label>
-            </fieldset>
-          </div>
-          <div class="tn-precos-calc__campos">
-            {[{ rotulo: "Coletores em campo", ajuda: 40 }, ...extras.map(([, e]) => ({ rotulo: e.rotulo, ajuda: 35 + e.unidade.length }))].map(({ rotulo, ajuda }) => (
-              <div class="tn-precos-campo">
-                <div class="tn-precos-campo__linha">
-                  <label>{rotulo}</label>
-                  <input type="number" disabled>
-                </div>
-                <input type="range" value="0" disabled>
-                <div class="tn-precos-campo__limites"><span set:html={barra(2)} /><span set:html={barra(6)} /></div>
-                <p class="tn-precos-campo__ajuda" set:html={barra(ajuda)} />
-              </div>
-            ))}
-          </div>
-        </div>
+        <fieldset class="tn-precos-cobranca" aria-hidden="true" disabled>
+          <label><input type="radio" checked><span>Mensal</span></label>
+          <label><input type="radio"><span>Anual</span></label>
+        </fieldset>
         <div class="tn-precos-grade" aria-hidden="true">
           {ESQUELETO.planos.map(({ id, resumo }, i) => (
             <article class:list={["tn-precos-plano", id === TESTE.plano && "tn-precos-plano--destaque tn-tema-escuro"]}>
@@ -118,6 +101,36 @@ const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(
               </div>
             </article>
           ))}
+        </div>
+        <div class="tn-precos-ajuste" id="calcular" aria-hidden="true">
+          <div class="tn-precos-fixo">
+            <ul class="tn-precos-fixo__lista">
+              {ESQUELETO.planos.map(({ id }) => (
+                <li class:list={["tn-precos-fixo__plano", id === TESTE.plano && "tn-precos-fixo__plano--destaque"]}>
+                  <span class="tn-precos-fixo__nome" set:html={barra(11)} />
+                  <span class="tn-precos-fixo__valor" set:html={barra(7)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="tn-precos-calc" aria-hidden="true" inert>
+            <div class="tn-precos-calc__topo">
+              <h2 class="tn-precos-calc__titulo">Calcule o valor para a sua equipe</h2>
+            </div>
+            <div class="tn-precos-calc__campos">
+              {[{ rotulo: "Coletores em campo", ajuda: 40 }, ...extras.map(([, e]) => ({ rotulo: e.rotulo, ajuda: 35 + e.unidade.length }))].map(({ rotulo, ajuda }) => (
+                <div class="tn-precos-campo">
+                  <div class="tn-precos-campo__linha">
+                    <label>{rotulo}</label>
+                    <input type="number" disabled>
+                  </div>
+                  <input type="range" value="0" disabled>
+                  <div class="tn-precos-campo__limites"><span set:html={barra(2)} /><span set:html={barra(6)} /></div>
+                  <p class="tn-precos-campo__ajuda" set:html={barra(ajuda)} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <div class="tn-precos-estado" data-precos-erro hidden>
