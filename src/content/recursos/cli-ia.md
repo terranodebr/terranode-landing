@@ -55,7 +55,6 @@ complemento:
 
 fechamento:
   titulo: "Deixe o trabalho repetitivo com o agente."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Agentes de IA no terminal usam o tn como você."
     - "Catálogos, envios, convites e chaves por pedido em português."

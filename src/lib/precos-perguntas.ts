@@ -15,8 +15,8 @@ const cadaUm = (mensal: number | null) => (mensal === null ? "" : `, por ${brl(m
 export function perguntas(precos?: Precos): Pergunta[] {
   const p: Pergunta[] = [
     {
-      q: "Já posso contratar?",
-      a: "Ainda não. O TerraNode está em pré-lançamento, e quem está na lista de espera é avisado primeiro quando a contratação abrir.",
+      q: "Como eu começo?",
+      a: `Crie a conta e use o TerraNode por ${TESTE.dias} dias com os recursos do plano ${TESTE.nomeDoPlano}, sem pagar nada. A equipe já pode coletar no primeiro dia.`,
     },
   ];
 

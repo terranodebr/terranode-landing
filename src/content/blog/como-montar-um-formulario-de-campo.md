@@ -10,7 +10,6 @@ draft: false
 recursos: [formularios, aplicativo]
 convite:
   titulo: "Um formulário que confere a resposta ainda no campo"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 A ficha de papel pergunta tudo para todo mundo. O bloco do transformador está lá mesmo quando o poste não tem transformador, no campo de CPF cabe qualquer rabisco, e o "no mínimo três fotos" fica em uma linha que ninguém lê.
@@ -19,7 +18,7 @@ O custo aparece no escritório, onde alguém passa dias limpando os dados. O CPF
 
 Um bom formulário digital confere a resposta na hora, com o coletor ainda na frente do poste, e esconde as perguntas que não se aplicam. A seguir, montamos um assim no TerraNode.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Comece pelo que você já tem
 
@@ -63,7 +62,7 @@ O botão **Publicar** salva o formulário. Cada publicação que muda os campos 
 
 Depois da primeira coleta recebida, a **Chave** de cada campo, que é o nome da coluna nos dados, fica travada. Um campo também não pode mais ser apagado. Você o retira, ele some do app e pode ser restaurado depois. Então acerte as chaves antes da primeira saída. Rótulos, limites e condições continuam livres.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## A ficha que encolheu
 

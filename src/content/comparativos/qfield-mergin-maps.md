@@ -80,11 +80,11 @@ faq:
   - q: "Qual a diferença entre QField e TerraNode?"
     a: "O QField leva para o campo um projeto feito no QGIS. O TerraNode monta o formulário no navegador e adiciona uma fila de revisão."
   - q: "O TerraNode é gratuito como o QField?"
-    a: "O preço ainda não foi divulgado. Quem entra na lista de espera usa o TerraNode antes do lançamento."
+    a: "Não. O TerraNode é pago, e dá para usar por 21 dias sem pagar, com os recursos do plano Profissional."
 
 fechamento:
   titulo: "Deixe o QGIS para a análise. A coleta começa no navegador."
-  texto: "Quem conhece o levantamento monta o formulário, e o QGIS recebe só o dado validado. Entre na lista de espera e compare no seu próximo campo."
+  texto: "Quem conhece o levantamento monta o formulário, e o QGIS recebe só o dado validado. Comece o teste grátis e compare no seu próximo campo."
 
 fontes:
   - label: "QFieldCloud, preços"

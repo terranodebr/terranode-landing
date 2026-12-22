@@ -4,7 +4,8 @@
 // page shows what the app charges at that moment, or says it couldn't find out.
 
 import { asset } from "./asset";
-import { WAITLIST } from "./cta";
+import { CADASTRO } from "./cta";
+import { EMPRESA } from "./empresa";
 import { TESTE, confere, montaPrecos, type Celula, type Plano, type Precos } from "./planos";
 import { COLETORES, EXTRAS_CALCULADORA, brl, mensalNoAnual, rotuloAnual, rotuloColetores, total } from "./precos-calculo";
 import { perguntas, perguntasLd, type Pergunta } from "./precos-perguntas";
@@ -102,7 +103,7 @@ function htmlCartoes({ planos }: Precos): string {
           ${p.coletores === null ? "" : `<p class="tn-precos-plano__regra">${p.coletores} coletores incluídos no plano.${p.coletorExtra ? ` Coletor extra: ${brl(p.coletorExtra.mensal)}/mês.` : ""}</p>`}
           ${extras}
         </div>
-        <a href="${WAITLIST}" target="_blank" rel="noopener" class="tn-rec-btn${doTeste ? " tn-rec-btn--claro" : ""}" data-mp-cta="precos_plano_${esc(p.id)}">${p.id === "corporativo" ? "Falar com o time" : "Entrar na lista de espera"}</a>
+        <a href="${p.id === "corporativo" ? `mailto:${EMPRESA.email}` : CADASTRO}" class="tn-rec-btn${doTeste ? " tn-rec-btn--claro" : ""}" data-mp-cta="precos_plano_${esc(p.id)}">${p.id === "corporativo" ? "Falar com o time" : "Começar teste grátis"}</a>
         <div class="tn-precos-plano__itens">
           ${p.herda ? `<p class="tn-precos-plano__herda">${esc(p.herda)}</p>` : ""}
           <ul class="tn-precos-lista">${p.inclui.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>

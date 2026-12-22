@@ -16,7 +16,8 @@ import { ESQUELETO, IMPLEMENTACAO, TESTE } from "../lib/planos";
 import { EXTRAS_CALCULADORA, brl } from "../lib/precos-calculo";
 import { htmlPerguntas } from "../lib/precos-pagina";
 import { perguntas, perguntasLd } from "../lib/precos-perguntas";
-import { WAITLIST } from "../lib/cta";
+import { CADASTRO } from "../lib/cta";
+import { EMPRESA } from "../lib/empresa";
 import { asset } from "../lib/asset";
 import campoMarca from "../assets/campo-marca.webp";
 
@@ -31,10 +32,11 @@ const { valorHora, minimoHoras } = IMPLEMENTACAO;
 const faq = perguntas();
 
 const participar = [
-  "Deixe seu e-mail na lista",
-  "Escolha: só o aviso do lançamento, ou o grupo de early testers",
-  "Early testers usam antes e ajudam a definir o que entra primeiro",
+  "Crie a conta da sua organização",
+  "Publique o primeiro formulário e convide a equipe",
+  `Use por ${TESTE.dias} dias com o plano ${TESTE.nomeDoPlano}, sem pagar nada`,
 ];
+const CONTATO = `mailto:${EMPRESA.email}`;
 
 // The placeholder's measures, close to what the API's answer takes up today.
 const extras = Object.entries(EXTRAS_CALCULADORA);
@@ -123,14 +125,14 @@ const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(
         <p>Os valores vêm direto do aplicativo, e ele não respondeu. Tente de novo em instantes, ou fale com o time.</p>
         <div class="tn-rec-acoes">
           <button type="button" class="tn-rec-btn" data-precos-de-novo>Tentar de novo</button>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn" data-mp-cta="precos_erro_falar_com_time">Falar com o time</a>
+          <a href={CONTATO} class="tn-rec-btn" data-mp-cta="precos_erro_falar_com_time">Falar com o time</a>
         </div>
       </div>
       <noscript>
         <style>{"[data-precos-esq], [data-precos-so-com-precos] { display: none; } .tn-precos-extras { --extras: 1 !important; }"}</style>
         <div class="tn-precos-estado">
           <p class="tn-precos-estado__titulo">Os preços precisam de JavaScript.</p>
-          <p>Esta página busca os valores direto do aplicativo. Ative o JavaScript no navegador, ou fale com o time pela lista de espera.</p>
+          <p>Esta página busca os valores direto do aplicativo. Ative o JavaScript no navegador, ou fale com o time em {EMPRESA.email}.</p>
         </div>
       </noscript>
     </section>
@@ -141,8 +143,8 @@ const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(
         <span class="tn-rec-pilula" data-anim="up">TESTE GRÁTIS</span>
         <h2 class="tn-precos-teste__titulo" data-anim="words">Leve o TerraNode para o campo. <span class="tn-precos-teste__gratis">Grátis por {TESTE.dias} dias.</span></h2>
         <p class="tn-precos-teste__lead" data-anim="blur">Monte o formulário, coloque a equipe em campo e veja os pontos chegando no painel, com os recursos do plano {TESTE.nomeDoPlano}.</p>
-        <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-anim="up" data-mp-cta="precos_teste">Entrar na lista de espera</a>
-        <p class="tn-precos-teste__nota" data-anim="up">O TerraNode está em pré-lançamento, e quem está na lista é avisado primeiro. Durante o teste: {limitesDoTeste}.</p>
+        <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-anim="up" data-mp-cta="precos_teste">Começar teste grátis</a>
+        <p class="tn-precos-teste__nota" data-anim="up">Sem pagar nada. Durante o teste: {limitesDoTeste}.</p>
       </div>
       <div class="tn-precos-teste__imagem" data-anim="up">
         <Image src={campoMarca} alt="Agricultor consultando o celular no meio de uma lavoura, sob o símbolo do TerraNode" widths={[800, 1400, 2000, 2880]} sizes="(max-width: 1180px) 100vw, 1140px" />
@@ -209,7 +211,7 @@ const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(
           <h3 class="tn-precos-extra__nome">Implementação customizada e integrações sob medida</h3>
           <p class="tn-precos-extra__valor">{brl(valorHora)}<small>/hora</small></p>
           <p class="tn-precos-extra__texto">Para conectar o TerraNode a um sistema da sua operação. Mínimo de {minimoHoras} horas.</p>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn" data-mp-cta="precos_implementacao">Falar com o time</a>
+          <a href={CONTATO} class="tn-rec-btn" data-mp-cta="precos_implementacao">Falar com o time</a>
         </article>
       </div>
     </section>
@@ -234,12 +236,12 @@ const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(
     <section class="tn-rec-secao tn-rec-secao--curta tn-tema-escuro tn-sobre-fechamento">
       <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
-          <span class="tn-rec-cap__rotulo">LANÇAMENTO EM BREVE</span>
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {TESTE.dias} DIAS</span>
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Leve sua próxima campanha de campo para o TerraNode</h2>
-          <p class="tn-rec-lead" data-anim="blur">Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro.</p>
+          <p class="tn-rec-lead" data-anim="blur">Crie a conta e use o TerraNode por {TESTE.dias} dias com os recursos do plano {TESTE.nomeDoPlano}, sem pagar nada.</p>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="precos_fechamento">Entrar na lista de espera</a>
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn" data-mp-cta="precos_fechamento_falar_com_time">Falar com o time</a>
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="precos_fechamento">Começar teste grátis</a>
+            <a href={CONTATO} class="tn-rec-btn" data-mp-cta="precos_fechamento_falar_com_time">Falar com o time</a>
           </div>
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">

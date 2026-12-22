@@ -4,6 +4,8 @@ import { getComparativos, type Comparativo } from "./comparativos";
 import { EMPRESA } from "./empresa";
 import { gruposDeFormatos } from "./formatos";
 import { faqHome } from "./home";
+import { CADASTRO } from "./cta";
+import { TESTE } from "./planos";
 import { numeros } from "./numeros";
 import { getRecursos, type Recurso } from "./recursos";
 import { getSolucoes, type Solucao } from "./solucoes";
@@ -69,7 +71,7 @@ function resumo({ solucoes }: Conteudo): string {
 
 > TerraNode é uma plataforma brasileira de coleta de dados geoespaciais em campo. O aplicativo funciona 100% offline, se integra ao ArcGIS Online e ao ArcGIS Enterprise, criptografa os dados no aparelho e no servidor e guarda tudo no Brasil. Os formulários podem ser montados à mão ou gerados por IA a partir de uma descrição do levantamento.
 
-A TerraNode é uma empresa de ${EMPRESA.endereco.cidade} (${EMPRESA.endereco.uf}). Produto e atendimento são em português, e o preço é em reais. O TerraNode está em beta fechado com equipes de campo selecionadas; o lançamento público está previsto para os próximos meses, e quem entra na lista de espera é avisado primeiro.
+A TerraNode é uma empresa de ${EMPRESA.endereco.cidade} (${EMPRESA.endereco.uf}). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por ${TESTE.dias} dias com os recursos do plano ${TESTE.nomeDoPlano}, sem pagar, em ${CADASTRO}.
 
 Fatos principais:
 

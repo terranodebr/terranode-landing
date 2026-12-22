@@ -95,7 +95,6 @@ complemento:
 
 fechamento:
   titulo: "Leve para o campo o que você já mantém."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Conecte o ArcGIS Online ou o Enterprise por OAuth ou chave de API."
     - "Camadas, tabelas e rasters chegam com a simbologia."

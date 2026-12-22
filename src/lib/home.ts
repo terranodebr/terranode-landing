@@ -1,13 +1,17 @@
 // The home page FAQ. It lives here, not in src/pages/index.astro, because /llms-full.txt
 // (src/pages/llms-full.txt.ts) repeats it word for word for language models.
+import { TESTE } from "./planos";
+
+const limitesDoTeste = new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(TESTE.limites);
+
 export const faqHome = [
   {
-    q: "Quando o TerraNode será lançado?",
-    a: "Estamos em beta fechado com equipes de campo selecionadas. O lançamento público está previsto para os próximos meses, e quem está na lista é avisado primeiro.",
+    q: "Como funciona o teste grátis?",
+    a: `Você cria a conta e usa o TerraNode por ${TESTE.dias} dias com os recursos do plano ${TESTE.nomeDoPlano}, sem pagar nada. Durante o teste: ${limitesDoTeste}.`,
   },
   {
-    q: "O que um early tester recebe?",
-    a: "Acesso antecipado para sua equipe, onboarding acompanhado e um canal direto com o time do produto. Em troca, pedimos feedback das campanhas reais de campo.",
+    q: "O que preciso para começar?",
+    a: "Um navegador para o painel web e celulares Android para a equipe de campo. Depois de criar a conta, você publica o primeiro formulário e a equipe já pode coletar, com ou sem sinal.",
   },
   {
     q: "Funciona mesmo sem nenhum sinal?",

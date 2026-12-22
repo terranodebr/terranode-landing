@@ -67,7 +67,6 @@ complemento:
 
 fechamento:
   titulo: "Colete com a tranquilidade de saber onde seus dados estão."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Criptografia no aparelho, na transmissão e no servidor."
     - "Dados e servidores no Brasil."

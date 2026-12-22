@@ -14,6 +14,8 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
+      // Review pages (src/pages/rascunhos/) are noindex and stay out of the sitemap.
+      filter: (page) => !page.includes('/rascunhos/'),
       // <lastmod> from git history, per page. See scripts/lastmod.mjs.
       serialize(item) {
         const lastmod = lastmodFor(item.url);

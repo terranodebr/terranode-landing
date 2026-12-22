@@ -337,10 +337,11 @@ const recursos = defineCollection({
       })
       .optional(),
 
-    /** Closing CTA card. `pontos` is the one-line recap of the page. */
+    /** Closing CTA card. `pontos` is the one-line recap of the page. Without `texto` the
+     *  card says what the free trial includes (src/layouts/Recurso.astro). */
     fechamento: z.object({
       titulo: z.string(),
-      texto: z.string(),
+      texto: z.string().optional(),
       pontos: z.array(z.string()).min(1).max(4),
     }),
   }),
@@ -378,13 +379,14 @@ const blog = defineCollection({
       })
       .optional(),
     /**
-     * Text of the waitlist invitation, placed where the body has <!-- lista-de-espera -->.
-     * Optional: without it the card uses the default text in src/components/blog/Convite.astro.
+     * Text of the free-trial invitation, placed where the body has <!-- teste-gratis -->.
+     * Optional: without it, or without `texto`, the card uses the defaults in
+     * src/components/blog/Convite.astro.
      */
     convite: z
       .object({
         titulo: z.string(),
-        texto: z.string(),
+        texto: z.string().optional(),
       })
       .optional(),
     /** Sector pages the article relates to, by file name. A wrong name fails the build. */

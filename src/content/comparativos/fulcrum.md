@@ -79,7 +79,7 @@ faq:
 
 fechamento:
   titulo: "Coleta de campo feita para equipes brasileiras."
-  texto: "Revisão pronta e suporte em português. Entre na lista de espera e fale direto com quem constrói o produto."
+  texto: "Revisão pronta e suporte em português. Comece o teste grátis de 21 dias com a sua equipe."
 
 fontes:
   - label: "Fulcrum, preços"

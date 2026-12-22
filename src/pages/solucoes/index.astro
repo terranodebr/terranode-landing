@@ -8,6 +8,7 @@ import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Animacoes from "../../components/recursos/Animacoes.astro";
 import { asset } from "../../lib/asset";
+import { CADASTRO, DIAS_DE_TESTE } from "../../lib/cta";
 import { fotosSetor, altSetor, getSolucoes } from "../../lib/solucoes";
 
 const solucoes = await getSolucoes();
@@ -21,7 +22,6 @@ const title = "Soluções por setor · TerraNode";
 const description =
   "Como equipes de energia, telecom, meio ambiente, mineração, saneamento, topografia, agro e municípios usam o TerraNode para coletar dados em campo.";
 
-const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
 
 // The four steps every sector page walks through, recapped in the closing card.
 const passos = ["Configure o formulário", "Organize a equipe", "Colete dados em campo", "Revise, valide e exporte"];
@@ -96,7 +96,7 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
       )}
       <p class="tn-sol-indice__rodape" data-anim="up">
         Seu levantamento não está na lista? É só montar o formulário do seu jeito.
-        <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="solucoes_index_participar">Participar<span set:html={seta} /></a>
+        <a href={CADASTRO} data-mp-cta="solucoes_index_teste_gratis">Começar teste grátis<span set:html={seta} /></a>
       </p>
     </section>
 
@@ -125,11 +125,11 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
     <section class="tn-rec-secao tn-rec-secao--curta">
       <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
-          <span class="tn-rec-cap__rotulo">LANÇAMENTO EM BREVE</span>
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {DIAS_DE_TESTE} DIAS</span>
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Leve sua próxima campanha de campo para o TerraNode</h2>
-          <p class="tn-rec-lead" data-anim="blur">Ajude a definir o que entra primeiro em nosso aplicativo. Participe da fase inicial.</p>
+          <p class="tn-rec-lead" data-anim="blur">Crie a conta e use o TerraNode por {DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada.</p>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucoes_index_fechamento">Participar</a>
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucoes_index_teste_gratis">Começar teste grátis</a>
           </div>
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">
