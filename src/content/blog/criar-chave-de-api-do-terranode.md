@@ -38,9 +38,11 @@ Quem cria a chave é um Gestor. Em **Configurações**, na aba **API**, o botão
 
 Editor é o menor papel que serve aqui. A chave precisa criar o formulário neste artigo e importar dados e criar projetos no segundo, e o papel de Coletor não faz nenhuma dessas coisas. Convidar pessoas e criar outras chaves continua fora do alcance dela, o que limita o dano de um segredo vazado.
 
-O segredo só vai aparecer uma vez. Copie antes de sair da tela, porque depois não será possível ver de novo. Perdeu? **Regenerar** cria outro para a mesma chave, e o antigo para de funcionar na hora.
+![Janela Nova chave de API com o nome inspecao-de-postes, as permissões Gestor, Editor e Coletor, com Editor marcado, a validade de 90 dias e o botão Criar chave](../../assets/blog/criar-chave-de-api-do-terranode/nova-chave.webp)
 
-<!-- print: aba API em Configurações, com a chave inspecao-de-postes recém-criada e o segredo visível -->
+*A chave do exemplo: papel de Editor e validade de 90 dias.*
+
+O segredo só vai aparecer uma vez. Copie antes de sair da tela, porque depois não será possível ver de novo. Perdeu? **Regenerar** cria outro para a mesma chave, e o antigo para de funcionar na hora.
 
 ## O .env
 
