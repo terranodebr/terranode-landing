@@ -8,6 +8,8 @@ import Header from "../components/Header.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
 import { asset } from "../lib/asset";
 import type { Recurso } from "../lib/recursos";
+import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
+import { EMPRESA } from "../lib/empresa";
 
 interface Props {
   entry: Recurso;
@@ -16,7 +18,8 @@ interface Props {
 const { entry } = Astro.props;
 const d = entry.data;
 
-const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
+// After launch every CTA leads to the app's sign-up; the secondary one to the company e-mail.
+const CONTATO = `mailto:${EMPRESA.email}`;
 
 // The hero links down to the first content section.
 const ancora = `#${d.secoes[0].id}`;
@@ -59,7 +62,7 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
         <p class="tn-rec-lead tn-rec-hero__lead">{d.subtitulo}</p>
         <div class="tn-rec-acoes" data-anim="up">
           <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_hero_primary">Entrar na lista de espera</a>
+          <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_hero_teste_gratis">Começar teste grátis</a>
         </div>
       </div>
 
@@ -98,10 +101,10 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
       <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">{d.fechamento.titulo}</h2>
-          <p class="tn-rec-lead" data-anim="blur">{d.fechamento.texto}</p>
+          <p class="tn-rec-lead" data-anim="blur">{d.fechamento.texto ?? `Crie a conta e use o TerraNode por ${DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada.`}</p>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_fechamento_primary">Quero ser early tester</a>
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn" data-mp-cta="recurso_fechamento_outline">Entrar na lista de espera</a>
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_fechamento_teste_gratis">Começar teste grátis</a>
+            <a href={CONTATO} class="tn-rec-btn" data-mp-cta="recurso_fechamento_contato">Falar com o time</a>
           </div>
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">

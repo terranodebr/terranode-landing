@@ -1,5 +1,5 @@
 ---
-title: "Simbologia de mapas no TerraNode: vetores, rasters, rótulos e estilo com IA · TerraNode"
+title: "Simbologia de mapas do catálogo ao celular · TerraNode"
 description: "Como o TerraNode desenha cada camada: símbolo único, categorias, classes, rótulos, rasters, estilo sugerido por IA e o que chega ao app de campo sem internet."
 h1: "Um estilo só, o mesmo mapa no escritório e no campo"
 subtitulo: "Categorias, classes, marcadores, rótulos e rasters no TerraNode, o estilo que a IA sugere e o que de fato chega ao celular."
@@ -13,14 +13,13 @@ capa:
   alt: "Aba Estilos com as usinas do IBGE no interior de São Paulo, marcadas com um ícone de barragem, em azul as hidrelétricas e em verde as termelétricas, com o nome de cada usina como rótulo"
 convite:
   titulo: "O mapa que você preparou no escritório, igual no celular e sem internet"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 Uma camada de usinas chega ao catálogo como uma coleção de pontos iguais. No meio dela há hidrelétricas e termelétricas, cada uma com nome próprio, mas nada disso aparece no desenho inicial. Quem olha o mapa precisa abrir ponto por ponto para saber o que está vendo.
 
 Vamos acompanhar essa camada até o celular. No catálogo, as usinas ganham cores por tipo, um marcador de barragem e rótulos com seus nomes. O estilo passa para os projetos que usam a camada e segue no pacote offline. Assim, a equipe encontra em campo o mesmo mapa que foi preparado no escritório.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## O desenho começa no catálogo
 
@@ -90,7 +89,7 @@ O app ainda não mostra a legenda, e isso pesa na escolha das cores. O coletor v
 
 *Uma camada de polígonos no app, em modo avião. O estilo veio no pacote junto com os dados.*
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## As usinas, antes e depois do estilo
 

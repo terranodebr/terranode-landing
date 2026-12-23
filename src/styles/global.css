@@ -168,6 +168,12 @@ a:hover { color: var(--tn-accent); }
 @media (prefers-reduced-motion: reduce) { .tn-nav-menu__lista, .tn-nav-menu.is-aberto .tn-nav-menu__lista { transition: none; transform: none; } .tn-nav-menu__painel { transition: none; } }
 .tn-header__actions { display: flex; align-items: center; gap: 12px; }
 .tn-header__cta { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: var(--tn-ink); background: #fff; border-radius: 8px; padding: 10px 18px; }
+.tn-header__cta-curto { display: none; }
+/* Login: a quiet outline beside the solid trial button. */
+.tn-header__entrar { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: #fff; border: 1px solid var(--tn-on-dark-16); border-radius: 8px; padding: 9px 16px; transition: border-color 0.15s, background 0.15s; }
+.tn-header__entrar:hover { color: #fff; border-color: var(--tn-on-dark-55); background: var(--tn-on-dark-8); }
+/* Mid widths: the short trial label, so the bar holds one row for longer. */
+@media (max-width: 1100px) { .tn-header__cta-longo { display: none; } .tn-header__cta-curto { display: inline; } }
 
 /* Phone menu (Header.astro): a button beside the CTA opens a panel under the header with
    the same links. Desktop never shows either. */
@@ -180,6 +186,8 @@ a:hover { color: var(--tn-accent); }
   .tn-header { position: relative; flex-wrap: nowrap; }
   .tn-header__actions { gap: 8px; }
   .tn-header__cta { padding: 10px 14px; white-space: nowrap; }
+  .tn-header__cta-longo, .tn-header__entrar { display: none; }
+  .tn-header__cta-curto { display: inline; }
   .tn-header__menu { display: inline-flex; }
   .tn-menu-movel { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 60; padding-top: 8px; visibility: hidden; pointer-events: none; transition: visibility 0s linear 130ms; }
   .is-menu-aberto .tn-menu-movel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
@@ -193,6 +201,11 @@ a:hover { color: var(--tn-accent); }
   .tn-menu-movel__recurso { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #fff; }
   a.tn-menu-movel__recurso:hover, a.tn-menu-movel__recurso:active { background: var(--menu-hover); color: #fff; }
   .tn-menu-movel__recurso--breve .tn-nav-menu__nome { color: var(--tn-on-dark-75); }
+  .tn-menu-movel__acoes { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--menu-borda); }
+  .tn-menu-movel__entrar, .tn-menu-movel__teste { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; text-align: center; }
+  .tn-menu-movel__entrar { color: #fff; border: 1px solid var(--menu-borda); }
+  .tn-menu-movel__entrar:hover { color: #fff; background: var(--menu-hover); }
+  .tn-menu-movel__teste, .tn-menu-movel__teste:hover { color: var(--tn-ink); background: #fff; }
   /* The home's floating header already sits inside the page gutter. */
   .tn-home .tn-menu-movel__lista { margin: 0; }
 }
@@ -211,7 +224,7 @@ a:hover { color: var(--tn-accent); }
   background-color: var(--tn-dark);
   background-image:
     linear-gradient(180deg, rgba(16, 34, 33, 0.92) 0%, rgba(21, 49, 47, 0.68) 55%, rgba(14, 28, 27, 0.94) 100%),
-    url('https://d8j0ntlcm91z4.cloudfront.net/user_3GxdsKlGUaogeow5akSseF6dWZJ/hf_20260728_190154_859ec424-39d7-4779-a355-056ad1b6ea2e.png');
+    url('../assets/img/hero-campo.jpg');
   background-size: cover;
   background-position: center bottom;
   display: flex;
@@ -608,7 +621,7 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 /* Sector pages, in the comparison pages' language (layouts/Solucao.astro). */
 
 /* Hero stage over the sector's photo, under the same orange-to-dark wash as the default. */
-.tn-rec-palco.tn-sol-palco { background-image: linear-gradient(160deg, rgba(255, 102, 41, 0.28), rgba(12, 19, 18, 0.1) 45%, rgba(12, 19, 18, 0.55)), var(--sol-foto, url('https://d8j0ntlcm91z4.cloudfront.net/user_3GxdsKlGUaogeow5akSseF6dWZJ/hf_20260728_185636_809e1f10-5f7f-4f4a-957d-53482097ae4e.png')); }
+.tn-rec-palco.tn-sol-palco { background-image: linear-gradient(160deg, rgba(255, 102, 41, 0.28), rgba(12, 19, 18, 0.1) 45%, rgba(12, 19, 18, 0.55)), var(--sol-foto, url('../assets/img/palco-campo.jpg')); }
 
 /* A sector without its own screens: the photo alone, at the screens' usual height. */
 .tn-rec-palco.tn-sol-palco--foto { aspect-ratio: 16 / 9; padding-right: 0; }
@@ -617,7 +630,7 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 .tn-sol-celular { box-sizing: border-box; aspect-ratio: 921 / 2000; overflow: hidden; border: clamp(4px, 0.8vw, 9px) solid #0B0F0F; border-radius: clamp(20px, 4vw, 44px); background: #0B0F0F; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 30px 60px rgba(0, 0, 0, 0.5); }
 .tn-sol-celular img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* "Participe da fase inicial": the invitation line and its button, sitting together. */
+/* The trial line in the sector hero and its button, sitting together. */
 .tn-sol-convite { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .tn-sol-convite p { margin: 0; max-width: 420px; font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--rec-faint); text-wrap: balance; }
 .tn-sol-chamada { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; font-weight: 500; font-size: 15px; color: var(--rec-muted); text-align: center; }
@@ -822,7 +835,7 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
   overflow: hidden;
   padding: clamp(48px, 6vw, 80px) clamp(16px, 9vw, 120px) 0;
   background-color: #1B2827;
-  background-image: linear-gradient(160deg, rgba(255, 102, 41, 0.28), rgba(12, 19, 18, 0.1) 45%, rgba(12, 19, 18, 0.55)), url('https://d8j0ntlcm91z4.cloudfront.net/user_3GxdsKlGUaogeow5akSseF6dWZJ/hf_20260728_185636_809e1f10-5f7f-4f4a-957d-53482097ae4e.png');
+  background-image: linear-gradient(160deg, rgba(255, 102, 41, 0.28), rgba(12, 19, 18, 0.1) 45%, rgba(12, 19, 18, 0.55)), url('../assets/img/palco-campo.jpg');
   background-size: cover;
   background-position: center;
   box-shadow: 0 0 0 1px var(--rec-line), 0 40px 120px rgba(0, 0, 0, 0.5);
@@ -2086,6 +2099,177 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
   .tn-home-pq__tela-img, .tn-home-pq__legenda, .tn-home-pq__geo { transition: none; }
 }
 
+/* ---------- Preços (/precos/) ---------- */
+
+.tn-precos-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.tn-precos-hero { padding-bottom: clamp(36px, 5vw, 56px); }
+.tn-rec-secao.tn-precos-planos { padding-top: 0; gap: 14px; scroll-margin-top: 90px; }
+
+/* What the browser fills in once the pricing API answers. Until then it holds a placeholder
+   of the same shape, so the answer doesn't push the rest of the page around. */
+.tn-precos-conteudo { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+/* A placeholder bar: a run of spaces with a background, sitting in the text's own element.
+   It takes the text's line height and wraps where the text would. The smaller font makes
+   the bar thinner than the line. */
+.tn-esq { font-size: 0.6em; vertical-align: 0.12em; border-radius: 100px; -webkit-box-decoration-break: clone; box-decoration-break: clone; background: currentColor; opacity: 0.12; animation: tn-esq 1.5s ease-in-out infinite; }
+.tn-esq-botao { pointer-events: none; color: transparent; opacity: 0.45; }
+.tn-esq-pergunta { box-sizing: border-box; padding: 18px 20px; font-weight: 600; font-size: 15.5px; color: var(--rec-text); }
+@keyframes tn-esq { 50% { opacity: 0.05; } }
+@media (prefers-reduced-motion: reduce) { .tn-esq { animation: none; } }
+.tn-precos-calc[inert] input { opacity: 0.5; }
+/* The API didn't answer: the placeholder goes, and so do the sections that are only prices. */
+.tn-precos-falhou [data-precos-esq], .tn-precos-falhou [data-precos-so-com-precos] { display: none; }
+.tn-precos-falhou .tn-precos-extras { --extras: 1 !important; }
+.tn-precos-estado { box-sizing: border-box; width: 100%; max-width: 720px; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: clamp(40px, 8vw, 88px) clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); text-align: center; }
+.tn-precos-estado[hidden] { display: none; }
+.tn-precos-estado p { margin: 0; max-width: 480px; font-weight: 500; font-size: 15px; line-height: 1.55; color: var(--rec-muted); text-wrap: pretty; }
+.tn-precos-estado .tn-precos-estado__titulo { font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; color: var(--rec-text); }
+.tn-precos-estado .tn-rec-acoes { margin-top: 10px; }
+
+/* The calculator, under the cards: one slider for the collectors and one per add-on. */
+.tn-precos-calc { box-sizing: border-box; width: 100%; max-width: var(--container-max); display: flex; flex-direction: column; gap: clamp(20px, 2.6vw, 28px); padding: clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); box-shadow: 0 12px 30px -24px rgba(22, 32, 31, 0.35); }
+.tn-precos-calc[hidden] { display: none; }
+/* The calculator and the row of prices over it. The row sticks under the floating header
+   only while the calculator is on screen, because sticky stays inside its parent. */
+.tn-precos-ajuste { box-sizing: border-box; width: 100%; max-width: var(--container-max); margin-top: clamp(14px, 3vw, 32px); display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 90px; }
+/* --topo is the floating header's height, which the page script measures: the header wraps
+   to two rows on some widths. */
+.tn-precos-fixo { position: sticky; top: calc(var(--topo, 70px) + 6px); z-index: 2; }
+.tn-precos-fixo__lista { list-style: none; margin: 0; padding: 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; border-radius: 18px; border: 1px solid var(--rec-line); background: rgba(255, 255, 255, 0.88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 18px 36px -24px rgba(22, 32, 31, 0.45); }
+.tn-precos-fixo__plano { min-width: 0; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; padding: 12px 16px; border-radius: 12px; }
+.tn-precos-fixo__plano--destaque { background: #0C1312; }
+.tn-precos-fixo__nome { font-weight: 600; font-size: 14px; line-height: 1.3; color: var(--rec-muted); }
+.tn-precos-fixo__valor { font-weight: 600; font-size: 22px; line-height: 1.15; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--rec-text); white-space: nowrap; }
+.tn-precos-fixo__valor small { margin-left: 3px; font-weight: 500; font-size: 13px; letter-spacing: 0; color: var(--rec-muted); }
+.tn-precos-fixo__plano--destaque .tn-precos-fixo__nome, .tn-precos-fixo__plano--destaque small { color: rgba(238, 243, 241, 0.6); }
+.tn-precos-fixo__plano--destaque .tn-precos-fixo__valor { color: #EEF3F1; }
+.tn-precos-calc__topo { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; }
+.tn-precos-calc__titulo { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; color: var(--rec-text); }
+/* One field per add-on the API sells, so the count varies: they wrap instead of squeezing. */
+.tn-precos-calc__campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px clamp(28px, 4vw, 56px); }
+
+.tn-precos-cobranca { display: inline-flex; gap: 2px; margin: 0; padding: 3px; min-width: 0; border: 1px solid var(--rec-line); border-radius: 100px; background: var(--rec-bg); }
+.tn-precos-cobranca label { position: relative; cursor: pointer; }
+.tn-precos-cobranca input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.tn-precos-cobranca span { display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box; padding: 6px 14px; border-radius: 100px; font-weight: 600; font-size: 14px; color: var(--rec-muted); transition: background-color 0.15s, color 0.15s; }
+.tn-precos-cobranca em { font-style: normal; font-weight: 600; font-size: 12px; color: var(--rec-acento); }
+.tn-precos-cobranca input:checked + span { background: var(--rec-text); color: var(--rec-card); }
+.tn-precos-cobranca input:checked + span em { color: #FF8A5C; }
+.tn-precos-cobranca input:focus-visible + span { outline: 2px solid var(--tn-accent); outline-offset: 2px; }
+
+.tn-precos-campo { --polegar: 22px; --trilho: 6px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.tn-precos-campo__linha { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.tn-precos-campo__linha label { font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--rec-text); }
+.tn-precos-campo__unidade { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; color: var(--rec-muted); }
+.tn-precos-campo input[type="number"] { box-sizing: border-box; width: 84px; height: 42px; padding: 0 4px 0 12px; border-radius: 10px; border: 1px solid var(--rec-line-2); background: var(--rec-bg); color: var(--rec-text); font: inherit; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tn-precos-campo input[type="number"]:focus-visible { outline: 2px solid var(--tn-accent); outline-offset: 2px; }
+.tn-precos-campo input[type="range"] {
+  --cheio: calc(var(--polegar) / 2 + (100% - var(--polegar)) * var(--p, 0));
+  width: 100%; height: var(--polegar); margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none;
+}
+.tn-precos-campo input[type="range"]::-webkit-slider-runnable-track { height: var(--trilho); border-radius: 100px; background: linear-gradient(90deg, var(--tn-accent) var(--cheio), var(--rec-line-2) var(--cheio)); }
+.tn-precos-campo input[type="range"]::-moz-range-track { height: var(--trilho); border-radius: 100px; background: linear-gradient(90deg, var(--tn-accent) var(--cheio), var(--rec-line-2) var(--cheio)); }
+.tn-precos-campo input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: var(--polegar); height: var(--polegar); margin-top: calc((var(--trilho) - var(--polegar)) / 2); border-radius: 50%; border: 2px solid var(--tn-accent); background: #FFFFFF; box-shadow: 0 2px 6px rgba(22, 32, 31, 0.22); }
+.tn-precos-campo input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: var(--polegar); height: var(--polegar); border-radius: 50%; border: 2px solid var(--tn-accent); background: #FFFFFF; box-shadow: 0 2px 6px rgba(22, 32, 31, 0.22); }
+.tn-precos-campo input[type="range"]:focus-visible { outline: none; }
+.tn-precos-campo input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--tn-accent); outline-offset: 2px; }
+.tn-precos-campo input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--tn-accent); outline-offset: 2px; }
+.tn-precos-campo__limites { display: flex; justify-content: space-between; margin-top: -6px; font-family: var(--font-mono); font-size: 11px; color: var(--rec-muted); }
+.tn-precos-campo__ajuda { margin: 0; font-weight: 500; font-size: 13px; line-height: 1.45; color: var(--rec-muted); }
+
+/* Subgrid so the prices, buttons and lists start on the same line in all three cards,
+   however long each summary runs. */
+.tn-precos-grade { width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; }
+.tn-precos-plano { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 22px; padding: clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); box-shadow: 0 12px 30px -24px rgba(22, 32, 31, 0.35); }
+.tn-precos-plano--destaque { border-color: transparent; box-shadow: 0 30px 60px -36px rgba(12, 19, 18, 0.7); }
+.tn-precos-plano__topo { display: flex; flex-direction: column; gap: 10px; }
+.tn-precos-plano__nome-linha { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; }
+.tn-precos-plano__nome { margin: 0; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.025em; color: var(--rec-text); }
+.tn-precos-plano__selo { padding: 4px 9px; border-radius: 100px; background: rgba(255, 102, 41, 0.16); color: #FF8A5C; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.05em; white-space: nowrap; }
+.tn-precos-plano__resumo { margin: 0; font-weight: 500; font-size: 14.5px; line-height: 1.55; color: var(--rec-muted); text-wrap: pretty; }
+.tn-precos-plano__preco { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; border-top: 1px solid var(--rec-line); }
+.tn-precos-plano__valor { margin: 0; font-weight: 600; font-size: clamp(38px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--rec-text); white-space: nowrap; }
+.tn-precos-plano__valor small { margin-left: 4px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--rec-muted); }
+.tn-precos-plano__anual { margin: 0; font-weight: 600; font-size: 13.5px; line-height: 1.45; color: var(--rec-text); }
+.tn-precos-plano__regra { margin: 0; font-weight: 500; font-size: 13px; line-height: 1.5; color: var(--rec-muted); }
+.tn-precos-plano .tn-rec-btn { align-self: start; width: 100%; box-sizing: border-box; }
+.tn-precos-plano__itens { display: flex; flex-direction: column; gap: 12px; }
+.tn-precos-plano__herda { margin: 0; font-weight: 600; font-size: 14px; color: var(--rec-text); }
+.tn-precos-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.tn-precos-lista li { position: relative; padding-left: 16px; font-weight: 500; font-size: 14px; line-height: 1.45; color: var(--rec-text); text-wrap: pretty; }
+.tn-precos-lista li::before { content: ""; position: absolute; left: 1px; top: 0.55em; width: 5px; height: 5px; border-radius: 50%; background: var(--tn-accent); }
+
+/* The trial: one big invitation, with the field photo fading up into the page behind it. */
+.tn-rec-secao.tn-precos-teste { gap: clamp(8px, 2vw, 20px); padding-top: clamp(64px, 8vw, 104px); padding-bottom: clamp(64px, 8vw, 104px); }
+.tn-precos-teste__texto { display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 1000px; text-align: center; position: relative; z-index: 1; }
+.tn-precos-teste__titulo { margin: 0; font-weight: 600; font-size: clamp(38px, 6vw, 68px); line-height: 1.02; letter-spacing: -0.04em; color: var(--rec-text); text-wrap: balance; }
+.tn-precos-teste__gratis { display: block; color: var(--rec-acento); }
+.tn-precos-teste__lead { margin: 0; max-width: 620px; font-weight: 500; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.5; color: var(--rec-muted); text-wrap: pretty; }
+.tn-precos-teste .tn-rec-btn { height: 54px; margin-top: 6px; padding: 0 30px; border-radius: 12px; font-size: 16px; }
+.tn-precos-teste__nota { margin: 0; max-width: 560px; font-weight: 500; font-size: 13px; line-height: 1.5; color: var(--rec-muted); text-wrap: pretty; }
+.tn-precos-teste__imagem { width: 100%; max-width: var(--container-max); aspect-ratio: 2.3; border-radius: 0 0 22px 22px; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 34%); mask-image: linear-gradient(to bottom, transparent, #000 34%); }
+.tn-precos-teste__imagem img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
+
+/* The comparison table builds on the comparativo pages' table. overflow: clip rather
+   than hidden, so the column heads can stick under the floating header. */
+.tn-precos-tabela__caixa { overflow: clip; box-shadow: 0 12px 30px -24px rgba(22, 32, 31, 0.35); }
+.tn-precos-tabela { table-layout: fixed; }
+.tn-precos-tabela thead th { position: sticky; top: 62px; z-index: 1; background: var(--rec-card); box-shadow: inset 0 -1px 0 var(--rec-line); font-size: 12px; color: var(--rec-text); }
+.tn-precos-tabela thead th:first-child { width: 34%; }
+.tn-precos-tabela thead .tn-cmp-tabela__tn { background: #FFF1EA; color: var(--rec-acento); }
+.tn-precos-tabela .tn-cmp-tabela__tn { width: auto; }
+.tn-precos-tabela tbody th { width: auto; font-weight: 500; }
+.tn-precos-tabela td { font-weight: 500; font-variant-numeric: tabular-nums; color: var(--rec-text); }
+.tn-precos-tabela th, .tn-precos-tabela td { padding: 13px 22px; }
+.tn-precos-tabela tbody .tn-precos-tabela__grupo th { padding-top: 26px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rec-acento); background: var(--rec-card); }
+.tn-precos-tabela__link { color: inherit; text-decoration: underline; text-decoration-color: var(--rec-line-2); text-underline-offset: 3px; transition: color 0.15s, text-decoration-color 0.15s; }
+.tn-precos-tabela__link:hover { color: var(--rec-acento); text-decoration-color: currentColor; }
+.tn-precos-tabela__sim, .tn-precos-tabela__nao { display: inline-flex; vertical-align: middle; }
+.tn-precos-tabela__sim { color: #1F7A44; }
+.tn-precos-tabela__nao { color: var(--rec-faint); }
+
+/* Beyond the plan. */
+.tn-precos-extras { width: 100%; max-width: min(var(--container-max), calc(var(--extras, 2) * 490px)); display: grid; grid-template-columns: repeat(var(--extras, 2), minmax(0, 1fr)); gap: 14px; }
+.tn-precos-extra { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(22px, 3vw, 30px); border-radius: 22px; border: 1px solid var(--rec-line); background: var(--rec-card); }
+.tn-precos-extra__nome { margin: 0; font-weight: 600; font-size: 17px; line-height: 1.3; letter-spacing: -0.015em; color: var(--rec-text); text-wrap: balance; }
+.tn-precos-extra__valor { margin: 6px 0 0; font-weight: 600; font-size: 36px; line-height: 1.05; letter-spacing: -0.035em; color: var(--rec-text); }
+.tn-precos-extra__valor small { margin-left: 3px; font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--rec-muted); }
+.tn-precos-extra__texto { margin: 0; font-weight: 500; font-size: 14.5px; line-height: 1.55; color: var(--rec-muted); text-wrap: pretty; }
+.tn-precos-extra .tn-rec-btn { margin-top: 6px; }
+.tn-precos-perguntas { max-width: 760px; }
+
+@media (max-width: 900px) {
+  .tn-precos-calc__campos { grid-template-columns: 1fr; }
+  .tn-precos-grade { grid-template-columns: 1fr; row-gap: 14px; }
+  .tn-precos-plano { display: flex; flex-direction: column; }
+  .tn-precos-plano .tn-rec-btn { align-self: stretch; }
+  .tn-precos-extras { grid-template-columns: 1fr; }
+  .tn-precos-teste__imagem { aspect-ratio: 1.25; }
+}
+/* Phones: three answers per row would run for screens if each got its own labelled line,
+   as on the comparativo pages. Here each row is the feature's name over three short columns,
+   under a sticky head with the plan names. */
+@media (max-width: 640px) {
+  .tn-precos-fixo__lista { padding: 4px; gap: 4px; border-radius: 14px; }
+  .tn-precos-fixo__plano { flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 10px; }
+  .tn-precos-fixo__nome { font-family: var(--font-mono); font-weight: 400; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tn-precos-fixo__valor { font-size: 16px; }
+  .tn-precos-fixo__valor small { font-size: 11px; }
+  .tn-precos-tabela thead { display: block; position: sticky; top: 70px; z-index: 1; background: var(--rec-card); box-shadow: inset 0 -1px 0 var(--rec-line); }
+  .tn-precos-tabela thead th { position: static; box-shadow: none; padding: 12px 8px; font-size: 10px; letter-spacing: 0.04em; }
+  .tn-precos-tabela thead th:first-child { display: none; }
+  .tn-precos-tabela tr, .tn-precos-tabela tbody tr:first-child { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4px; padding: 12px 10px; }
+  .tn-precos-tabela tbody th { grid-column: 1 / -1; margin: 0 0 6px; padding: 0 8px; font-size: 14px; }
+  .tn-precos-tabela td { display: block; padding: 6px 8px; border-radius: 8px; font-size: 13px; line-height: 1.35; }
+  .tn-precos-tabela td::before { content: none; }
+  .tn-precos-tabela tbody .tn-precos-tabela__grupo th { margin: 0; padding-top: 12px; font-size: 11px; }
+  .tn-precos-tabela tr.tn-precos-tabela__grupo { padding-bottom: 0; border-top: 0; }
+}
+
+/* The footnote under a claim that only holds on some plans. */
+.tn-nota-asterisco { margin: 0; font-weight: 500; font-size: 13px; line-height: 1.5; color: var(--rec-muted); max-width: 600px; }
+.tn-nota-asterisco a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---------- Blog: article page (layouts/Artigo.astro) and index (components/blog/Indice.astro) ---------- */
 /* How far the cover hangs below the dark hero, into the light body. */
 .tn-art { --art-sobra: clamp(48px, 9vw, 120px); }
@@ -2131,6 +2315,8 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-art-prosa :where(th, td) { min-width: 140px; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rec-line-2); text-align: left; vertical-align: top; color: var(--art-texto); }
 .tn-art-prosa :where(th) { font-weight: 600; color: var(--rec-text); }
 .tn-art-prosa > :first-child { margin-top: 0; }
+/* /termos/ and /privacidade/: the legal markdown brings its own H1. */
+.tn-legal .tn-art-prosa :where(h1) { margin: 0 0 20px; font-weight: 600; font-size: clamp(34px, 5.2vw, 56px); line-height: 1.06; letter-spacing: -0.04em; color: var(--rec-text); text-wrap: balance; }
 .tn-art-prosa > :last-child { margin-bottom: 0; }
 
 .tn-art-rodape { display: flex; flex-direction: column; gap: 28px; width: 100%; max-width: 720px; padding-top: 32px; border-top: 1px solid var(--rec-line-2); }
@@ -2454,4 +2640,144 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 }
 @media (prefers-reduced-motion: reduce) {
   .tn-ck-areas__barra > span, .tn-ck-progresso__barras li { transition: none; }
+}
+
+/* Closing signup CTA, three versions under review (components/home/CtaCadastro.astro).
+   Each one sells the 21-day free trial. */
+.tn-cta-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tn-cta-selo { align-self: flex-start; padding: 5px 10px; border-radius: 100px; border: 1px solid rgba(255, 102, 41, 0.45); background: rgba(255, 102, 41, 0.12); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: #FFB38F; }
+.tn-cta-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 100px; background: linear-gradient(180deg, #FF7A45, #EE5518); color: #fff; font-weight: 600; font-size: 15px; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 138, 92, 0.5), 0 16px 40px -12px rgba(255, 102, 41, 0.8); transition: transform 0.2s, box-shadow 0.2s; }
+.tn-cta-btn:hover { color: #fff; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px rgba(255, 138, 92, 0.7), 0 22px 54px -12px rgba(255, 102, 41, 0.9); }
+.tn-cta-btn span { display: inline-flex; transition: transform 0.2s; }
+.tn-cta-btn:hover span { transform: translateX(3px); }
+.tn-cta-btn--grande { height: 58px; padding: 0 30px; font-size: 17px; }
+/* Small UI chips that float over the art, cut from the app's own screens. */
+.tn-cta-chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 9px; border-radius: 100px; background: #fff; color: #16201F; font-weight: 600; font-size: 13px; white-space: nowrap; box-shadow: 0 18px 40px -14px rgba(12, 19, 18, 0.45), 0 0 0 1px rgba(22, 32, 31, 0.06); animation: tn-cta-flutua 6s ease-in-out infinite; }
+.tn-cta-chip--escuro { background: #16201F; color: #EEF3F1; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.tn-cta-chip__icone { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #DDF3E6; color: #17603B; }
+.tn-cta-chip__icone--escuro { background: #16201F; color: #fff; }
+.tn-cta-chip__icone--laranja { background: rgba(255, 102, 41, 0.16); color: #FF6629; }
+@keyframes tn-cta-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) { .tn-cta-chip { animation: none; } }
+
+/* A · número: a "21" filled with a field photo, read together with the headline. */
+.tn-cta--numero { position: relative; overflow: hidden; background: radial-gradient(60% 70% at 18% 50%, rgba(255, 102, 41, 0.16), transparent 70%), linear-gradient(180deg, #FAFAF9, #F6EFE8); }
+.tn-cta-numero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); max-width: 1180px; margin: 0 auto; padding: clamp(88px, 11vw, 150px) var(--section-pad-x); }
+.tn-cta-numero__arte { position: relative; display: flex; justify-content: center; }
+.tn-cta-numero__digitos { display: block; font-weight: 800; font-size: clamp(220px, 30vw, 440px); line-height: 0.82; letter-spacing: -0.075em; padding: 0.04em 0.06em 0.02em 0; color: transparent; background-size: cover; background-position: 38% 45%; -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 30px 40px rgba(196, 70, 15, 0.22)); }
+.tn-cta-chip--a { top: 4%; right: 2%; }
+.tn-cta-chip--b { bottom: 10%; left: -2%; animation-delay: -2s; }
+.tn-cta-chip--c { top: 46%; right: -4%; animation-delay: -4s; }
+.tn-cta-numero__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.tn-cta-numero__titulo { margin: 0; font-weight: 600; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.04em; color: var(--rec-text); text-wrap: balance; }
+.tn-cta-numero__titulo em, .tn-cta-jornada__titulo em, .tn-cta-aneis__titulo em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: #EE5518; padding-right: 0.04em; }
+.tn-cta-itens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tn-cta-itens li { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px; color: var(--rec-text); }
+.tn-cta-itens li > span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 102, 41, 0.14); color: #C4460F; }
+
+/* B · jornada: the 21 days as a calendar card that fills in, with the milestones under it. */
+.tn-cta--jornada { position: relative; overflow: hidden; background: radial-gradient(50% 60% at 78% 40%, rgba(255, 102, 41, 0.2), transparent 70%), linear-gradient(180deg, #0C1312, #0F1508); }
+.tn-cta-jornada { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: center; gap: clamp(40px, 6vw, 88px); max-width: 1180px; margin: 0 auto; padding: clamp(96px, 12vw, 160px) var(--section-pad-x); }
+.tn-cta-jornada__texto { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.tn-cta-jornada__titulo { margin: 0; font-weight: 600; font-size: clamp(36px, 4.8vw, 60px); line-height: 1.04; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
+.tn-cta-jornada__titulo em { color: #FF7A45; }
+.tn-cta-cal { position: relative; box-sizing: border-box; padding: 26px; border-radius: 26px; background: linear-gradient(180deg, #16201F, #111A19); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 50px 100px -40px rgba(0, 0, 0, 0.8); margin-right: clamp(0px, 6vw, 80px); }
+.tn-cta-cal__topo { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.tn-cta-cal__rotulo { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; color: var(--rec-faint); }
+.tn-cta-cal__conta { font-size: 14px; color: var(--rec-muted); }
+.tn-cta-cal__conta strong { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 30px; color: #FF7A45; margin-right: 4px; }
+.tn-cta-cal__dias { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+.tn-cta-cal__dia { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.06); font-family: var(--font-mono); font-size: 12px; color: var(--rec-faint); transition: background-color 0.35s, color 0.35s, border-color 0.35s; transition-delay: calc(var(--i) * 45ms); }
+.tn-cta-cal--cheio .tn-cta-cal__dia { background: rgba(255, 102, 41, 0.16); border-color: rgba(255, 102, 41, 0.28); color: #FFB38F; }
+.tn-cta-cal--cheio .tn-cta-cal__dia--marco { background: linear-gradient(180deg, #FF7A45, #EE5518); border-color: transparent; color: #fff; box-shadow: 0 10px 24px -10px rgba(255, 102, 41, 0.9); }
+.tn-cta-cal__marcos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; padding-right: clamp(0px, 9vw, 120px); }
+.tn-cta-cal__marcos li { display: flex; align-items: flex-start; gap: 12px; }
+.tn-cta-cal__badge { flex: none; min-width: 54px; padding: 4px 0; border-radius: 8px; background: rgba(255, 102, 41, 0.14); text-align: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: #FF8A5C; }
+.tn-cta-cal__marcos strong { display: block; font-weight: 600; font-size: 14.5px; color: var(--rec-text); }
+.tn-cta-cal__marcos div span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--rec-muted); }
+.tn-cta-cal__celular { position: absolute; right: calc(-1 * clamp(40px, 8vw, 110px)); bottom: -120px; width: 180px; rotate: 5deg; }
+.tn-cta-cal__celular img { display: block; width: 100%; height: auto; border-radius: 26px; border: 6px solid #1E2928; box-shadow: 0 40px 70px -20px rgba(0, 0, 0, 0.8); }
+
+/* C · anéis: rings like a GPS accuracy circle, the panel and the app floating at the sides.
+   The section ends in the footer's opening colour (#0F1508). */
+.tn-cta--aneis { position: relative; overflow: hidden; background: radial-gradient(closest-side, rgba(255, 102, 41, 0.26), rgba(255, 102, 41, 0.08) 55%, transparent), linear-gradient(180deg, #0C1312, #0F1508); }
+.tn-cta-aneis { position: relative; display: grid; place-items: center; min-height: clamp(680px, 80vw, 1000px); padding: clamp(96px, 12vw, 160px) var(--section-pad-x); box-sizing: border-box; }
+.tn-cta-aneis__fundo { position: absolute; inset: 0; pointer-events: none; }
+/* Wider than a phone screen, so it is centred by position rather than by the grid. */
+.tn-cta-aneis__svg { position: absolute; left: 50%; top: 50%; width: clamp(720px, 86vw, 1200px); height: auto; transform: translate(-50%, -50%); overflow: visible; }
+/* Each ring grows from the middle and fades out at the edge; the delays (set inline) space
+   them evenly along the loop, so the ripple never stops or bunches up. */
+.tn-cta-aneis__onda { transform-origin: 500px 500px; transform: scale(var(--s)); opacity: var(--o); animation: tn-cta-onda var(--dur) linear infinite; animation-delay: var(--atraso); }
+@keyframes tn-cta-onda {
+  0% { transform: scale(0.4); opacity: 0; }
+  20% { opacity: 0.5; }
+  55% { opacity: 0.9; }
+  100% { transform: scale(1.04); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tn-cta-aneis__onda { animation: none; } }
+.tn-cta-aneis__painel { position: absolute; right: -150px; top: 15%; width: 520px; rotate: -6deg; opacity: 0.9; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 95%); mask-image: linear-gradient(90deg, #000 40%, transparent 95%); }
+.tn-cta-aneis__painel img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8); }
+.tn-cta-aneis__celular { position: absolute; left: max(2%, calc(50% - 640px)); bottom: 10%; width: 220px; rotate: -8deg; }
+.tn-cta-aneis__celular img { display: block; width: 100%; height: auto; border-radius: 30px; border: 6px solid #1E2928; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.85); }
+.tn-cta-aneis__chip1 { left: max(4%, calc(50% - 560px)); top: 20%; }
+.tn-cta-aneis__chip2 { right: max(6%, calc(50% - 520px)); bottom: 16%; animation-delay: -3s; }
+.tn-cta-aneis__texto { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 620px; text-align: center; }
+.tn-cta-aneis__pilula { display: inline-flex; align-items: center; gap: 10px; height: 38px; padding: 0 18px; border-radius: 100px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); font-weight: 500; font-size: 15px; color: var(--rec-text); }
+.tn-cta-aneis__ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--tn-accent); box-shadow: 0 0 0 4px rgba(255, 102, 41, 0.18); }
+.tn-cta-aneis__titulo { margin: 0; font-weight: 600; font-size: clamp(38px, 5.8vw, 68px); line-height: 1.04; letter-spacing: -0.04em; color: #fff; text-wrap: balance; }
+.tn-cta-aneis__titulo em { color: #FF7A45; }
+.tn-cta-aneis__lead { margin: 0; max-width: 500px; font-weight: 500; font-size: 17px; line-height: 1.6; color: var(--rec-muted); text-wrap: pretty; }
+.tn-cta-aneis__btn { display: inline-flex; align-items: center; gap: 10px; height: 58px; margin-top: 8px; padding: 0 30px; border-radius: 100px; background: linear-gradient(180deg, #FF7A45, #EE5518); color: #fff; font-weight: 600; font-size: 17px; text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 1px rgba(255, 138, 92, 0.5), 0 18px 50px -10px rgba(255, 102, 41, 0.75); transition: transform 0.2s, box-shadow 0.2s; }
+.tn-cta-aneis__btn:hover { color: #fff; transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 1px rgba(255, 138, 92, 0.7), 0 22px 60px -10px rgba(255, 102, 41, 0.9); }
+.tn-cta-aneis__btn span { display: inline-flex; transition: transform 0.2s; }
+.tn-cta-aneis__btn:hover span { transform: translateX(3px); }
+.tn-cta-aneis__fatos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; font-size: 13.5px; color: var(--rec-faint); }
+.tn-cta-aneis__fatos li + li::before { content: "·"; margin-right: 20px; }
+
+/* Below this the panel and the phone run into the headline, so only the chips stay. */
+@media (max-width: 1200px) {
+  .tn-cta-aneis__painel, .tn-cta-aneis__celular { display: none; }
+}
+@media (max-width: 900px) {
+  .tn-cta-numero, .tn-cta-jornada { grid-template-columns: 1fr; }
+  .tn-cta-numero__texto { align-items: center; text-align: center; }
+  .tn-cta-numero__titulo { font-size: clamp(30px, 7vw, 44px); }
+  .tn-cta-chip--c { display: none; }
+  .tn-cta-cal { margin-right: 0; }
+  .tn-cta-cal__marcos { padding-right: 0; }
+  .tn-cta-cal__celular { display: none; }
+  .tn-cta-aneis__painel { display: none; }
+  .tn-cta-numero__texto .tn-cta-itens { text-align: left; }
+  .tn-cta-aneis__celular { display: none; }
+  .tn-cta-aneis__fatos li + li::before { content: none; }
+  .tn-cta-aneis__chip1 { left: 50%; top: 5%; translate: -50% 0; animation: none; }
+  .tn-cta-aneis__chip2 { display: none; }
+}
+
+/* D · campo: the rings of C rippling out of the TerraNode mark in the brand's field photo
+   (campo-marca.webp, centre of the mark at 50% / 57.7% of the frame). The frame keeps the photo's
+   proportions so the rings stay on the mark; below 980px it is cropped around the farmer and the
+   mark (52.6% across) instead of shrinking. */
+/* Light at the top, to carry on from the light section above it (the FAQ on the home), and dark at
+   the bottom, where the field runs into the footer. */
+.tn-cta--campo { position: relative; overflow: hidden; background: linear-gradient(180deg, #FAFAF9, #E3E8F1 45%, #D4DBEA); }
+.tn-cta--campo .tn-cta-aneis__titulo { color: var(--rec-text); }
+.tn-cta--campo .tn-cta-aneis__titulo em { color: #EE5518; -webkit-text-stroke: 0.035em currentColor; } /* Instrument Serif has no bold: the stroke thickens it */
+.tn-cta--campo .tn-cta-aneis__pilula { background: rgba(255, 255, 255, 0.7); border-color: rgba(22, 32, 31, 0.1); }
+.tn-cta--campo .tn-cta-aneis__fatos { color: var(--rec-muted); }
+.tn-cta-campo { position: relative; padding-top: clamp(32px, 4vw, 64px); }
+.tn-cta-campo__texto { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 640px; margin: 0 auto; padding: 0 var(--section-pad-x); text-align: center; }
+.tn-cta-campo__cena { --w: max(100%, 980px); position: relative; z-index: 1; margin-top: clamp(-380px, -22vw, -150px); overflow-x: clip; pointer-events: none; }
+.tn-cta-campo__quadro { position: relative; width: var(--w); margin-left: clamp(calc(100% - var(--w)), calc(50% - var(--w) * 0.526), 0px); aspect-ratio: 4000 / 2314; }
+.tn-cta-campo__foto { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 42%); mask-image: linear-gradient(180deg, transparent 8%, #000 42%); }
+/* The sky fades into the section's light background (the mask above) and the bottom melts into the footer colour. */
+.tn-cta-campo__quadro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 80%, #0F1508 100%), radial-gradient(50% 40% at 50% 57.7%, rgba(255, 102, 41, 0.12), transparent 70%); }
+.tn-cta-campo__svg { position: absolute; z-index: 1; left: 50%; top: 57.7%; width: 96%; height: auto; transform: translate(-50%, -50%); overflow: visible; -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 32%); mask-image: linear-gradient(180deg, transparent 4%, #000 32%); }
+.tn-cta-campo__chip1 { left: 57.5%; top: 64%; }
+.tn-cta-campo__chip2 { right: 52%; top: 86%; animation-delay: -3s; }
+@media (max-width: 900px) {
+  .tn-cta-campo__texto .tn-cta-aneis__fatos li + li::before { content: none; }
+  .tn-cta-campo__cena { margin-top: -110px; }
+  .tn-cta-campo__chip1 { left: 52.6%; top: 87%; translate: -50% 0; animation: none; }
+  .tn-cta-campo__chip2 { display: none; }
 }

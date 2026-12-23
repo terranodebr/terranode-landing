@@ -1,0 +1,272 @@
+---
+// /precos/: the plans and what each one costs, light like the home page. The page's main
+// device is a calculator: pick the billing over the cards, the collectors and the add-ons
+// under them, and every card shows its total. A row with each plan's price sticks over the
+// sliders, so the totals stay in sight while they move.
+//
+// No price is written here. When the page opens, the browser asks the app's pricing API
+// for the plans and writes the calculator, the cards, the table, the add-on cards and the
+// questions from the answer (src/lib/precos-pagina.ts). What this file renders in their
+// place is a placeholder with the same shape, so the answer fills it in without moving the
+// rest of the page.
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Animacoes from "../components/recursos/Animacoes.astro";
+import { ESQUELETO, IMPLEMENTACAO, TESTE } from "../lib/planos";
+import { EXTRAS_CALCULADORA, brl } from "../lib/precos-calculo";
+import { htmlPerguntas } from "../lib/precos-pagina";
+import { perguntas, perguntasLd } from "../lib/precos-perguntas";
+import { CADASTRO } from "../lib/cta";
+import { EMPRESA } from "../lib/empresa";
+import { asset } from "../lib/asset";
+import campoMarca from "../assets/campo-marca.webp";
+
+const title = "Preços e planos para coleta em campo · TerraNode";
+const description =
+  "Preços do TerraNode em reais. Compare os planos Essencial, Profissional e Corporativo e calcule o valor para a sua equipe, com teste grátis de 21 dias.";
+
+const limitesDoTeste = new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(TESTE.limites);
+const { valorHora, minimoHoras } = IMPLEMENTACAO;
+
+// The questions that need no price. The browser writes the rest once it has the prices.
+const faq = perguntas();
+
+const participar = [
+  "Crie a conta da sua organização",
+  "Publique o primeiro formulário e convide a equipe",
+  `Use por ${TESTE.dias} dias com o plano ${TESTE.nomeDoPlano}, sem pagar nada`,
+];
+const CONTATO = `mailto:${EMPRESA.email}`;
+
+// The placeholder's measures, close to what the API's answer takes up today.
+const extras = Object.entries(EXTRAS_CALCULADORA);
+const colunas = ESQUELETO.planos.length + 1;
+const ITENS_DO_CARTAO = [23, 25, 26, 28, 32, 12, 20, 40, 28, 42, 14, 39];
+const PERGUNTAS_COM_PRECO = [30, 42, 37, 41, 37];
+/**
+ * A bar standing for a text of about this many letters. It is made of spaces, so it wraps
+ * where the text would, and a narrow screen gives it the same number of lines. The
+ * zero-width space after each one is what lets a line break there.
+ */
+const barra = (letras: number) => `<span class="tn-esq">${"\u2002\u200b".repeat(Math.round(letras * 1.62))}</span>`;
+---
+<Base title={title} description={description} rodapeTopo="#0C1312">
+  <Animacoes />
+  <div class="tn-rec tn-home" data-precos>
+
+    <div class="tn-rec-topo" data-rolagem-offset><Header /></div>
+
+    <!-- Hero -->
+    <section class="tn-rec-hero tn-home-hero tn-tema-claro tn-precos-hero">
+      <div class="tn-rec-hero__texto" data-anim-bloco>
+        <span class="tn-rec-pilula" data-anim="up">PREÇOS</span>
+        <h1 class="tn-rec-h1" data-anim="words">Preço em reais, <span class="tn-rec-h1__apagado">sem surpresa com o câmbio.</span></h1>
+        <p class="tn-rec-lead tn-rec-hero__lead" data-anim="blur">Todos os planos têm projetos, formulários e coletas ilimitados. O que muda é o armazenamento, os relatórios, a IA, as integrações e o prazo de suporte.</p>
+      </div>
+    </section>
+
+    <!-- Planos -->
+    <section id="planos" class="tn-rec-secao tn-tema-claro tn-precos-planos">
+      <!-- The browser replaces everything in here with the billing switch, the cards and the calculator. -->
+      <div class="tn-precos-conteudo" data-precos-planos data-precos-so-com-precos data-anim-skip aria-busy="true">
+        <p class="tn-precos-sr" role="status">Carregando os preços.</p>
+        <fieldset class="tn-precos-cobranca" aria-hidden="true" disabled>
+          <label><input type="radio" checked><span>Mensal</span></label>
+          <label><input type="radio"><span>Anual</span></label>
+        </fieldset>
+        <div class="tn-precos-grade" aria-hidden="true">
+          {ESQUELETO.planos.map(({ id, resumo }, i) => (
+            <article class:list={["tn-precos-plano", id === TESTE.plano && "tn-precos-plano--destaque tn-tema-escuro"]}>
+              <div class="tn-precos-plano__topo">
+                <div class="tn-precos-plano__nome-linha">
+                  <h2 class="tn-precos-plano__nome" set:html={barra(11)} />
+                  {id === TESTE.plano && <span class="tn-precos-plano__selo">{TESTE.dias} DIAS GRÁTIS</span>}
+                </div>
+                <p class="tn-precos-plano__resumo" set:html={barra(resumo.length)} />
+              </div>
+              <div class="tn-precos-plano__preco">
+                <span class="tn-rec-cap__rotulo" set:html={barra(20)} />
+                <p class="tn-precos-plano__valor" set:html={barra(7)} />
+                <p class="tn-precos-plano__anual" set:html={barra(38)} />
+                <p class="tn-precos-plano__regra" set:html={barra(58)} />
+                {extras.map(() => <p class="tn-precos-plano__regra" set:html={barra(27)} />)}
+              </div>
+              <span class:list={["tn-rec-btn tn-esq-botao", id === TESTE.plano && "tn-rec-btn--claro"]}>&nbsp;</span>
+              <div class="tn-precos-plano__itens">
+                {i > 0 && <p class="tn-precos-plano__herda" set:html={barra(22)} />}
+                <ul class="tn-precos-lista">
+                  {ITENS_DO_CARTAO.slice(0, ITENS_DO_CARTAO.length - Math.max(0, 2 - i)).map((letras) => <li set:html={barra(letras)} />)}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div class="tn-precos-ajuste" id="calcular" aria-hidden="true">
+          <div class="tn-precos-fixo">
+            <ul class="tn-precos-fixo__lista">
+              {ESQUELETO.planos.map(({ id }) => (
+                <li class:list={["tn-precos-fixo__plano", id === TESTE.plano && "tn-precos-fixo__plano--destaque"]}>
+                  <span class="tn-precos-fixo__nome" set:html={barra(11)} />
+                  <span class="tn-precos-fixo__valor" set:html={barra(7)} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="tn-precos-calc" aria-hidden="true" inert>
+            <div class="tn-precos-calc__topo">
+              <h2 class="tn-precos-calc__titulo">Calcule o valor para a sua equipe</h2>
+            </div>
+            <div class="tn-precos-calc__campos">
+              {[{ rotulo: "Coletores em campo", ajuda: 40 }, ...extras.map(([, e]) => ({ rotulo: e.rotulo, ajuda: 35 + e.unidade.length }))].map(({ rotulo, ajuda }) => (
+                <div class="tn-precos-campo">
+                  <div class="tn-precos-campo__linha">
+                    <label>{rotulo}</label>
+                    <input type="number" disabled>
+                  </div>
+                  <input type="range" value="0" disabled>
+                  <div class="tn-precos-campo__limites"><span set:html={barra(2)} /><span set:html={barra(6)} /></div>
+                  <p class="tn-precos-campo__ajuda" set:html={barra(ajuda)} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tn-precos-estado" data-precos-erro hidden>
+        <p class="tn-precos-estado__titulo">Não conseguimos carregar os preços agora.</p>
+        <p>Os valores vêm direto do aplicativo, e ele não respondeu. Tente de novo em instantes, ou fale com o time.</p>
+        <div class="tn-rec-acoes">
+          <button type="button" class="tn-rec-btn" data-precos-de-novo>Tentar de novo</button>
+          <a href={CONTATO} class="tn-rec-btn" data-mp-cta="precos_erro_falar_com_time">Falar com o time</a>
+        </div>
+      </div>
+      <noscript>
+        <style>{"[data-precos-esq], [data-precos-so-com-precos] { display: none; } .tn-precos-extras { --extras: 1 !important; }"}</style>
+        <div class="tn-precos-estado">
+          <p class="tn-precos-estado__titulo">Os preços precisam de JavaScript.</p>
+          <p>Esta página busca os valores direto do aplicativo. Ative o JavaScript no navegador, ou fale com o time em {EMPRESA.email}.</p>
+        </div>
+      </noscript>
+    </section>
+
+    <!-- The trial borrows the Profissional plan, so it sits right under the cards. -->
+    <section id="teste" class="tn-rec-secao tn-tema-claro tn-precos-teste">
+      <div class="tn-precos-teste__texto" data-anim-bloco>
+        <span class="tn-rec-pilula" data-anim="up">TESTE GRÁTIS</span>
+        <h2 class="tn-precos-teste__titulo" data-anim="words">Leve o TerraNode para o campo. <span class="tn-precos-teste__gratis">Grátis por {TESTE.dias} dias.</span></h2>
+        <p class="tn-precos-teste__lead" data-anim="blur">Monte o formulário, coloque a equipe em campo e veja os pontos chegando no painel, com os recursos do plano {TESTE.nomeDoPlano}.</p>
+        <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-anim="up" data-mp-cta="precos_teste">Começar teste grátis</a>
+        <p class="tn-precos-teste__nota" data-anim="up">Sem pagar nada. Durante o teste: {limitesDoTeste}.</p>
+      </div>
+      <div class="tn-precos-teste__imagem" data-anim="up">
+        <Image src={campoMarca} alt="Agricultor consultando o celular no meio de uma lavoura, sob o símbolo do TerraNode" widths={[800, 1400, 2000, 2880]} sizes="(max-width: 1180px) 100vw, 1140px" />
+      </div>
+    </section>
+
+    <!-- Tabela -->
+    <section id="comparar" class="tn-rec-secao tn-rec-secao--linha tn-tema-claro" data-precos-so-com-precos>
+      <div class="tn-rec-head" data-anim-bloco>
+        <span class="tn-rec-pilula" data-anim="up">PLANO A PLANO</span>
+        <h2 class="tn-rec-h2" data-anim="words">O que cada plano inclui</h2>
+      </div>
+      <!-- The rows are known ahead; the browser fills in the plans and their values. -->
+      <div class="tn-cmp-tabela__caixa tn-precos-tabela__caixa" data-precos-tabela data-anim-skip>
+        <table class="tn-cmp-tabela tn-precos-tabela" aria-hidden="true">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              {ESQUELETO.planos.map(({ id }) => <th scope="col" class={id === TESTE.plano ? "tn-cmp-tabela__tn" : undefined} set:html={barra(11)} />)}
+            </tr>
+          </thead>
+          {[
+            {
+              grupo: "Equipe e preço",
+              linhas: [
+                ...["Preço por mês, no pagamento mensal", "Preço por mês, no pagamento anual", "Coletores incluídos no plano", "Coletor extra, por mês"].map((nome) => ({ nome, letras: undefined, externo: false })),
+                // The pack's size comes with the prices, so its row has no name yet.
+                ...extras.map(([, e]) => ({ nome: "", letras: e.naTabela(100).length, externo: false })),
+              ],
+            },
+            ...ESQUELETO.grupos,
+          ].map((g) => (
+            <tbody>
+              <tr class="tn-precos-tabela__grupo"><th scope="rowgroup" colspan={colunas}>{g.grupo}</th></tr>
+              {g.linhas.map((l) => (
+                <tr>
+                  {l.nome ? <th scope="row">{l.nome}{l.externo && " ↗"}</th> : <th scope="row" set:html={barra(l.letras ?? 30)} />}
+                  {ESQUELETO.planos.map(({ id }) => <td class={id === TESTE.plano ? "tn-cmp-tabela__tn" : undefined} set:html={barra(l.nome ? (l.letras ?? 8) : 6)} />)}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </section>
+
+    <!-- Além do plano -->
+    <section id="extras" class="tn-rec-secao tn-tema-pessego">
+      <div class="tn-rec-head" data-anim-bloco>
+        <span class="tn-rec-pilula" data-anim="up">ALÉM DO PLANO</span>
+        <h2 class="tn-rec-h2" data-anim="words">Pacotes extras e integrações sob medida</h2>
+      </div>
+      <!-- The browser puts one card per add-on pack before the custom work card. -->
+      <div class="tn-precos-extras" style={`--extras: ${extras.length + 1}`} data-precos-extras data-anim-skip>
+        {extras.map(([, e]) => (
+          <article class="tn-precos-extra" data-precos-pacote data-precos-esq aria-hidden="true">
+            <h3 class="tn-precos-extra__nome">{e.nomePacote}</h3>
+            <p class="tn-precos-extra__valor" set:html={barra(8)} />
+            <p class="tn-precos-extra__texto" set:html={barra(56)} />
+            <span class="tn-rec-btn tn-esq-botao">Calcular o valor</span>
+          </article>
+        ))}
+        <article class="tn-precos-extra">
+          <h3 class="tn-precos-extra__nome">Implementação customizada e integrações sob medida</h3>
+          <p class="tn-precos-extra__valor">{brl(valorHora)}<small>/hora</small></p>
+          <p class="tn-precos-extra__texto">Para conectar o TerraNode a um sistema da sua operação. Mínimo de {minimoHoras} horas.</p>
+          <a href={CONTATO} class="tn-rec-btn" data-mp-cta="precos_implementacao">Falar com o time</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Perguntas -->
+    <section id="perguntas" class="tn-rec-secao tn-tema-claro">
+      <div class="tn-rec-head" data-anim-bloco>
+        <span class="tn-rec-pilula" data-anim="up">PERGUNTAS FREQUENTES</span>
+        <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Antes de escolher um plano</h2>
+      </div>
+      <!-- Built with the questions that need no price; the browser writes the full list. -->
+      <div class="tn-home-perguntas__lista tn-precos-perguntas" data-precos-perguntas data-anim-skip>
+        <Fragment set:html={htmlPerguntas(faq)} />
+        {PERGUNTAS_COM_PRECO.map((letras) => (
+          <div class="tn-home-pergunta tn-esq-pergunta" data-precos-esq aria-hidden="true" set:html={barra(letras)} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Fechamento -->
+    <!-- Dark, so the page runs into the dark footer without a seam. -->
+    <section class="tn-rec-secao tn-rec-secao--curta tn-tema-escuro tn-sobre-fechamento">
+      <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
+        <div class="tn-rec-cta__texto">
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {TESTE.dias} DIAS</span>
+          <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Leve sua próxima campanha de campo para o TerraNode</h2>
+          <p class="tn-rec-lead" data-anim="blur">Crie a conta e use o TerraNode por {TESTE.dias} dias com os recursos do plano {TESTE.nomeDoPlano}, sem pagar nada.</p>
+          <div class="tn-rec-acoes tn-rec-acoes--esquerda">
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="precos_fechamento">Começar teste grátis</a>
+            <a href={CONTATO} class="tn-rec-btn" data-mp-cta="precos_fechamento_falar_com_time">Falar com o time</a>
+          </div>
+        </div>
+        <ol class="tn-rec-passos" data-anim-group="left">
+          {participar.map((p, i) => <li><span class="tn-rec-passos__num">{i + 1}</span>{p}</li>)}
+        </ol>
+      </div>
+    </section>
+  </div>
+  <script type="application/ld+json" data-precos-perguntas-ld set:html={JSON.stringify(perguntasLd(faq))} />
+</Base>
+
+<script>
+  import { inicia } from "../lib/precos-pagina";
+  inicia();
+</script>

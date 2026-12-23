@@ -1,5 +1,5 @@
 ---
-title: "Como migrar um formulário do Survey123 para o TerraNode · TerraNode"
+title: "Como migrar um formulário do Survey123 · TerraNode"
 description: "Envie a planilha XLSForm do Survey123, leia o relatório do que mudou na importação e publique o formulário para a equipe de campo."
 h1: "Do Survey123 ao TerraNode sem redigitar o formulário"
 subtitulo: "O caminho de um XLSForm, da pasta do Survey123 Connect até o celular do coletor, e o que precisa de ajuste no meio."
@@ -13,7 +13,6 @@ capa:
 recursos: [formularios, integracoes]
 convite:
   titulo: "Traga o XLSForm do Survey123 e teste com a sua equipe"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 Quem usa o Survey123 há algum tempo tem um formulário que já passou por muito campo. As perguntas estão na ordem certa, as listas têm as opções que a equipe usa, e cada ajuste veio de um dia em que alguma coisa deu errado. Tudo isso está em uma planilha, o XLSForm.
@@ -22,7 +21,7 @@ Por causa dessa planilha, trocar de ferramenta assusta. Ninguém quer redigitar 
 
 No TerraNode não precisa. Você envia o XLSForm, e ele monta o formulário. Nem tudo tem equivalente, e a importação mostra o que ficou de fora para você ajustar.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Encontre a planilha
 
@@ -74,7 +73,7 @@ Se o seu formulário depende de repetições, como várias árvores dentro de um
 
 Para os formulários de ponto, com perguntas, listas, fotos e condições simples, a planilha que levou meses para amadurecer chega pronta em uma tarde.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## O caminho inteiro
 

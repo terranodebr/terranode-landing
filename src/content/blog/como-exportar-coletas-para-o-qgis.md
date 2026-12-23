@@ -1,5 +1,5 @@
 ---
-title: "Como exportar as coletas de campo e abrir no QGIS · TerraNode"
+title: "Como exportar coletas de campo para o QGIS · TerraNode"
 description: "Exporte o projeto do TerraNode em um GeoPackage com coletas, trajetos e fotos, e abra tudo no QGIS para montar o mapa e o relatório."
 h1: "Do campo ao QGIS"
 subtitulo: "O que conferir antes de exportar um projeto, o que vem dentro do arquivo e como abrir as coletas no QGIS."
@@ -10,7 +10,6 @@ draft: false
 recursos: [aplicativo, catalogos]
 convite:
   titulo: "As coletas da sua equipe no QGIS, em um GeoPackage"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 A campanha acabou. A equipe voltou, os celulares estão na mesa, e o trabalho muda de mãos. Agora alguém precisa transformar algumas centenas de coletas em um mapa, um relatório e uma entrega para o cliente.
@@ -19,7 +18,7 @@ Nessa passagem, os dados costumam se espalhar. As respostas saem em uma planilha
 
 O TerraNode entrega o projeto em um arquivo só. Dentro dele há um GeoPackage com as coletas, os trajetos e o limite do projeto, e uma pasta com as mídias organizadas por coleta.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Antes de exportar, veja o que ainda está no campo
 
@@ -71,7 +70,7 @@ Também não existe exportação direta em CSV ou em Shapefile. Com a camada abe
 
 O arquivo traz o que veio do campo. As camadas de referência do catálogo, como a rede ou os limites de propriedade, não entram nele. O QGIS consegue ler essas camadas direto do TerraNode, por um padrão aberto de leitura de feições, com um token de acesso. O passo a passo está na documentação de [uso dos dados em outras ferramentas](https://docs.terranode.com.br/catalogos/usar-em-outras-ferramentas/).
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## A passagem em uma tarde
 

@@ -12,7 +12,6 @@ capa:
   alt: "Técnico de campo de colete refletivo, de costas, fotografando com o celular uma rua de terra com casas simples, muros, um carro parado e roupa no varal"
 convite:
   titulo: "Sua próxima campanha com o dado no Brasil e criptografado desde o celular"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers, coletando antes de todo mundo."
 recursos: [seguranca, aplicativo]
 setores: [topografia-e-cadastro, meio-ambiente]
 ---
@@ -67,7 +66,7 @@ Nenhum aplicativo escolhe a base legal, avisa os moradores, define o prazo de re
 
 A [página de segurança](/recursos/seguranca/) explica como o TerraNode protege o dado no aparelho, no envio e no armazenamento.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## Antes de a equipe entrar no carro
 

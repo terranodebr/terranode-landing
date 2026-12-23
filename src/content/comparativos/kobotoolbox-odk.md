@@ -85,7 +85,7 @@ faq:
 
 fechamento:
   titulo: "Quando a geometria importa, colete num mapa."
-  texto: "Polígonos, redes e vértices com a precisão do seu receptor, no Android. Entre na lista de espera e leve um levantamento real para o TerraNode."
+  texto: "Polígonos, redes e vértices com a precisão do seu receptor, no Android. Comece o teste grátis e leve um levantamento real para o TerraNode."
 
 fontes:
   - label: "ODK, planos e recursos"

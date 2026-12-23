@@ -1,6 +1,6 @@
 ---
 import { asset } from "../lib/asset";
-import { listaDeEspera, type OrigemBlog } from "../lib/cta";
+import { CADASTRO, DIAS_DE_TESTE, ENTRAR } from "../lib/cta";
 import { getArtigos } from "../lib/blog";
 import { getComparativos } from "../lib/comparativos";
 import { getRecursos, getRecursosEmBreve } from "../lib/recursos";
@@ -10,11 +10,9 @@ import { EMPRESA, enderecoEmLinha } from "../lib/empresa";
 interface Props {
   /** Colour of the section above; see `rodapeTopo` in Base.astro. Defaults to the footer's dark. */
   topo?: string;
-  /** Set on blog pages, so the waitlist links carry UTMs. */
-  utm?: OrigemBlog;
 }
 
-const { topo, utm } = Astro.props;
+const { topo } = Astro.props;
 
 // Root-relative for the same reason as Header.astro: the footer renders on every
 // page, and a bare "#faq" would resolve against a sector page instead of the home page.
@@ -31,7 +29,9 @@ const emBreve = getRecursosEmBreve(recursos);
 // Same draft filter: the Blog link only shows once an article is published.
 const artigos = await getArtigos();
 
-const WAITLIST = listaDeEspera(utm, "rodape");
+// After launch the footer leads to the app (sign-up and login), and "Falar com o time" to
+// the company e-mail, as on /sobre/.
+const CONTATO = `mailto:${EMPRESA.email}`;
 
 const pino = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 const instagram = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>';
@@ -45,9 +45,9 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
           <img src={asset("/terranode-logo.svg")} alt="TerraNode" width="146" height="38" class="tn-footer__logo">
         </a>
         <p class="tn-footer__brand-desc">Coleta de dados geoespaciais em campo, offline-first. Do formulário ao dado validado, sem depender de sinal.</p>
-        <a href={WAITLIST} target="_blank" rel="noopener" class="tn-footer__status" data-mp-cta="footer_status">
+        <a href={CADASTRO} class="tn-footer__status" data-mp-cta="footer_status">
           <span class="tn-footer__status-dot" aria-hidden="true"></span>
-          Lançamento em breve · lista de espera aberta
+          Cadastro aberto · {DIAS_DE_TESTE} dias grátis
         </a>
         <address class="tn-footer__endereco"><span set:html={pino} />{enderecoEmLinha}</address>
         <div class="tn-footer__redes">
@@ -61,7 +61,9 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
           <span class="tn-footer__col-title">Produto</span>
           <a href={`${home}#como-funciona`} class="tn-footer__link">Como funciona</a>
           <a href={`${home}#o-app`} class="tn-footer__link">O app</a>
-          <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="footer_waitlist" class="tn-footer__link">Lista de espera</a>
+          <a href={asset("/precos/")} class="tn-footer__link">Preços</a>
+          <a href={CADASTRO} data-mp-cta="footer_teste_gratis" class="tn-footer__link">Teste grátis</a>
+          <a href={ENTRAR} data-mp-cta="footer_entrar" class="tn-footer__link">Entrar no app</a>
         </div>
         {recursos.length > 0 && (
           <div class="tn-footer__col">
@@ -96,7 +98,9 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
           <a href={asset("/sobre/")} class="tn-footer__link">Sobre a TerraNode</a>
           {artigos.length > 0 && <a href={asset("/blog/")} class="tn-footer__link">Blog</a>}
           <a href={`${home}#faq`} class="tn-footer__link">Perguntas frequentes</a>
-          <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="footer_contact" class="tn-footer__link">Falar com o time</a>
+          <a href={CONTATO} data-mp-cta="footer_contact" class="tn-footer__link">Falar com o time</a>
+          <a href={asset("/termos/")} class="tn-footer__link">Termos de Uso</a>
+          <a href={asset("/privacidade/")} class="tn-footer__link">Política de Privacidade</a>
         </div>
       </nav>
     </div>
@@ -104,9 +108,9 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
     <div class="tn-footer__bottom">
       <p class="tn-footer__copyright">© 2026 TerraNode. Feito no Brasil, com quem trabalha em campo.</p>
       <div class="tn-footer__acoes">
-        <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="footer_bottom_contact" class="tn-footer__acao">Falar com o time</a>
-        <a href={WAITLIST} target="_blank" rel="noopener" data-mp-cta="footer_bottom_waitlist" class="tn-footer__acao tn-footer__acao--forte">
-          Entrar na lista
+        <a href={CONTATO} data-mp-cta="footer_bottom_contact" class="tn-footer__acao">Falar com o time</a>
+        <a href={CADASTRO} data-mp-cta="footer_bottom_teste_gratis" class="tn-footer__acao tn-footer__acao--forte">
+          Começar teste grátis
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>

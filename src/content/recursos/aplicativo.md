@@ -103,7 +103,6 @@ complemento:
 
 fechamento:
   titulo: "Leve o projeto para onde o sinal não chega."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Projeto, mapa e camadas offline no aparelho."
     - "Formulários com fotos, GPS, assinatura e código de barras."

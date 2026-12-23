@@ -1,5 +1,5 @@
 ---
-title: "Catálogo de mapas para projetos de campo · TerraNode"
+title: "Catálogos de mapas para projetos de campo · TerraNode"
 description: "Importe shapefiles, GeoPackages, imagens e planilhas, ou sincronize do ArcGIS. Estilize vetores e rasters uma vez e todo projeto de campo recebe o mesmo mapa."
 recurso: "Catálogos"
 h1: "Seus dados prontos para qualquer projeto."
@@ -79,7 +79,6 @@ complemento:
 
 fechamento:
   titulo: "Importe e estilize uma vez."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Importe shapefiles, GeoPackages e imagens, ou sincronize do ArcGIS."
     - "Estilize vetores e rasters uma vez, com prévia ao vivo ou pedindo em linguagem natural para a IA."

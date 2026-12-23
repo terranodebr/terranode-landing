@@ -9,6 +9,7 @@ import Header from "../components/Header.astro";
 import Faq from "../components/Faq.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
 import { asset } from "../lib/asset";
+import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
 import { icone, type Icone } from "../lib/fluxo";
 import { numeros } from "../lib/numeros";
 import { ajustarLinks } from "../lib/prosa";
@@ -21,7 +22,6 @@ interface Props {
 const { entry } = Astro.props;
 const d = entry.data;
 
-const WAITLIST = "https://form.typeform.com/to/ZVQYTFV5";
 
 // The hero stage: the sector's photo (`fotosSetor`) behind its pair of screens
 // (`palcosSetor`). A sector without screens shows its photo alone, never another sector's
@@ -59,9 +59,9 @@ const aspas = '<svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-
         <h1 class="tn-rec-h1">{d.h1}</h1>
         <p class="tn-rec-lead tn-rec-hero__lead">{d.subtitulo}</p>
         <div class="tn-sol-convite" data-anim="up">
-          <p>Participe da fase inicial e ajude a definir o que entra primeiro no TerraNode:</p>
+          <p>Teste com a sua equipe por {DIAS_DE_TESTE} dias, sem pagar:</p>
           <div class="tn-rec-acoes">
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_hero_primary">Participar</a>
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_hero_teste_gratis">Começar teste grátis</a>
             <a href={asset("/solucoes/")} class="tn-rec-btn" data-mp-cta="solucao_hero_index">Ver todos os setores</a>
           </div>
         </div>
@@ -104,8 +104,8 @@ const aspas = '<svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-
         ))}
       </div>
       <div class="tn-sol-chamada" data-anim="up">
-        <span>Participe da fase inicial do aplicativo:</span>
-        <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_problema_participar">Participar</a>
+        <span>Teste com a sua equipe por {DIAS_DE_TESTE} dias, sem pagar:</span>
+        <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_problema_teste_gratis">Começar teste grátis</a>
       </div>
     </section>
 
@@ -135,8 +135,8 @@ const aspas = '<svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-
         ))}
       </ol>
       <div class="tn-sol-chamada" data-anim="up">
-        <span>Participe da fase inicial do aplicativo:</span>
-        <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_passos_participar">Participar</a>
+        <span>Teste com a sua equipe por {DIAS_DE_TESTE} dias, sem pagar:</span>
+        <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_passos_teste_gratis">Começar teste grátis</a>
       </div>
     </section>
 
@@ -159,8 +159,8 @@ const aspas = '<svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-
         <h3 class="tn-rec-h3" data-anim="words">Organize sua próxima campanha</h3>
         <p class="tn-rec-lead" data-anim="blur">Configure formulários, acompanhe os registros e prepare os dados para exportação em um único fluxo de trabalho.</p>
         <div class="tn-sol-chamada">
-          <span>Participe da fase inicial do aplicativo:</span>
-          <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_prosa_participar">Participar</a>
+          <span>Teste com a sua equipe por {DIAS_DE_TESTE} dias, sem pagar:</span>
+          <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_prosa_teste_gratis">Começar teste grátis</a>
         </div>
       </div>
     </section>
@@ -191,11 +191,11 @@ const aspas = '<svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-
     <section class="tn-rec-secao tn-rec-secao--curta">
       <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
-          <span class="tn-rec-cap__rotulo">LANÇAMENTO EM BREVE</span>
+          <span class="tn-rec-cap__rotulo">TESTE GRÁTIS · {DIAS_DE_TESTE} DIAS</span>
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">Leve sua próxima campanha de campo para o TerraNode</h2>
-          <p class="tn-rec-lead" data-anim="blur">Ajude a definir o que entra primeiro em nosso aplicativo. Participe da fase inicial.</p>
+          <p class="tn-rec-lead" data-anim="blur">Crie a conta e use o TerraNode por {DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada.</p>
           <div class="tn-rec-acoes tn-rec-acoes--esquerda">
-            <a href={WAITLIST} target="_blank" rel="noopener" class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_fechamento_primary">Participar</a>
+            <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="solucao_fechamento_teste_gratis">Começar teste grátis</a>
           </div>
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">

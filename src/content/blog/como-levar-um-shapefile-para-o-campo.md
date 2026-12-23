@@ -1,5 +1,5 @@
 ---
-title: "Como levar um Shapefile para o celular e usar em campo · TerraNode"
+title: "Como levar um Shapefile para o campo no celular · TerraNode"
 description: "Envie o Shapefile em .zip para um catálogo, coloque a camada em um projeto e abra o mapa no app Android, mesmo sem internet."
 h1: "Como levar um Shapefile para o campo"
 subtitulo: "O caminho de um Shapefile do computador até o mapa do celular, que abre sem internet."
@@ -13,7 +13,6 @@ capa:
 recursos: [catalogos, aplicativo]
 convite:
   titulo: "Seu Shapefile no celular da equipe, mesmo sem internet"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 Quase todo trabalho de campo parte de um arquivo que alguém já tem: os limites das propriedades, a rede de distribuição, as unidades de conservação da região. Muitas vezes esse arquivo é um Shapefile, e a equipe precisa dele no celular, longe de qualquer sinal.
@@ -22,7 +21,7 @@ Copiar o arquivo para o celular não resolve. Um Shapefile são pelo menos três
 
 No TerraNode, você envia o Shapefile para um catálogo e escolhe a camada em um projeto. O TerraNode monta um pacote offline, e a equipe baixa esse pacote no app. Este guia segue esse caminho, do `.zip` no computador até o teste em modo avião, e termina com um uso a mais, o de deixar a camada preencher o formulário.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## No computador, monte o .zip
 
@@ -98,7 +97,7 @@ Em campo, o app calcula o valor no próprio celular, sem internet. Ninguém digi
 
 *O coletor não edita esse campo. O app tirou o município de uma fonte de polígonos, usando o ponto logo abaixo.*
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## Antes de chamar a equipe
 

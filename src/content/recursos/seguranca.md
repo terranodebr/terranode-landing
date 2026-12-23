@@ -1,5 +1,5 @@
 ---
-title: "Segurança, criptografia e LGPD na coleta de campo · TerraNode"
+title: "Segurança e LGPD na coleta de dados em campo · TerraNode"
 description: "Dados de campo criptografados no aparelho, na transmissão e no servidor, com servidores no Brasil e isolamento por organização no próprio banco de dados."
 recurso: "Segurança e LGPD"
 h1: "Seus dados protegidos do campo ao painel. Criptografados e hospedados no Brasil."
@@ -67,7 +67,6 @@ complemento:
 
 fechamento:
   titulo: "Colete com a tranquilidade de saber onde seus dados estão."
-  texto: "Lançamento em breve. Entre na lista para ser avisado, ou candidate-se a early tester e ajude a definir o que entra primeiro."
   pontos:
     - "Criptografia no aparelho, na transmissão e no servidor."
     - "Dados e servidores no Brasil."

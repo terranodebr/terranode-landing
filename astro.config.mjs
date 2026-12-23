@@ -14,9 +14,10 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      // The checklist is a noindex draft until its privacy, e-mail and bootcamp links
-      // exist (LINKS in src/lib/checklist.ts). Drop this filter when it is published.
-      filter: (page) => !page.includes('/checklist-operacao/'),
+      // Review pages (src/pages/rascunhos/) are noindex and stay out of the sitemap. So
+      // does the checklist, a noindex draft until its privacy, e-mail and bootcamp links
+      // exist (LINKS in src/lib/checklist.ts); drop that part when it is published.
+      filter: (page) => !page.includes('/rascunhos/') && !page.includes('/checklist-operacao/'),
       // <lastmod> from git history, per page. See scripts/lastmod.mjs.
       serialize(item) {
         const lastmod = lastmodFor(item.url);

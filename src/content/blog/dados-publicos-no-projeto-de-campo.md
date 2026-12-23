@@ -1,5 +1,5 @@
 ---
-title: "Dados públicos no mapa de campo: UCs, terras indígenas e ANM · TerraNode"
+title: "Dados públicos no projeto de campo: UCs e ANM · TerraNode"
 description: "Use unidades de conservação, terras indígenas, processos minerários e limites municipais no projeto de campo sem baixar nem importar arquivos."
 h1: "Dados públicos que já estão no catálogo"
 subtitulo: "Limites municipais, unidades de conservação, terras indígenas, áreas quilombolas e processos minerários, prontos para entrar no projeto e ir para o celular."
@@ -11,7 +11,6 @@ recursos: [catalogos, aplicativo]
 setores: [meio-ambiente, exploracao-mineral]
 convite:
   titulo: "UCs, terras indígenas e processos minerários já no mapa da equipe"
-  texto: "O TerraNode está em beta fechado com equipes de campo selecionadas. Entre na lista e escolha: só o aviso do lançamento ou uma vaga entre os early testers."
 ---
 
 Todo projeto de campo começa com os mesmos downloads. Alguém entra no site do órgão ambiental atrás das unidades de conservação. Depois vai à FUNAI pelas terras indígenas e à ANM pelos processos minerários. Cada site entrega um formato, e nenhum avisa quando o dado muda.
@@ -20,7 +19,7 @@ O resultado vai parar em uma pasta compartilhada, em um arquivo chamado `UCs_fin
 
 Esses dados já estão no catálogo do TerraNode. A equipe do TerraNode mantém cópias das fontes oficiais, e a atualização é automática. Você só escolhe a camada.
 
-> O TerraNode está em beta fechado, e o app roda em Android 12 ou mais recente. Se a sua equipe ainda não tem acesso, [entre na lista de espera](https://form.typeform.com/to/ZVQYTFV5).
+> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## O que já está lá
 
@@ -70,7 +69,7 @@ Elas são referência. A camada mostra o que o órgão publicou na data indicada
 
 O conjunto também é fixo por enquanto. Novas fontes entram pelas mãos da equipe do TerraNode, e não pela interface. Se o seu trabalho depende de uma base que não está na lista, você pode enviar o arquivo para um catálogo da sua organização.
 
-<!-- lista-de-espera -->
+<!-- teste-gratis -->
 
 ## Um download a menos por projeto
 

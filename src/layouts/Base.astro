@@ -7,7 +7,6 @@ import "@fontsource/roboto-mono/400.css";
 import "@fontsource/roboto-mono/500.css";
 import "../styles/global.css";
 import { asset } from "../lib/asset";
-import type { OrigemBlog } from "../lib/cta";
 import { EMPRESA } from "../lib/empresa";
 import { FUNDADORES } from "../lib/time";
 import Footer from "../components/Footer.astro";
@@ -27,8 +26,6 @@ interface Props {
    * fades into its own dark, so the two blend instead of meeting at a seam.
    */
   rodapeTopo?: string;
-  /** Blog pages pass it on to the footer, so its waitlist links carry UTMs. */
-  utm?: OrigemBlog;
   /** False leaves the site footer out, for a page that draws its own (the checklist). */
   rodape?: boolean;
 }
@@ -41,7 +38,6 @@ const {
   ogType = "website",
   autor = "TerraNode",
   rodapeTopo,
-  utm,
   rodape = true,
 } = Astro.props;
 
@@ -106,6 +102,8 @@ const software = {
 <link rel="icon" href={asset("/favicon-96x96.png")} type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href={asset("/apple-touch-icon.png")}>
 <link rel="sitemap" href={asset("/sitemap-index.xml")}>
+<!-- The site as markdown for language models (src/lib/llms.ts). -->
+<link rel="alternate" type="text/plain" title="llms.txt" href={asset("/llms.txt")}>
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType}>
@@ -138,7 +136,7 @@ const software = {
 </head>
 <body>
 <slot />
-{rodape && <Footer topo={rodapeTopo} utm={utm} />}
+{rodape && <Footer topo={rodapeTopo} />}
 
 <script is:inline>
 // Links to a section of the page you're on scroll there instead of jumping. Covers bare
