@@ -298,7 +298,8 @@
 <span class="line"><span>  local_envio         Localização do envio</span></span></code></pre>
 <p>O último campo não está no arquivo. O TerraNode acrescenta a localização do envio a todo formulário, e é ela que põe cada inspeção no mapa.</p>
 <p>O formulário só precisa ser criado uma vez. Se você rodar o <code>prepare</code> de novo, ele encontra o formulário que já existe e só lista os campos.</p>
-<!-- print: formulário Inspeção de postes aberto no editor do painel depois de criado pelo script, com o campo Severidade selecionado e a condição de exibição -->
+<p><img alt="Editor de formulários do painel com o campo Severidade selecionado e as opções Baixa, Média e Alta. Nas propriedades, a condição Mostrar quando diz que o campo aparece se Situação é igual a Não conforme" loading="lazy" decoding="async" width="1842" height="894" src="/pr-preview/pr-70/_astro/editor-formulario.BJ3YO-GC_251NHM.webp"></p>
+<p><em>O formulário criado pelo <code>prepare</code>, aberto no painel. A Severidade só aparece quando a Situação é “Não conforme”.</em></p>
 <p>Quando dá errado, o status diz onde olhar. Com <code>401</code>, o token está ausente, expirado ou revogado, e o primeiro suspeito é um segredo colado pela metade no <code>.env</code>. O <code>402</code> vem quando o plano da organização não inclui chaves de API. Um <code>403</code> na criação do formulário indica uma chave com papel de Coletor. E se você mexer no <code>form.json</code> e errar, a API responde <code>400</code> com a lista dos campos com problema.</p>
 <h2 id="o-que-ficou-pronto">O que ficou pronto</h2>
 <p>Pronto! Você já tem uma chave com permissão de <strong>Editor</strong> que é válida por 90 dias, e o formulário está criado na organização. Ele inclui os campos que vamos usar nos próximos artigos. O código deste artigo está na tag <code>artigo-1</code>; a versão mais recente está na <code>main</code>.</p>
