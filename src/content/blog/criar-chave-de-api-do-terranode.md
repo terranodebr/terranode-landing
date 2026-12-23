@@ -308,7 +308,9 @@ O último campo não está no arquivo. O TerraNode acrescenta a localização do
 
 O formulário só precisa ser criado uma vez. Se você rodar o `prepare` de novo, ele encontra o formulário que já existe e só lista os campos.
 
-<!-- print: formulário Inspeção de postes aberto no editor do painel depois de criado pelo script, com o campo Severidade selecionado e a condição de exibição -->
+![Editor de formulários do painel com o campo Severidade selecionado e as opções Baixa, Média e Alta. Nas propriedades, a condição Mostrar quando diz que o campo aparece se Situação é igual a Não conforme](../../assets/blog/criar-chave-de-api-do-terranode/editor-formulario.webp)
+
+*O formulário criado pelo `prepare`, aberto no painel. A Severidade só aparece quando a Situação é "Não conforme".*
 
 Quando dá errado, o status diz onde olhar. Com `401`, o token está ausente, expirado ou revogado, e o primeiro suspeito é um segredo colado pela metade no `.env`. O `402` vem quando o plano da organização não inclui chaves de API. Um `403` na criação do formulário indica uma chave com papel de Coletor. E se você mexer no `form.json` e errar, a API responde `400` com a lista dos campos com problema.
 
