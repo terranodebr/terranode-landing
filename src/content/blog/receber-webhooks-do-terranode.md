@@ -2,7 +2,7 @@
 title: "Receber webhooks do TerraNode: do campo à manutenção"
 description: "Receba os webhooks do TerraNode, confira a assinatura e grave uma nota de manutenção para cada poste não conforme, em Python ou em JavaScript."
 h1: "A inspeção volta do campo como nota de manutenção"
-subtitulo: "O último de três artigos sobre integrar o TerraNode por API. Aqui o seu sistema é avisado quando as inspeções chegam e busca o que precisa."
+subtitulo: "Este é o último de três artigos sobre a integração do TerraNode via API. Vamos cadastrar o webhook, receber as inspeções e gravar uma nota de manutenção para cada poste não conforme."
 categoria: how-tos
 autor: george-silva
 publicadoEm: 2026-12-22
@@ -14,7 +14,7 @@ setores: [energia]
 recursos: [integracoes, cli-ia]
 ---
 
-No [segundo artigo](/blog/enviar-dados-pela-api-do-terranode/) a lista de postes virou um projeto no celular da equipe. O eletricista vai a campo e responde ao formulário em cada poste. Quando o celular encontra sinal, as inspeções sobem para o TerraNode. Falta o caminho de volta, das inspeções até o seu sistema de manutenção.
+No [segundo artigo](/blog/enviar-dados-pela-api-do-terranode/) desta série, colocamos a lista de postes num projeto no celular da equipe. O eletricista vai a campo, responde ao formulário em cada poste e, quando o celular encontra sinal, as inspeções sobem para o TerraNode. Agora vamos fazer o caminho de volta, das inspeções até o seu sistema de manutenção.
 
 Daria para perguntar à API de tempos em tempos se chegou alguma coisa. Com um webhook, é o TerraNode que avisa. O comando `receive`, o terceiro do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples), recebe esse aviso, busca as inspeções e grava uma nota de manutenção para cada poste não conforme. Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-3/python/integracao-simples/receive.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-3/javascript/integracao-simples/receive.js), com cerca de cem linhas cada.
 
@@ -73,7 +73,9 @@ Em **Projetos**, não escolha nenhum. Sem projetos, o webhook recebe os eventos 
 
 Ao lado de cada passo, a prévia mostra a requisição que o seu sistema vai receber.
 
-<!-- print: assistente Novo webhook no passo Eventos, com batch.completed marcado e a prévia da requisição ao lado -->
+![Assistente Novo webhook no passo Eventos, com só o batch.completed marcado e, ao lado, a prévia da requisição POST com os cabeçalhos e o corpo em JSON](../../assets/blog/receber-webhooks-do-terranode/novo-webhook.webp)
+
+*O passo Eventos, com o `batch.completed` marcado e a prévia ao lado.*
 
 Depois de criar, o assistente mostra o segredo do webhook, que começa com `whsec_`. Como o segredo da chave de API, ele aparece uma vez só. Cole na última variável do `.env`, que agora fica assim:
 
@@ -143,7 +145,9 @@ Received batch.completed (0193f000-0000-7000-8000-000000000006)
 Batch 0193f000-0000-7000-8000-000000000003: 2 maintenance notes
 ```
 
-<!-- print: página do webhook no painel, com a lista de Entregas mostrando o ping e um batch.completed respondidos com 200 -->
+![Página do webhook no painel, com a lista de Entregas: um batch.completed e um ping de teste, os dois com Sucesso, código HTTP 200 e uma tentativa](../../assets/blog/receber-webhooks-do-terranode/entregas.webp)
+
+*No painel, o `ping` e o `batch.completed` aparecem como entregues, com `200`.*
 
 Numa integração de verdade, o trecho que escreve no arquivo vira a chamada que abre a ordem de serviço no seu sistema de manutenção. O resto do comando continua igual.
 
@@ -157,8 +161,8 @@ Em produção, guarde a mensagem numa fila antes de responder. Assim o seu siste
 
 ## O que ficou pronto
 
-A lista de postes sai do seu sistema com o `send`, a equipe inspeciona no celular e cada poste não conforme volta com o `receive`, como uma nota com componente, severidade e posição.
+Pronto! Agora ninguém precisa redigitar a lista de postes nem as notas de manutenção. Os postes vão para o campo com o `send`, e cada não conformidade volta com o `receive`, já com componente, severidade e posição.
 
-O código final está na tag `artigo-3` do repositório, e a `main` tem a versão mais recente. Os três comandos somam menos de 300 linhas em cada linguagem. Para adaptar, troque o `poles.csv` pela exportação do seu sistema e o arquivo de notas pela chamada que abre a ordem de serviço.
+O código deste artigo está na tag `artigo-3`; a versão mais recente está na `main`. Para adaptar ao seu caso, você mexe em dois pontos: o `poles.csv`, que vira a exportação do seu sistema, e o arquivo de notas, que vira a chamada que abre a ordem de serviço.
 
 Os outros eventos, a troca de segredo e o histórico de entregas estão na [documentação de webhooks](https://docs.terranode.com.br/desenvolvedores/webhooks/). A referência das rotas, na [documentação da API](https://docs.terranode.com.br/desenvolvedores/api/).
