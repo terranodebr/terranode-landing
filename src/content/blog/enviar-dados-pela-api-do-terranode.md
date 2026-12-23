@@ -2,7 +2,7 @@
 title: "Enviar dados pela API do TerraNode: do CSV ao projeto"
 description: "Envie uma lista de postes em CSV pela API do TerraNode e crie o projeto de inspeção com camada, formulário e equipe, em Python ou em JavaScript."
 h1: "A lista de postes chega ao celular de quem inspeciona"
-subtitulo: "O segundo de três artigos sobre integrar o TerraNode por API. Aqui a lista de postes sai de um CSV e vira um projeto de inspeção em andamento."
+subtitulo: "Este é o segundo de três artigos sobre a integração do TerraNode via API. Vamos enviar a lista de postes em CSV e criar o projeto de inspeção para a equipe de campo."
 categoria: how-tos
 autor: george-silva
 publicadoEm: 2026-12-22
@@ -14,7 +14,7 @@ setores: [energia]
 recursos: [catalogos, cli-ia]
 ---
 
-No [primeiro artigo](/blog/criar-chave-de-api-do-terranode/) desta série ficaram prontos a chave de API e o formulário de inspeção. Neste, a lista de postes sai do seu sistema de manutenção em um arquivo CSV, vira uma camada no TerraNode e entra num projeto que a equipe abre no celular.
+No [primeiro artigo](/blog/criar-chave-de-api-do-terranode/) desta série, deixamos prontos a chave de API e o formulário de inspeção. Agora vamos pegar a lista de postes do seu sistema de manutenção, transformar numa camada no TerraNode e colocar num projeto que a equipe abre no celular.
 
 Quem faz isso é o comando `send`, o segundo do repositório [terranode-examples](https://github.com/terranodebr/terranode-examples). Ele tem versões em [Python](https://github.com/terranodebr/terranode-examples/blob/artigo-2/python/integracao-simples/send.py) e em [JavaScript](https://github.com/terranodebr/terranode-examples/blob/artigo-2/javascript/integracao-simples/send.js), cada uma com menos de 150 linhas.
 
@@ -60,7 +60,7 @@ TN_COLLECTORS=
 TN_MANAGERS=
 ```
 
-Um coletor só recebe no aplicativo os formulários em que foi registrado. Por isso o `send` põe cada pessoa de `TN_COLLECTORS` na equipe do projeto e também no formulário de inspeção.
+O coletor só vê no aplicativo os formulários em que está registrado. Por isso, o `send` coloca cada pessoa de `TN_COLLECTORS` na equipe do projeto e também no formulário de inspeção.
 
 Só edita um projeto quem o criou ou quem é gestor dele. Aqui quem cria é a chave de API. Se ninguém mais for gestor, nenhuma pessoa consegue ajustar a equipe ou concluir o projeto pelo painel, nem mesmo um Gestor da organização. Ponha em `TN_MANAGERS` quem vai acompanhar a inspeção.
 
@@ -68,9 +68,13 @@ O comando procura cada e-mail entre os membros antes de enviar qualquer coisa. S
 
 ## O envio do arquivo
 
-Arquivos entram no TerraNode por um catálogo. O `send` usa um catálogo privado chamado "Postes para inspeção" e o cria na primeira execução.
+No TerraNode, todo arquivo entra por um catálogo. O `send` usa um catálogo privado chamado "Postes para inspeção" e, se ele ainda não existir, cria na primeira vez que roda.
 
-Mandar o arquivo leva três chamadas. A primeira avisa a API de que um arquivo vai chegar, com `POST /catalogs/postes-para-inspecao/uploads`:
+![Diagrama com as três chamadas do envio, em sequência. 1: POST em /uploads, na API, avisa que um arquivo vai chegar e devolve o id e o upload_url. 2: PUT do arquivo no upload_url, fora da API, sem token, com o mesmo Content-Type e válido por 15 minutos. 3: GET em /uploads/{id}, na API, repetido a cada 2 segundos até ready, com data_source_ids, ou failed.](../../assets/blog/enviar-dados-pela-api-do-terranode/envio-tres-chamadas.svg)
+
+*As três chamadas do envio. Só a segunda não passa pela API.*
+
+O envio do arquivo é feito em três chamadas. Na primeira, a gente avisa a API que um arquivo está a caminho, com `POST /catalogs/postes-para-inspecao/uploads`:
 
 ```json
 {
@@ -154,15 +158,23 @@ Project created: Inspeção de postes 2026-12-22
 
 Com o projeto em andamento, o TerraNode monta o pacote offline sozinho. Quando o pacote fica disponível, o coletor abre o aplicativo, baixa o projeto e vê os doze postes no mapa.
 
-<!-- print: aba Visão Geral do projeto Inspeção de postes no painel, com os doze postes no mapa e a equipe -->
+![Aba Visão Geral do projeto Inspeção de postes, em andamento, com os doze postes no mapa de Florianópolis dentro da área do projeto e a coletora Ana Souza na equipe, com o pacote ainda não baixado](../../assets/blog/enviar-dados-pela-api-do-terranode/visao-geral.webp)
 
-<!-- print: mapa do projeto no aplicativo, com a camada Postes e o botão Coletar -->
+*O projeto criado pelo `send`, com os doze postes e o retângulo da área.*
+
+![Lista da equipe do projeto: Ana Souza como Coletor, Carlos Lima como Gestor e a chave de API inspecao-de-postes como Gestor e Criador](../../assets/blog/enviar-dados-pela-api-do-terranode/equipe.webp)
+
+*A equipe do projeto. A chave de API aparece como criadora, e o Carlos entrou como gestor pelo `TN_MANAGERS`.*
+
+![Duas telas do aplicativo com o projeto Inspeção de postes aberto em sessão de campo. Na primeira, o mapa com os doze postes, a posição do coletor e o botão Coletar. Na segunda, o painel Camadas com a camada Postes ligada](../../assets/blog/enviar-dados-pela-api-do-terranode/app-mapa-camadas.webp)
+
+*O projeto no celular da Ana: o mapa com o botão **Coletar** e a camada Postes, que saiu do CSV.*
 
 Cada execução do `send` é uma rodada. Rodar de novo cria outra fonte de dados no catálogo e outro projeto, com a data do dia no nome.
 
 ## O que ficou pronto
 
-A lista de postes saiu de um arquivo e está no celular da equipe, sem ninguém importar nada no painel. O projeto tem a camada dos postes, o formulário de inspeção e a equipe, com coletores e gestores. O código deste ponto está na tag `artigo-2` do repositório.
+Pronto! A lista de postes saiu de um arquivo e já está no celular da equipe, sem ninguém precisar importar nada no painel. O projeto tem a camada dos postes, o formulário de inspeção e a equipe, com coletores e gestores. O código deste artigo está na tag `artigo-2`; a versão mais recente está na `main`.
 
 No terceiro artigo a equipe volta do campo. O comando `receive` escuta o webhook que o TerraNode envia quando o celular sincroniza, busca as inspeções e grava uma nota de manutenção para cada poste não conforme.
 
