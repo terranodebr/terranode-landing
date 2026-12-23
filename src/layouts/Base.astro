@@ -26,6 +26,8 @@ interface Props {
    * fades into its own dark, so the two blend instead of meeting at a seam.
    */
   rodapeTopo?: string;
+  /** False leaves the site footer out, for a page that draws its own (the checklist). */
+  rodape?: boolean;
 }
 
 const {
@@ -36,6 +38,7 @@ const {
   ogType = "website",
   autor = "TerraNode",
   rodapeTopo,
+  rodape = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -133,7 +136,7 @@ const software = {
 </head>
 <body>
 <slot />
-<Footer topo={rodapeTopo} />
+{rodape && <Footer topo={rodapeTopo} />}
 
 <script is:inline>
 // Links to a section of the page you're on scroll there instead of jumping. Covers bare
