@@ -22,6 +22,7 @@ Fatos principais:
 - [Formulários](https://terranode.com.br/recursos/formularios/): Monte formulários de campo com fotos, áudio, assinatura, escolhas, números, datas e geometria, ou gere os campos pelas colunas de uma camada do catálogo.
 - [Integrações](https://terranode.com.br/recursos/integracoes/): Conecte o ArcGIS Online ou Enterprise, abas do Google Sheets e formulários do Survey123. Os dados chegam ao campo com simbologia e sincronização agendada.
 - [Aplicativo](https://terranode.com.br/recursos/aplicativo/): App nativo para Android que coleta dados em campo sem internet: formulários, fotos, GPS e mapas do projeto, com sincronização automática quando o sinal volta.
+- [Relatórios](https://terranode.com.br/recursos/relatorios/): Gere relatórios de campo com mapa, fotos, gráficos das respostas e produção da equipe. Saem em PDF e link web, na hora ou agendados por e-mail.
 - [Segurança e LGPD](https://terranode.com.br/recursos/seguranca/): Dados de campo criptografados no aparelho, na transmissão e no servidor, com servidores no Brasil e isolamento por organização no próprio banco de dados.
 - [CLI e IA](https://terranode.com.br/recursos/cli-ia/): Peça em português e deixe um agente de IA no terminal criar catálogos, enviar arquivos, convidar a equipe e gerar chaves de API pelo CLI tn do TerraNode.
 - [Preços](https://terranode.com.br/precos/): planos e calculadora de preço por coletor, em reais
