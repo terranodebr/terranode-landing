@@ -1,0 +1,26 @@
+---
+// The words of a feature page's hero: badge, H1, lead and the two CTAs. Each hero lays
+// them out its own way (Recurso.astro centred, RelHeroTerreno.astro beside its scene).
+import { CADASTRO } from "../../lib/cta";
+import type { Recurso } from "../../lib/recursos";
+
+interface Props { entry: Recurso }
+const d = Astro.props.entry.data;
+// The hero links down to the first content section.
+const ancora = `#${d.secoes[0].id}`;
+// Two-tone H1: first sentence bright, the rest muted.
+const corte = d.h1.indexOf(". ");
+const h1 = corte > 0 ? [d.h1.slice(0, corte + 1), d.h1.slice(corte + 2)] : [d.h1, ""];
+const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<a href={ancora} class="tn-rec-selo" data-anim="up">
+  <span class="tn-rec-selo__tag">RECURSO</span>
+  {d.recurso}
+  <span class="tn-rec-selo__seta" set:html={seta} />
+</a>
+<h1 class="tn-rec-h1">{h1[0]} <span class="tn-rec-h1__apagado">{h1[1]}</span></h1>
+<p class="tn-rec-lead tn-rec-hero__lead">{d.subtitulo}</p>
+<div class="tn-rec-acoes" data-anim="up">
+  <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>
+  <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_hero_teste_gratis">Começar teste grátis</a>
+</div>

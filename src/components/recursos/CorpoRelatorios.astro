@@ -1,0 +1,104 @@
+---
+// Body of /recursos/relatorios/, between the shared hero and closing CTA
+// (src/layouts/Recurso.astro): the five templates, the scroll story of what a report
+// shows, scheduling and the public link, and the frozen data. Claims follow the
+// project-reports, project-report-schedules and project-report-sharing specs in
+// terranode-backend. What depends on the plan (templates, scheduling, customization) is
+// not detailed here: /precos/ reads it from the pricing API.
+import Historia, { type Capitulo } from "./Historia.astro";
+import RelModelosPilha from "./RelModelosPilha.astro";
+import RelVisual from "./RelVisual.astro";
+import { asset } from "../../lib/asset";
+import type { Recurso } from "../../lib/recursos";
+
+interface Props {
+  entry: Recurso;
+}
+
+const d = Astro.props.entry.data;
+
+const secao = (id: string) => {
+  const s = d.secoes.find((x) => x.id === id);
+  if (!s) throw new Error(`src/content/recursos/relatorios.md has no secao "${id}"`);
+  return s;
+};
+const modelos = secao("modelos");
+const conteudo = secao("conteudo");
+const envio = secao("envio");
+const semPonto = (s: string) => s.replace(/\.$/, "");
+
+const [modelosLead, ...modelosItens] = modelos.itens;
+const [conteudoLead] = conteudo.itens;
+const [envioLead, ...envioItens] = envio.itens;
+
+const item = (prefixo: string) => {
+  const i = conteudo.itens.find((x) => x.titulo.startsWith(prefixo));
+  if (!i) throw new Error(`secao "conteudo" has no item starting with "${prefixo}"`);
+  return i;
+};
+const capitulo = (rotulo: string, abre: string, marca: string, itens: string[], tipo: string): Capitulo => ({
+  rotulo,
+  titulo: semPonto(item(abre).titulo),
+  marca,
+  texto: item(abre).texto,
+  itens: itens.map(item),
+  visual: RelVisual,
+  visualProps: { tipo },
+});
+const capitulos: Capitulo[] = [
+  capitulo("RESPOSTAS", "Cada resposta", "gráfico certo", ["Barras", "Números", "Evolução"], "respostas"),
+  capitulo("COMPARAÇÃO", "A semana", "da anterior", ["Coleta atrasada", "Produção"], "comparacao"),
+  capitulo("PENDÊNCIAS", "As pendências", "listadas", ["Pontos para", "Pontos que"], "pendencias"),
+  capitulo("APRESENTAÇÃO", "Seu documento", "marca d’água", ["Quem emitiu", "Para quem"], "marca"),
+];
+---
+<!-- Modelos: the five templates, piling up with the scroll -->
+<section id={modelos.id} class="tn-rec-secao">
+  <div class="tn-rec-head" data-anim-bloco>
+    <span class="tn-rec-pilula" data-anim="up">{modelos.eyebrow}</span>
+    <h2 class="tn-rec-h2" data-anim="words">{modelos.titulo}</h2>
+    <p class="tn-rec-lead" data-anim="blur">{modelosLead.titulo} {modelosLead.texto}</p>
+  </div>
+
+  <RelModelosPilha itens={modelosItens} />
+
+  <p class="tn-rel-planos">{modelos.nota} <a href={asset("/precos/")} data-mp-cta="relatorios_precos">Ver o que cada plano inclui</a></p>
+</section>
+
+<!-- Conteúdo: story with the pinned paper on the right -->
+<section id={conteudo.id} class="tn-rec-secao tn-rec-secao--linha">
+  <div class="tn-rec-head" data-anim-bloco>
+    <span class="tn-rec-pilula" data-anim="up">{conteudo.eyebrow}</span>
+    <h2 class="tn-rec-h2" data-anim="words">{conteudo.titulo}</h2>
+    <p class="tn-rec-lead" data-anim="blur">{conteudoLead.titulo} {conteudoLead.texto}</p>
+  </div>
+  <Historia capitulos={capitulos} />
+</section>
+
+<!-- Envio: scheduling beside the e-mail, then the link's rules -->
+<section id={envio.id} class="tn-rec-secao tn-rec-secao--linha">
+  <div class="tn-form-origem">
+    <div class="tn-rec-head tn-form-origem__head" data-anim-bloco>
+      <span class="tn-rec-pilula" data-anim="up">{envio.eyebrow}</span>
+      <h2 class="tn-rec-h2" data-anim="words">{envio.titulo}</h2>
+      <p class="tn-rec-lead" data-anim="blur">{envioLead.titulo} {envioLead.texto}</p>
+    </div>
+    <div class="tn-rel-email" data-anim-bloco><RelVisual tipo="email" /></div>
+  </div>
+  <div class="tn-app-regras" data-anim-bloco>
+    {envioItens.map((r) => (
+      <p class="tn-app-regras__item" data-anim="blur"><strong>{r.titulo}</strong> {r.texto}</p>
+    ))}
+  </div>
+</section>
+
+<!-- Registro: the data is frozen when the report is built -->
+{d.complemento && (
+  <section class="tn-rec-secao tn-rec-secao--linha">
+    <div class="tn-rec-head" data-anim-bloco>
+      <span class="tn-rec-pilula" data-anim="up">{d.complemento.eyebrow}</span>
+      <h2 class="tn-rec-h2" data-anim="words">{d.complemento.titulo}</h2>
+      <p class="tn-rec-lead" data-anim="blur">{d.complemento.texto}</p>
+    </div>
+  </section>
+)}

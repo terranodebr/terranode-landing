@@ -1,0 +1,161 @@
+---
+// The five templates as a 3D pile that builds with the scroll. The scene is pinned; each template drops
+// in with its pages floating apart, a label on each, then packs down as the next one lands.
+// Scrolling back undoes it. Without JS or with reduced motion there is no pinning: the five
+// texts are listed beside the finished pile.
+import RelSecao from "./RelSecao.astro";
+import { MODELOS, SECOES } from "../../lib/relatorios";
+
+interface Props { itens: { titulo: string; texto: string }[] }
+const { itens } = Astro.props;
+
+const capas: Record<string, [string, string]> = {
+  Semanal: ["Relatório", "semanal"],
+  Gerencial: ["Relatório", "gerencial"],
+  Fotográfico: ["Relatório", "fotográfico"],
+  "Laudo de ponto": ["Laudo", "de ponto"],
+};
+---
+<div class="pilha" data-pilha style={`--n:${itens.length}`}>
+  <div class="pilha__quadro">
+    <div class="pilha__textos">
+      {itens.map((m, i) => (
+        <div class="pilha__texto" data-pilha-texto>
+          <span class="pilha__num">{i + 1} de {itens.length}</span>
+          <h3>{m.titulo}</h3>
+          <p>{m.texto}</p>
+          <span class="sr">Seções: {MODELOS[m.titulo].map((s) => SECOES[s]).join(", ")}.</span>
+        </div>
+      ))}
+    </div>
+    <div class="pilha__palco" aria-hidden="true">
+      <div class="pilha__cena" data-pilha-cena>
+        <div class="pilha__chao"></div>
+        {itens.map((m) => (
+          <div class="pilha__relatorio" data-pilha-relatorio>
+            {MODELOS[m.titulo].map((s) => (
+              <div class="pilha__folha">
+                <RelSecao secao={s} laudo={m.titulo === "Laudo de ponto"} capa={capas[m.titulo]} />
+                <span class="pilha__rotulo">{SECOES[s]}</span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pilha { --folha: clamp(200px, 20vw, 270px); width: 100%; max-width: var(--container-max); }
+  .pilha__quadro { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+  .pilha__textos { display: grid; gap: 28px; }
+  .pilha__num { display: block; margin-bottom: 14px; font-family: var(--font-mono); font-size: 13px; color: var(--tn-accent); }
+  h3 { margin: 0 0 14px; font-weight: 600; font-size: clamp(32px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -0.04em; color: var(--rec-text); }
+  p { margin: 0; max-width: 36ch; font-weight: 500; font-size: 17px; line-height: 1.6; color: var(--rec-muted); text-wrap: pretty; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .pilha__palco { position: relative; height: 600px; perspective: 1900px; perspective-origin: 50% 40%; }
+  .pilha__cena, .pilha__relatorio { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+  .pilha__relatorio { left: 0; top: 0; }
+  .pilha__cena { left: 46%; transform: rotateX(56deg) rotateZ(-36deg); }
+  .pilha__folha { position: absolute; width: var(--folha); aspect-ratio: 120 / 170; left: calc(var(--folha) / -2); top: calc(var(--folha) * -0.708); border-radius: 3px; background: #fff; outline: 1px solid #BFC3BF; box-shadow: 0 0 22px rgba(0, 0, 0, 0.28); backface-visibility: hidden; will-change: transform; }
+  .pilha__chao { position: absolute; width: calc(var(--folha) * 2.6); aspect-ratio: 1; left: calc(var(--folha) * -1.3); top: calc(var(--folha) * -1.3); background: radial-gradient(closest-side, rgba(255, 102, 41, 0.28), rgba(255, 102, 41, 0.08) 55%, transparent); }
+  /* The label lies on the page's plane, out of its lower right corner. */
+  .pilha__rotulo { position: absolute; left: 100%; bottom: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 17px; line-height: 1; white-space: nowrap; color: var(--rec-text); opacity: var(--solta, 0); }
+  .pilha__rotulo::before { content: ""; width: 26px; height: 1.5px; background: var(--tn-accent); }
+
+  @media (max-width: 900px) {
+    .pilha { --folha: clamp(112px, 33vw, 210px); }
+    /* Room for the labels on the right. */
+    .pilha__cena { left: 41%; }
+    .pilha__quadro { grid-template-columns: 1fr; gap: 0; }
+    .pilha__palco { height: 440px; }
+    .pilha__num { margin-bottom: 8px; }
+    h3 { margin-bottom: 8px; }
+    p { font-size: 16px; }
+    .pilha__rotulo { font-size: 14px; }
+    .pilha__rotulo::before { width: 14px; }
+  }
+
+  /* Pinned from the first paint, so links to the sections below land in the right place. */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .pilha { height: calc(var(--n) * 85vh + 100vh); }
+    .pilha__quadro { position: sticky; top: 0; height: 100vh; height: 100svh; box-sizing: border-box; padding-top: 78px; overflow: clip; overflow-clip-margin: 0px; }
+    .pilha__palco { height: 100%; }
+    .pilha__texto { grid-area: 1 / 1; opacity: 0; transform: translateY(24px); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2, .8, .2, 1); }
+    .pilha__texto.is-passado { transform: translateY(-24px); }
+    .pilha__texto.is-atual { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      .pilha__quadro { grid-template-rows: auto minmax(0, 1fr); padding-top: 108px; }
+    }
+    /* The site header wraps onto two lines here. */
+    @media (min-width: 641px) and (max-width: 900px) { .pilha__quadro { padding-top: 152px; } }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const limita = (v: number) => Math.min(1, Math.max(0, v));
+  const suave = (v: number) => v * v * (3 - 2 * v);
+  const pousa = (v: number) => 1 - (1 - v) ** 3;
+  const mistura = (a: number, b: number, v: number) => a + (b - a) * v;
+
+  /** Where each report comes to rest: a little crooked, as a real pile. */
+  const REPOUSO = [[0, 0, -2], [7, -5, 3], [-6, 5, -3.5], [6, 6, 2.5], [-3, -4, -1]];
+  const FINA = 2.4; // px between packed pages
+
+  document.querySelectorAll<HTMLElement>("[data-pilha]").forEach((pilha) => {
+    const cena = pilha.querySelector<HTMLElement>("[data-pilha-cena]")!;
+    const textos = [...pilha.querySelectorAll<HTMLElement>("[data-pilha-texto]")];
+    const relatorios = [...pilha.querySelectorAll<HTMLElement>("[data-pilha-relatorio]")].map((r) => [...r.children] as HTMLElement[]);
+    const n = relatorios.length;
+
+    /** Draws the pile at `p` reports: 1.5 is the second one, halfway through its turn. */
+    const desenha = (p: number) => {
+      const vao = pilha.clientWidth < 700 ? 22 : 40; // px between floating pages
+      let base = 0;
+      let foco = 0;
+      relatorios.forEach((folhas, i) => {
+        // The first is already there; the others fall as the one before packs down.
+        const chegou = i === 0 ? 1 : pousa(limita((p - i + 0.3) / 0.5));
+        const fecha = suave(limita((p - i - 0.7) / 0.28));
+        const passo = mistura(vao, FINA, fecha);
+        const [x, y, giro] = REPOUSO[i % REPOUSO.length];
+        folhas.forEach((f, j) => {
+          const z = base + (folhas.length - 1 - j) * passo + (1 - chegou) * 620;
+          f.style.transform = `translate3d(${x}px, ${y}px, ${z.toFixed(2)}px) rotateZ(${(giro + (1 - chegou) * 16).toFixed(2)}deg)`;
+          f.style.opacity = String(limita(chegou * 1.8));
+          f.style.setProperty("--solta", String(limita(chegou * 3 - 2) * limita(1 - fecha * 2.5)));
+        });
+        const altura = (folhas.length - 1) * passo + 5;
+        foco = mistura(foco, base + altura / 2, chegou);
+        base += altura * (chegou > 0 ? 1 : 0);
+      });
+      // The camera climbs with the pile and turns slowly around it.
+      cena.style.transform = `rotateX(56deg) rotateZ(${mistura(-42, -30, p / n).toFixed(2)}deg) translateZ(${(-foco).toFixed(2)}px)`;
+      const atual = Math.min(n - 1, Math.max(0, Math.floor(p + 0.12)));
+      textos.forEach((t, i) => {
+        t.classList.toggle("is-atual", i === atual);
+        t.classList.toggle("is-passado", i < atual);
+      });
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { desenha(n); return; }
+
+    const estado = { p: 0 };
+    desenha(0);
+    gsap.to(estado, {
+      p: n,
+      ease: "none",
+      onUpdate: () => desenha(estado.p),
+      scrollTrigger: { trigger: pilha, start: "top top", end: "bottom bottom", scrub: 0.5 },
+    });
+    ScrollTrigger.addEventListener("refresh", () => desenha(estado.p));
+  });
+</script>

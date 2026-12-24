@@ -139,6 +139,7 @@ const GRUPOS: { grupo: string; linhas: Linha[] }[] = [
     linhas: [
       {
         nome: "Geração",
+        link: "/recursos/relatorios/#envio",
         chaves: ["scheduled_reports"],
         celula: (r) => (r.scheduled_reports ? "Sob demanda e agendada" : "Sob demanda"),
         letras: 22,
@@ -146,6 +147,7 @@ const GRUPOS: { grupo: string; linhas: Linha[] }[] = [
       },
       {
         nome: "Modelos de relatório",
+        link: "/recursos/relatorios/#modelos",
         chaves: ["report_templates"],
         celula: (r) => conta(r.report_templates, "Todos"),
         cartao: (r) => (r.report_templates === null ? "Todos os modelos de relatório" : `${r.report_templates} modelos de relatório`),

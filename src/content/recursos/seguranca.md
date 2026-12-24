@@ -4,7 +4,7 @@ description: "Dados de campo criptografados no aparelho, na transmissão e no se
 recurso: "Segurança e LGPD"
 h1: "Seus dados protegidos do campo ao painel. Criptografados e hospedados no Brasil."
 subtitulo: "Levantamentos de campo guardam informação sobre pessoas, imóveis e território. O TerraNode protege esses dados no celular, no caminho até o servidor e no servidor, que fica no Brasil."
-ordem: 5
+ordem: 6
 draft: false
 
 secoes:

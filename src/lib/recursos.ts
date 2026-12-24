@@ -28,9 +28,7 @@ export interface RecursoEmBreve {
  * src/content/recursos/ and is published, the page wins and this entry stops showing;
  * delete it then.
  */
-const emBreve: RecursoEmBreve[] = [
-  { nome: "Relatórios", icone: "relatorio" },
-];
+const emBreve: RecursoEmBreve[] = [];
 
 /** Upcoming features that don't have a published page in this build. */
 export function getRecursosEmBreve(publicados: Recurso[]): RecursoEmBreve[] {

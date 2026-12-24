@@ -6,6 +6,7 @@
 import Base from "./Base.astro";
 import Header from "../components/Header.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
+import HeroTexto from "../components/recursos/HeroTexto.astro";
 import { asset } from "../lib/asset";
 import type { Recurso } from "../lib/recursos";
 import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
@@ -13,20 +14,15 @@ import { EMPRESA } from "../lib/empresa";
 
 interface Props {
   entry: Recurso;
+  /** A hero of the page's own, in place of the one with the recording. */
+  Hero?: (props: { entry: Recurso }) => any;
 }
 
-const { entry } = Astro.props;
+const { entry, Hero } = Astro.props;
 const d = entry.data;
 
 // After launch every CTA leads to the app's sign-up; the secondary one to the company e-mail.
 const CONTATO = `mailto:${EMPRESA.email}`;
-
-// The hero links down to the first content section.
-const ancora = `#${d.secoes[0].id}`;
-
-// Two-tone H1: first sentence bright, the rest muted.
-const corte = d.h1.indexOf(". ");
-const h1 = corte > 0 ? [d.h1.slice(0, corte + 1), d.h1.slice(corte + 2)] : [d.h1, ""];
 
 // Crop box for the recording: shows only the browser window inside it. Without a
 // `janela` in the entry, the CSS defaults (the catalog recording's window) apply.
@@ -41,8 +37,6 @@ const enquadramento = janela && [
   `left: ${pct(-janela.x / janela.largura)}`,
   `top: ${pct(-janela.y / janela.altura)}`,
 ].join("; ");
-
-const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 ---
 <Base title={d.title} description={d.description} image={d.image} noindex={d.draft} rodapeTopo="#0C1312">
   <Animacoes />
@@ -51,23 +45,14 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
     <div class="tn-rec-topo" data-rolagem-offset><Header /></div>
 
     <!-- Hero -->
+    {Hero ? <Hero entry={entry} /> : (
     <section class="tn-rec-hero">
       <div class="tn-rec-hero__texto" data-anim-bloco>
-        <a href={ancora} class="tn-rec-selo" data-anim="up">
-          <span class="tn-rec-selo__tag">RECURSO</span>
-          {d.recurso}
-          <span class="tn-rec-selo__seta" set:html={seta} />
-        </a>
-        <h1 class="tn-rec-h1">{h1[0]} <span class="tn-rec-h1__apagado">{h1[1]}</span></h1>
-        <p class="tn-rec-lead tn-rec-hero__lead">{d.subtitulo}</p>
-        <div class="tn-rec-acoes" data-anim="up">
-          <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>
-          <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_hero_teste_gratis">Começar teste grátis</a>
-        </div>
+        <HeroTexto entry={entry} />
       </div>
 
-      <!-- The recording, cropped to the browser window inside it and set on an aerial
-           photo the way an app screenshot sits on a desktop wallpaper. -->
+      {/* The recording, cropped to the browser window inside it and set on an aerial
+          photo the way an app screenshot sits on a desktop wallpaper. */}
       {d.destaque?.video && (
         <div class="tn-rec-palco-entrada" data-anim="rise" data-anim-bloco data-anim-delay="0.45">
         <div class="tn-rec-palco" data-rec-palco>
@@ -93,6 +78,7 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
         </div>
       )}
     </section>
+    )}
 
     <slot />
 
