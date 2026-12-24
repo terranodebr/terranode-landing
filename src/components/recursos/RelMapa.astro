@@ -1,0 +1,20 @@
+---
+// The report's map: project area and points by review state. `resposta` is the
+// answers map (points with one answer in orange). Positions are illustrative.
+import { AREA, PONTOS as pontos } from "../../lib/relatorios";
+
+interface Props {
+  resposta?: boolean;
+}
+const { resposta = false } = Astro.props;
+
+const comResposta = new Set([3, 6, 9, 13, 18, 20]);
+---
+<svg class:list={["tn-rel-mapa", resposta && "is-apagado"]} viewBox="0 0 270 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path class="tn-rel-mapa__rio" d="M0 28 C40 40 70 22 108 34 S180 100 270 88" />
+  <path class="tn-rel-mapa__via" d="M10 118 L96 0 M150 120 L214 0 M0 66 L270 112" />
+  <path class="tn-rel-mapa__area" d={AREA} />
+  {pontos.map(([x, y, s], i) => (
+    <circle class:list={[`is-${s}`, resposta && comResposta.has(i) && "is-alvo"]} cx={x} cy={y} r={resposta && comResposta.has(i) ? 4 : 3} />
+  ))}
+</svg>

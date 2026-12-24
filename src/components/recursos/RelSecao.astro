@@ -1,0 +1,157 @@
+---
+// One section of the report as a miniature A4 page, for the template picker. Drawn, with
+// illustrative content; `laudo` is the single-point sheet, with one large photo.
+import { SECOES, type SecaoId } from "../../lib/relatorios";
+import fotoBase from "../../assets/relatorio-foto-base.webp";
+import fotoTopo from "../../assets/relatorio-foto-topo.webp";
+
+interface Props {
+  secao: SecaoId;
+  laudo?: boolean;
+  /** The cover's title, in two short lines. */
+  capa?: [string, string];
+}
+const { secao, laudo = false, capa = ["Relatório", "de campo"] } = Astro.props;
+const titulo = laudo && secao === "fichas" ? "Ficha do ponto" : SECOES[secao];
+
+const pontos = [[18, 118], [26, 108], [35, 101], [43, 90], [52, 84], [60, 73], [69, 67], [78, 55], [88, 50], [98, 41], [56, 100], [66, 112], [84, 78], [92, 92]];
+const tons = ["v", "v", "r", "v", "v", "x", "v", "v", "r", "v", "v", "v", "r", "v"];
+const barras = [58, 70, 48, 64, 55, 32, 15];
+const blocos = Array.from({ length: 12 }, (_, i) => i);
+---
+<svg class="rel-secao" viewBox="0 0 120 170" aria-hidden="true">
+  <rect width="120" height="170" rx="2.5" fill="#fff" />
+  {secao === "capa" ? (
+    <>
+      <rect x="10" y="12" width="34" height="4" rx="2" class="c2" />
+      <rect x="10" y="58" width="100" height="2.5" class="a" />
+      <text x="10" y="76" class="g">{capa[0]}</text>
+      <text x="10" y="91" class="g">{capa[1]}</text>
+      <rect x="10" y="99" width="52" height="4" rx="2" class="c2" />
+      {[130, 141, 152].map((y, i) => <><rect x="10" y={y} width="24" height="3" rx="1.5" class="c1" /><rect x="40" y={y} width={[44, 58, 36][i]} height="3" rx="1.5" class="t" /></>)}
+    </>
+  ) : (
+    <text x="10" y="19" class="h">{titulo}</text>
+  )}
+
+  {secao === "resumo" && (
+    <>
+      {[["128", 10, 28], ["90", 62, 28], ["26", 10, 62], ["12", 62, 62]].map(([n, x, y]) => (
+        <><rect x={x} y={y} width="48" height="30" rx="2.5" class="b" /><text x={Number(x) + 6} y={Number(y) + 21} class="n">{n}</text></>
+      ))}
+      {[104, 112, 120, 128].map((y, i) => <rect x="10" y={y} width={[100, 92, 97, 60][i]} height="3" rx="1.5" class="c1" />)}
+    </>
+  )}
+
+  {secao === "mapa" && (
+    <>
+      <rect x="10" y="28" width="100" height="106" rx="2" fill="#F1F0EA" />
+      <path d="M10 60 C36 74 52 46 74 72 S96 116 110 112" fill="none" stroke="#C6DAE0" stroke-width="5" />
+      <path d="M40 28 L18 134 M110 74 L54 134" stroke="#fff" stroke-width="2.5" />
+      <path d="M14 112 L48 70 L96 34 L106 50 L98 104 L62 122 L24 126 Z" fill="rgba(22,32,31,.05)" stroke="#16201F" stroke-width="1" stroke-dasharray="3.5 2.5" />
+      {pontos.map(([x, y], i) => <circle cx={x} cy={y} r="2.9" class={tons[i]} stroke="#fff" stroke-width=".7" />)}
+      {["v", "r", "x"].map((c, i) => <><circle cx={13 + i * 34} cy="146" r="2.6" class={c} /><rect x={18 + i * 34} y="144.5" width="20" height="3" rx="1.5" class="c1" /></>)}
+    </>
+  )}
+
+  {secao === "producao" && (
+    <>
+      {barras.map((h, i) => <rect x={10 + i * 14.7} y={112 - h} width="11.5" height={h} rx="1.2" class={i === 1 ? "a" : "t"} />)}
+      <path d="M10 113 H110" stroke="#C9CCC8" stroke-width=".8" />
+      {barras.map((_, i) => <rect x={12 + i * 14.7} y="117" width="7.5" height="2.4" rx="1.2" class="c1" />)}
+      {[134, 142, 150].map((y, i) => <rect x="10" y={y} width={[100, 90, 48][i]} height="3" rx="1.5" class="c1" />)}
+    </>
+  )}
+
+  {secao === "formularios" && [["88", 78], ["40", 38]].map(([n, w], i) => (
+    <>
+      <rect x="10" y={32 + i * 52} width="50" height="3.6" rx="1.8" class="t" />
+      <text x="110" y={36.5 + i * 52} class="m" text-anchor="end">{n}</text>
+      <rect x="10" y={42 + i * 52} width="100" height="9" rx="1.5" class="c0" />
+      <rect x="10" y={42 + i * 52} width={w} height="9" rx="1.5" class="v" />
+      <rect x={10 + Number(w)} y={42 + i * 52} width="12" height="9" class="r" />
+      {[59, 66].map((y, j) => <rect x="10" y={y + i * 52} width={[84, 62][j]} height="3" rx="1.5" class="c1" />)}
+    </>
+  ))}
+
+  {secao === "respostas" && (
+    <>
+      {[70, 36, 14].map((w, i) => (
+        <><rect x="10" y={30 + i * 17} width={[24, 44, 28][i]} height="3" rx="1.5" class="t" /><rect x="10" y={36 + i * 17} width="100" height="5" rx="1" class="c0" /><rect x="10" y={36 + i * 17} width={w} height="5" rx="1" class="a" /></>
+      ))}
+      <rect x="10" y="86" width="100" height="62" rx="2.5" class="b" />
+      <path d="M17 134 L33 122 L49 127 L65 109 L81 113 L102 96" fill="none" stroke="#FF6629" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+      {[[17, 134], [33, 122], [49, 127], [65, 109], [81, 113], [102, 96]].map(([x, y]) => <circle cx={x} cy={y} r="2.4" fill="#fff" stroke="#FF6629" stroke-width="1.4" />)}
+    </>
+  )}
+
+  {secao === "equipe" && [["AL", "+8", 78], ["BR", "−8", 50], ["CM", "+23", 88], ["DS", "+4", 34]].map(([s, d, w], i) => (
+    <>
+      <circle cx="17" cy={38 + i * 27} r="7.5" class={i % 2 ? "t" : "a"} /><text x="17" y={40.2 + i * 27} class="s" text-anchor="middle">{s}</text>
+      <rect x="30" y={33 + i * 27} width="38" height="3" rx="1.5" class="t" />
+      <rect x="30" y={40 + i * 27} width={Number(w) * 0.6} height="3.6" rx="1.8" class="c2" />
+      <text x="110" y={40.5 + i * 27} class="m" text-anchor="end">{d}</text>
+    </>
+  ))}
+
+  {secao === "revisao" && (
+    <>
+      <g transform="rotate(-90 60 66)" fill="none" stroke-width="12">
+        <circle cx="60" cy="66" r="29" stroke="#2E9E5B" />
+        <circle cx="60" cy="66" r="29" stroke="#E0A12E" pathLength="100" stroke-dasharray="30 70" stroke-dashoffset="-70" />
+        <circle cx="60" cy="66" r="29" stroke="#C0392B" pathLength="100" stroke-dasharray="10 90" stroke-dashoffset="-90" />
+      </g>
+      <text x="60" y="71" class="n" text-anchor="middle">70%</text>
+      {[118, 131, 144].map((y, i) => <><circle cx="13" cy={y} r="2.8" class={["v", "r", "x"][i]} /><rect x="20" y={y - 1.5} width={[50, 40, 46][i]} height="3" rx="1.5" class="c1" /></>)}
+    </>
+  )}
+
+  {secao === "pendencias" && ["x", "r", "c2", "c2"].map((c, i) => (
+    <>
+      <rect x="10" y={28 + i * 31} width="100" height="26" rx="2.5" class="b" />
+      <circle cx="18" cy={37.5 + i * 31} r="2.6" class={c} />
+      <rect x="25" y={36 + i * 31} width={[66, 52, 70, 58][i]} height="3" rx="1.5" class="t" />
+      <rect x="25" y={44 + i * 31} width={[48, 60, 40, 46][i]} height="3" rx="1.5" class="c1" />
+    </>
+  ))}
+
+  {secao === "fichas" && !laudo && [0, 1].map((i) => (
+    <>
+      <image href={(i ? fotoBase : fotoTopo).src} x="10" y={28 + i * 69} width="49" height="37" preserveAspectRatio="xMidYMid slice" />
+      <image href={(i ? fotoTopo : fotoBase).src} x="61" y={28 + i * 69} width="49" height="37" preserveAspectRatio="xMidYMid slice" />
+      {[71, 78, 85].map((y, j) => <><rect x="10" y={y + i * 69} width="30" height="2.8" rx="1.4" class="c1" /><rect x={110 - [34, 22, 28][j]} y={y + i * 69} width={[34, 22, 28][j]} height="2.8" rx="1.4" class="t" /></>)}
+    </>
+  ))}
+  {secao === "fichas" && laudo && (
+    <>
+      <image href={fotoBase.src} x="10" y="27" width="100" height="75" preserveAspectRatio="xMidYMid slice" />
+      {[111, 120, 129, 138, 147].map((y, j) => <><rect x="10" y={y} width={[34, 28, 38, 26, 32][j]} height="3" rx="1.5" class="c1" /><rect x={110 - [40, 22, 30, 26, 18][j]} y={y} width={[40, 22, 30, 26, 18][j]} height="3" rx="1.5" class="t" /></>)}
+    </>
+  )}
+
+  {secao === "tabela" && (
+    <>
+      <rect x="10" y="27" width="100" height="8" rx="1" class="t" />
+      {blocos.map((i) => (
+        <>
+          <rect x="12" y={41 + i * 9.6} width="18" height="2.8" rx="1.4" class="t" /><rect x="38" y={41 + i * 9.6} width={[26, 20, 24][i % 3]} height="2.8" rx="1.4" class="c1" />
+          <rect x="72" y={41 + i * 9.6} width="16" height="2.8" rx="1.4" class="c1" /><circle cx="104" cy={42.4 + i * 9.6} r="2" class={i % 5 === 3 ? "r" : i === 6 ? "x" : "v"} />
+          <path d={`M10 ${47 + i * 9.6} H110`} stroke="#ECEAE5" stroke-width=".6" />
+        </>
+      ))}
+    </>
+  )}
+</svg>
+
+<style>
+  .rel-secao { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+  .rel-secao text { fill: #16201F; }
+  .h { font-weight: 700; font-size: 10px; letter-spacing: -0.02em; }
+  .g { font-weight: 700; font-size: 15px; letter-spacing: -0.03em; }
+  .n { font-weight: 700; font-size: 17px; letter-spacing: -0.03em; }
+  .m { font-weight: 700; font-size: 8px; }
+  .rel-secao .s { font-weight: 700; font-size: 6px; fill: #fff; }
+  .t { fill: #16201F; } .a { fill: #FF6629; } .c0 { fill: #F1F0EC; } .c1 { fill: #DAD8D1; } .c2 { fill: #A9AFAB; }
+  .b { fill: none; stroke: #DAD8D1; stroke-width: 1; }
+  .v { fill: #2E9E5B; } .r { fill: #E0A12E; } .x { fill: #C0392B; }
+</style>

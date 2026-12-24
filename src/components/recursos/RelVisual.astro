@@ -1,0 +1,99 @@
+---
+// Paper sketches for the reports page: the four chapters of the scroll story and the
+// scheduled e-mail. Labels follow the report document, its pending items and the e-mail
+// template in terranode-backend (reports/data.ts, templates/emails/relatorio_agendado).
+// Names and numbers are illustrative and match RelHeroTerreno.astro.
+import RelMapa from "./RelMapa.astro";
+
+interface Props {
+  tipo: "respostas" | "comparacao" | "pendencias" | "marca" | "email";
+}
+const { tipo } = Astro.props;
+
+const rotulos = {
+  respostas: "Respostas no relatório: barras da condição da torre, com 59% em boa condição, a altura média de 31,6 metros e um mapa dos pontos que requerem manutenção.",
+  comparacao: "Seção Equipe: Ana com 46 pontos contra 38 na semana anterior, Bruno com 30 contra 38 e Carla com 52 contra 29.",
+  pendencias: "Seção Pendências: 2 pontos rejeitados sem nova coleta, 1 ponto fora da área do projeto, 26 pontos aguardando revisão e 7 pontos no aparelho de Bruno, ainda não enviados.",
+  marca: "Página do relatório com a marca d’água Confidencial na diagonal, assinada com o nome de quem emitiu, a data e a hora.",
+  email: "E-mail com o relatório semanal, com os links para ver o relatório e baixar o PDF.",
+};
+
+const barras = [["Boa", 52, 59], ["Requer manutenção", 26, 30], ["Crítica", 10, 11]] as const;
+const equipe = [["Ana Lima", 46, 38], ["Bruno Reis", 30, 38], ["Carla Melo", 52, 29]] as const;
+const pendencias = [
+  ["erro", "2 pontos rejeitados sem nova coleta", "VT-00141, VT-00163"],
+  ["aviso", "1 ponto fora da área do projeto", "VT-00170. Verificar antes de validar."],
+  ["neutro", "26 pontos aguardando revisão", "O mais antigo chegou em 16/09 às 09:12."],
+  ["neutro", "7 pontos no aparelho de Bruno Reis", "Ainda não enviados."],
+];
+const sinal = (n: number) => (n > 0 ? `+${n}` : `−${-n}`);
+---
+<div class:list={["tn-rel-papel", `tn-rel-papel--${tipo}`]} role="img" aria-label={rotulos[tipo]}>
+  {tipo === "respostas" && (
+    <>
+      <div class="tn-rel-resposta" data-anim="up">
+        <span class="tn-rel-resposta__titulo">Condição da torre<small>88 pontos</small></span>
+        {barras.map(([nome, n, pct]) => (
+          <div class="tn-rel-linha"><span>{nome}</span><b>{n} · {pct}%</b><i><em style={`width: ${pct}%`}></em></i></div>
+        ))}
+      </div>
+      <div class="tn-rel-par" data-anim-group="up">
+        <div class="tn-rel-numero"><span>Altura da torre</span><strong>31,6 m</strong><small>Média · 84 de 88 pontos</small></div>
+        <div class="tn-rel-numero"><span>Vegetação próxima</span><strong>34%</strong><small>Sim · 30 de 88 pontos</small></div>
+      </div>
+      <div class="tn-rel-resposta" data-anim="up">
+        <span class="tn-rel-resposta__titulo">Onde requer manutenção</span>
+        <RelMapa resposta />
+      </div>
+    </>
+  )}
+
+  {tipo === "comparacao" && (
+    <>
+      <span class="tn-rel-folha__secao" data-anim="up"><b>5</b>Equipe</span>
+      <div class="tn-rel-tabela" data-anim-group="up">
+        <div class="tn-rel-tabela__topo"><span>Pessoa</span><span>Pontos</span><span>Antes</span><span>Diferença</span></div>
+        {equipe.map(([nome, agora, antes]) => (
+          <div><span>{nome}</span><b>{agora}</b><span>{antes}</span><em class:list={[agora < antes && "is-queda"]}>{sinal(agora - antes)}</em></div>
+        ))}
+        <div class="tn-rel-tabela__total"><span>Total</span><b>128</b><span>105</span><em>+23</em></div>
+      </div>
+      <p class="tn-rel-legenda" data-anim="up">Período anterior: 07/09 a 13/09/2026, recontado na emissão.</p>
+    </>
+  )}
+
+  {tipo === "pendencias" && (
+    <>
+      <span class="tn-rel-folha__secao" data-anim="up"><b>7</b>Pendências</span>
+      <ul class="tn-rel-pendencias" data-anim-group="up">
+        {pendencias.map(([tom, titulo, detalhe]) => (
+          <li class={`is-${tom}`}><strong>{titulo}</strong><span>{detalhe}</span></li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {tipo === "marca" && (
+    <>
+      <span class="tn-rel-folha__secao" data-anim="up"><b>2</b>Mapa dos pontos</span>
+      <div data-anim="up"><RelMapa /></div>
+      <span class="tn-rel-folha__secao" data-anim="up"><b>4</b>Formulários</span>
+      <div class="tn-rel-tabela tn-rel-tabela--curta" data-anim="up">
+        <div><span>Vistoria de torre</span><b>88</b></div>
+        <div><span>Poda de vegetação</span><b>40</b></div>
+      </div>
+      <span class="tn-rel-marca" data-anim="up"><span>CONFIDENCIAL<small>Marina Rocha · 21/09/2026 08:40</small></span></span>
+    </>
+  )}
+
+  {tipo === "email" && (
+    <>
+      <div class="tn-rel-email__topo" data-anim="up"><span>Para</span>coordenacao@redesul.example, cliente@energia.example</div>
+      <strong class="tn-rel-email__titulo" data-anim="up">Relatório semanal de campo</strong>
+      <span class="tn-rel-legenda" data-anim="up">Vistoria Rede Sul · 14/09 a 20/09/2026</span>
+      <p data-anim="up">Rede Sul Engenharia enviou o relatório de Vistoria Rede Sul, com 9 páginas.</p>
+      <div class="tn-rel-email__botoes" data-anim-group="up"><span>Ver o relatório</span><span>Baixar o PDF</span></div>
+      <div class="tn-rel-email__agenda" data-anim="up"><span>Semanal</span>Toda segunda, às 6h</div>
+    </>
+  )}
+</div>
