@@ -12,6 +12,9 @@ import { AREA, PONTOS } from "../../lib/relatorios";
 import type { Recurso } from "../../lib/recursos";
 
 interface Props { entry: Recurso }
+// Reading .src keeps the original .jpg in the build. Astro deletes an image that only
+// <Image> uses, and it does not see that global.css (.tn-rec-palco) needs this one too.
+void terreno.src;
 const cartoes = [["Pontos", 128], ["Validados", 90], ["Em revisão", 26], ["Rejeitados", 12]] as const;
 const dias = [["14/09", 22], ["15/09", 25], ["16/09", 19], ["17/09", 24], ["18/09", 21], ["19/09", 12], ["20/09", 5]] as const;
 ---

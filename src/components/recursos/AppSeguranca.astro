@@ -1,0 +1,80 @@
+---
+// On-device security: the encrypted database as the lead card, a real screen turning into
+// cipher text, with the other guarantees stacked beside it.
+import AppTela from "./AppTela.astro";
+
+interface Props {
+  secao: { eyebrow: string; titulo: string; itens: { titulo: string; texto: string }[] };
+}
+const { secao } = Astro.props;
+const semPonto = (s: string) => s.replace(/\.$/, "");
+
+const svg = (d: string) => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// One icon per item after the lead, in the order of the content entry.
+const icones = [
+  svg('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18.2 14.4A6.5 6.5 0 0 1 21.5 20"/>'),
+  svg('<path d="M3 3l18 18M8.6 6.2A6 6 0 0 1 17.6 10a4 4 0 0 1 3 6.3M17 18.5H7a4 4 0 0 1-.8-7.9"/>'),
+  svg('<path d="M12 3 5 6v5.5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/>'),
+];
+const [banco, ...resto] = secao.itens.map((item) => ({ ...item, titulo: semPonto(item.titulo) }));
+if (resto.length !== icones.length) throw new Error(`secao "seguranca" needs ${icones.length} items after the lead, one per icon`);
+const demais = resto.map((item, i) => ({ ...item, icone: icones[i] }));
+
+// Illustrative cipher text, the same on every build.
+let n = 7;
+const cifra = Array.from({ length: 330 }, () => {
+  n = (n * 1103515245 + 12345) % 2147483648;
+  return (n >> 12 & 255).toString(16).padStart(2, "0");
+}).join(" ");
+---
+<div class="tn-rec-head" data-anim-bloco>
+  <span class="tn-rec-pilula" data-anim="up">{secao.eyebrow}</span>
+  <h2 class="tn-rec-h2" data-anim="words">{secao.titulo}</h2>
+</div>
+<div class="grade">
+  <div class="carta carta--banco" data-anim="up">
+    <div class="carta__texto">
+      <h3>{banco.titulo}</h3>
+      <p>{banco.texto}</p>
+    </div>
+    <div class="cofre">
+      <AppTela tela="coletas" />
+      <p class="cofre__cifra" aria-hidden="true">{cifra}</p>
+    </div>
+  </div>
+  {demais.map((i) => (
+    <div class="carta" data-anim="up">
+      <span class="icone" set:html={i.icone} />
+      <div class="carta__texto">
+        <h3>{i.titulo}</h3>
+        <p>{i.texto}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  h3 { margin: 0; font-weight: 600; font-size: 19px; line-height: 1.25; letter-spacing: -0.015em; color: var(--rec-text); text-wrap: balance; }
+  p { margin: 0; font-weight: 500; font-size: 15px; line-height: 1.6; color: var(--rec-muted); text-wrap: pretty; }
+  .icone { display: flex; flex-shrink: 0; color: var(--tn-accent); }
+
+  .grade { width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(3, 1fr); gap: 14px; }
+  .carta { display: flex; align-items: center; gap: 22px; padding: 26px 28px; border-radius: 20px; border: 1px solid var(--rec-line); background: var(--rec-card); }
+  .carta__texto { display: flex; flex-direction: column; gap: 8px; }
+  .carta--banco { grid-row: 1 / -1; flex-direction: column; align-items: stretch; justify-content: space-between; gap: 32px; padding: 32px 32px 0; overflow: hidden; }
+  .carta--banco h3 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.025em; }
+  .carta--banco p { max-width: 46ch; }
+  /* The phone runs off the card's bottom edge; the cipher covers the screen from the right. */
+  .cofre { position: relative; align-self: center; width: 340px; max-width: 100%; height: 290px; }
+  .cofre :global(.tn-app-aparelho) { --l: 340px; max-width: 100%; }
+  .carta--banco .cofre__cifra { position: absolute; inset: 9px 9px 0; max-width: none; padding: 14px 14px 0; overflow: hidden; border-radius: 27px 27px 0 0; background: #1A1410; color: #FF8A5C; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; text-align: right; text-wrap: wrap; clip-path: polygon(64% 0, 100% 0, 100% 100%, 46% 100%); }
+
+  @media (max-width: 900px) {
+    .grade { grid-template-columns: 1fr; grid-template-rows: none; }
+    .carta--banco { grid-row: auto; }
+  }
+  @media (max-width: 560px) {
+    .carta { align-items: flex-start; gap: 16px; padding: 22px; }
+    .carta--banco { align-items: stretch; padding: 24px 22px 0; }
+  }
+</style>

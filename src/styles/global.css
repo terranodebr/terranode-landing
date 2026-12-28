@@ -546,7 +546,11 @@ a:hover { color: var(--tn-accent); }
 .tn-selo-loja { display: inline-flex; align-self: flex-start; border-radius: 8px; transition: opacity 0.2s; }
 .tn-selo-loja:hover { opacity: 0.82; }
 .tn-selo-loja img { display: block; height: 44px; width: auto; }
-.tn-rec-loja { display: flex; justify-content: center; margin-top: -6px; }
+/* The badge with a line saying who it is for: the app needs an account */
+.tn-rec-loja { display: flex; align-items: center; gap: 18px; text-align: left; }
+.tn-rec-loja .tn-selo-loja { flex-shrink: 0; align-self: center; }
+.tn-rec-loja p { margin: 0; max-width: 24ch; font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--rec-muted); text-wrap: pretty; }
+.tn-rec-loja strong { font-weight: 600; color: var(--rec-text); }
 .tn-footer__loja { margin-top: -6px; }
 /* The trademark line the badge requires, under the footer's bottom row. */
 .tn-footer__marcas { margin: 22px 0 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-55); }
@@ -1012,6 +1016,9 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 /* CTA card with the page recap as numbered steps */
 .tn-rec-cta { box-sizing: border-box; width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(28px, 5vw, 56px); border-radius: 26px; border: 1px solid var(--rec-line); background: linear-gradient(180deg, var(--rec-card-2), var(--rec-card)); }
 .tn-rec-cta__texto { display: flex; flex-direction: column; gap: 18px; }
+/* With the store badge, which sits below a rule */
+.tn-rec-cta--loja .tn-rec-acoes { margin-top: 10px; }
+.tn-rec-cta .tn-rec-loja { margin-top: 10px; padding-top: 26px; border-top: 1px solid var(--rec-line); }
 .tn-rec-passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .tn-rec-passos li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--rec-line); font-weight: 600; font-size: 15px; line-height: 1.4; }
 .tn-rec-passos__num { flex-shrink: 0; width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: var(--rec-text); color: var(--rec-inverso, #0C1312); font-family: var(--font-mono); font-size: 13px; }
@@ -1030,6 +1037,8 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
   .tn-rec-cta { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
+  .tn-app-hero .tn-rec-acoes { width: 100%; }
+  .tn-app-hero .tn-rec-acoes, .tn-rec-cta--loja .tn-rec-acoes { flex-direction: column; align-items: stretch; }
   .tn-rec-tipos { grid-template-columns: 1fr; }
   .tn-rec-palco { border-radius: 16px; padding-top: 52px; }
   .tn-rec-ia__card, .tn-rec-ia__modos { margin-left: 0; }
@@ -1213,199 +1222,86 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 
 /* ---------- Página de Integrações (/recursos/integracoes/) ---------- */
 
-/* Status colours for the sketches: light on the dark sections, darker on the orange one,
-   where the sketches sit on white cards. */
-.tn-int-mini { --int-ok: #7FD3A1; --int-erro: #F08B79; --int-aviso: #F2B872; --int-pulada: var(--rec-faint); }
-.tn-tema-laranja .tn-int-mini { --int-ok: #1F7A45; --int-erro: #B3261E; --int-aviso: #8A5300; }
-.tn-int-mini__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rec-line); }
-.tn-int-mini__titulo { font-weight: 600; font-size: 12.5px; }
-.tn-int-mini__tipo { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--rec-faint); }
-.tn-int-mini__texto { font-size: 11.5px; color: var(--rec-muted); }
-.tn-int-ext { background: #2E9E5B; color: #fff; }
-
-/* Spreadsheet tab with the coordinate columns picked out. */
-.tn-int-grade { display: flex; flex-direction: column; border: 1px solid var(--rec-line); border-radius: 8px; overflow: hidden; }
-.tn-int-grade__linha { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr 1fr; font-family: var(--font-mono); font-size: 10.5px; }
-.tn-int-grade__linha + .tn-int-grade__linha { border-top: 1px solid var(--rec-line); }
-.tn-int-grade__linha span { padding: 6px 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tn-int-grade__linha--head span { color: var(--rec-faint); background: rgba(255, 255, 255, 0.03); }
-.tn-int-grade__linha .is-coord { background: var(--tn-accent-wash-strong); color: var(--rec-text); }
-
-/* Rows that won't be imported, and a source change that blocks the sync. */
-.tn-int-erros { display: flex; flex-direction: column; gap: 4px; padding: 9px 10px; border-radius: 8px; background: rgba(224, 92, 72, 0.1); }
-.tn-int-erros__titulo { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 11.5px; color: var(--int-erro); }
-.tn-int-erros__titulo span { display: flex; }
-.tn-int-erros__linha { font-family: var(--font-mono); font-size: 10.5px; color: var(--rec-muted); }
-.tn-int-erros__linha b { font-weight: 500; color: var(--rec-text); margin-right: 6px; }
-.tn-int-aviso { display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: 8px; background: rgba(224, 92, 72, 0.1); font-size: 11.5px; line-height: 1.45; color: var(--rec-muted); }
-.tn-int-aviso > span:first-child { display: flex; margin-top: 2px; color: var(--int-erro); }
-.tn-int-aviso b { color: var(--rec-text); font-weight: 600; }
-.tn-int-aviso--leve { background: rgba(242, 184, 114, 0.14); }
-.tn-int-aviso--leve > span:first-child { color: var(--int-aviso); }
-.tn-int-corte { position: relative; display: flex; justify-content: center; height: 26px; }
-.tn-int-corte::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--rec-line-2); }
-.tn-int-corte span { position: relative; align-self: center; padding: 2px 8px; border-radius: 100px; background: var(--rec-card-2); border: 1px solid var(--rec-line-2); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--int-erro); }
-
-/* Schedule presets and run states. */
-.tn-int-opcoes { display: flex; flex-wrap: wrap; gap: 6px; }
-.tn-int-opcoes span { font-size: 11px; color: var(--rec-muted); border: 1px solid var(--rec-line-2); border-radius: 100px; padding: 4px 10px; }
-.tn-int-opcoes span.is-ativa { color: var(--rec-text); border-color: rgba(255, 102, 41, 0.6); background: rgba(255, 102, 41, 0.14); }
-.tn-int-ponto { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--int-pulada); }
-.tn-int-ponto--ok { background: var(--int-ok); }
-.tn-int-ponto--erro { background: var(--int-erro); }
-.tn-int-agora { display: flex; flex-direction: column; gap: 6px; }
-.tn-int-execucao { align-items: flex-start; }
-.tn-int-execucao .tn-int-ponto { margin-top: 4px; }
-.tn-int-execucao__texto { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.tn-int-execucao__estado { font-weight: 600; font-size: 12px; }
-.tn-int-execucao__detalhe { font-family: var(--font-mono); font-size: 10px; color: var(--rec-faint); }
-
-/* Portal connection form. */
-.tn-int-form { gap: 12px; }
-.tn-int-status { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10px; color: var(--int-ok); white-space: nowrap; }
-.tn-int-status span { width: 7px; height: 7px; border-radius: 50%; background: #2E9E5B; box-shadow: 0 0 0 3px rgba(46, 158, 91, 0.2); }
-.tn-int-segmento { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 9px; border: 1px solid var(--rec-line-2); }
-.tn-int-segmento span { padding: 6px 8px; border-radius: 7px; text-align: center; font-size: 11.5px; color: var(--rec-muted); }
-.tn-int-segmento span.is-ativa { background: var(--rec-text); color: var(--rec-inverso, #0C1312); font-weight: 600; }
-.tn-int-campo { display: flex; flex-direction: column; gap: 4px; }
-.tn-int-campo__rotulo { font-size: 10.5px; font-weight: 600; color: var(--rec-muted); }
-.tn-int-campo__valor { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--rec-line-2); font-family: var(--font-mono); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tn-int-campo__ajuda { font-size: 10px; color: var(--rec-faint); }
-.tn-int-botao { align-self: flex-end; padding: 7px 14px; border-radius: 100px; background: var(--tn-accent); color: #fff; font-weight: 600; font-size: 11.5px; }
-
-/* Renderer on the left, the style it becomes on the right. */
-.tn-int-simb { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
-.tn-int-simb__lado { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--rec-line-2); }
-.tn-int-simb__seta { display: flex; color: var(--rec-faint); }
-.tn-int-simb__classes, .tn-int-simb__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
-.tn-int-simb__classes li, .tn-int-simb__lista li { display: flex; align-items: center; gap: 7px; }
-.tn-int-simb__sw { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-.tn-int-check { width: 14px; height: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 4px; background: var(--tn-accent); color: #fff; }
-
-/* Survey123: the import report and the pointer to the ArcGIS section. */
-/* Integrations logo marquee, on the formats marquee's track */
-.tn-int-logos-secao { padding-top: 0; }
-.tn-int-logos .tn-rec-faixa__trilho { animation-duration: 60s; }
-.tn-int-logo { display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 24px; border-radius: 16px; border: 1px solid var(--rec-line); background: var(--rec-card); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; color: var(--rec-text); white-space: nowrap; }
-.tn-int-logo svg { flex-shrink: 0; }
-
-.tn-int-s123 { width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: stretch; }
-.tn-int-s123__texto { margin: 0; padding: 22px; border-radius: 18px; border: 1px solid var(--rec-line); font-weight: 500; font-size: 15px; line-height: 1.6; color: var(--rec-muted); text-wrap: pretty; }
-.tn-int-s123__texto strong { display: block; margin-bottom: 4px; font-weight: 600; color: var(--rec-text); }
-.tn-int-s123__nota { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 22px; border-radius: 18px; border: 1px solid rgba(255, 102, 41, 0.45); background: rgba(255, 102, 41, 0.08); font-weight: 500; font-size: 15px; line-height: 1.6; color: var(--rec-text); text-decoration: none; transition: background-color 0.2s; }
-.tn-int-s123__nota:hover { color: var(--rec-text); background: rgba(255, 102, 41, 0.14); }
-.tn-int-s123__ir { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 14px; color: var(--tn-accent); }
-.tn-int-s123__ir span { display: flex; }
-
-/* ArcGIS: a bigger heading, and the two portals compared under the story. */
-.tn-int-arcgis__h2 { font-size: clamp(34px, 5.4vw, 60px); }
-.tn-int-portais { width: 100%; max-width: var(--container-max); display: flex; flex-direction: column; align-items: center; gap: 28px; }
-.tn-int-portais__grade { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.tn-int-portal { display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 18px; border: 1px solid var(--rec-line); background: var(--rec-card); }
-.tn-int-portal__nome { font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
-.tn-int-portal__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.tn-int-portal__lista li { position: relative; padding-left: 18px; font-weight: 500; font-size: 14.5px; line-height: 1.5; color: var(--rec-muted); }
-.tn-int-portal__lista li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--rec-text); }
-
-@media (max-width: 900px) {
-  .tn-int-s123, .tn-int-portais__grade { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .tn-int-simb { grid-template-columns: 1fr; }
-  .tn-int-simb__seta { justify-content: center; transform: rotate(90deg); }
-}
-
-/* ---------- Página do Aplicativo (/recursos/aplicativo/) ---------- */
-
-/* Status colours for the sketches: light on the dark sections, darker on the orange one,
-   where the sketches sit on white cards. */
-.tn-app-mini { --app-ok: #7FD3A1; --app-erro: #F08B79; --app-aviso: #F2B872; --app-pendente: var(--rec-faint); }
-.tn-tema-laranja .tn-app-mini { --app-ok: #1F7A45; --app-erro: #B3261E; --app-aviso: #8A5300; }
-.tn-app-mini__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--rec-line); }
-.tn-app-mini__head--fim { padding: 10px 0 0; border-bottom: 0; border-top: 1px solid var(--rec-line); }
-.tn-app-mini__titulo { font-weight: 600; font-size: 12.5px; }
-.tn-app-mini__texto { font-size: 11.5px; color: var(--rec-muted); }
-.tn-app-mini__nome { display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 12px; font-weight: 500; }
-.tn-app-mini__sub { font-family: var(--font-mono); font-size: 10px; font-weight: 400; color: var(--rec-faint); }
-.tn-app-mini__base { width: 12px; height: 12px; flex-shrink: 0; border-radius: 3px; background: linear-gradient(135deg, #52704A, #9A9660 60%, #C5AE83); }
-.tn-app-mini__mapa { width: 28px; height: 28px; flex-shrink: 0; border-radius: 6px; background: linear-gradient(135deg, #52704A, #9A9660 60%, #C5AE83); }
-.tn-app-mini__conta { margin-left: auto; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
-
-/* Online / Offline pill, as in the app header. */
-.tn-app-pilula { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 100px; font-family: var(--font-mono); font-size: 10px; white-space: nowrap; border: 1px solid var(--rec-line-2); color: var(--rec-muted); }
-.tn-app-pilula span { width: 7px; height: 7px; border-radius: 50%; background: var(--rec-faint); }
-.tn-app-pilula--on { color: var(--app-ok); }
-.tn-app-pilula--on span { background: #2E9E5B; box-shadow: 0 0 0 3px rgba(46, 158, 91, 0.2); }
-
-.tn-app-switch { position: relative; margin-left: auto; width: 26px; height: 15px; flex-shrink: 0; border-radius: 100px; background: var(--rec-line-2); }
-.tn-app-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: var(--rec-text); opacity: 0.7; transition: left 0.2s; }
-.tn-app-switch.is-on { background: var(--tn-accent); }
-.tn-app-switch.is-on::after { left: 13px; background: #fff; opacity: 1; }
-.tn-app-check { margin-left: auto; width: 16px; height: 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(46, 158, 91, 0.2); color: var(--app-ok); }
-
-/* Location lookup: two plots, the point inside the active one, and the field it fills. */
-.tn-app-consulta { width: 100%; height: auto; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
-.tn-app-consulta__area { fill: rgba(255, 255, 255, 0.04); stroke: var(--rec-line-2); stroke-width: 1.2; }
-.tn-app-consulta__area.is-ativa { fill: var(--tn-accent-wash-strong); stroke: var(--tn-accent); }
-.tn-app-consulta text { font-family: var(--font-mono); font-size: 11px; fill: var(--rec-faint); }
-.tn-app-consulta__ponto { fill: var(--tn-accent); stroke: #fff; stroke-width: 2; }
-.tn-app-consulta__halo { fill: rgba(255, 102, 41, 0.2); }
-.tn-app-campo { display: flex; flex-direction: column; gap: 4px; }
-.tn-app-campo__rotulo { font-size: 10.5px; font-weight: 600; color: var(--rec-muted); }
-.tn-app-campo__valor { padding: 7px 9px; border-radius: 8px; border: 1px solid var(--rec-line-2); font-weight: 600; font-size: 12px; }
-.tn-app-campo__ajuda { font-size: 10px; color: var(--rec-faint); }
-
-/* Session map: the walked track, the records along it and the current position. */
-.tn-app-mapa { max-width: 380px; padding: 0; overflow: hidden; gap: 0; }
-.tn-app-mapa__aviso { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-weight: 600; font-size: 11.5px; border-bottom: 1px solid var(--rec-line); }
-.tn-app-mapa__rec { width: 8px; height: 8px; border-radius: 50%; background: var(--tn-accent); animation: tn-pulse 2s ease-in-out infinite; }
-.tn-app-mapa__svg { display: block; width: 100%; height: auto; background: linear-gradient(160deg, rgba(82, 112, 74, 0.35), rgba(154, 150, 96, 0.22) 60%, rgba(197, 174, 131, 0.18)); }
-.tn-app-mapa__area { fill: rgba(255, 255, 255, 0.06); stroke: rgba(255, 255, 255, 0.28); stroke-width: 1; }
-.tn-app-mapa__trilha { fill: none; stroke: var(--tn-accent); stroke-width: 2; stroke-dasharray: 0.012 0.012; stroke-linecap: round; }
-.tn-app-mapa__marcador { fill: #2E9E5B; stroke: #fff; stroke-width: 2; }
-.tn-app-mapa__eu { fill: #3B82F6; stroke: #fff; stroke-width: 2; }
-.tn-app-mapa__halo { fill: rgba(59, 130, 246, 0.22); }
-.tn-app-mapa__rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--rec-line); }
-.tn-app-mapa__chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--rec-muted); }
-.tn-app-mapa__chip span { display: flex; }
-.tn-app-mapa__botao, .tn-app-botao { padding: 7px 14px; border-radius: 100px; background: var(--tn-accent); color: #fff; font-weight: 600; font-size: 11.5px; }
-.tn-app-botao { align-self: stretch; text-align: center; }
-.tn-app-botao.is-espera { background: transparent; border: 1px dashed var(--rec-line-2); color: var(--rec-muted); }
-
-/* Records and their sync state. */
-.tn-app-agora { display: flex; flex-direction: column; gap: 6px; }
-.tn-app-ponto { width: 8px; height: 8px; flex-shrink: 0; border-radius: 50%; background: var(--app-pendente); }
-.tn-app-ponto--ok { background: var(--app-ok); }
-.tn-app-ponto--aviso { background: var(--app-aviso); }
-.tn-app-ponto--erro { background: var(--app-erro); }
-.tn-app-registro { align-items: flex-start; }
-.tn-app-registro .tn-app-ponto { margin-top: 4px; }
-.tn-app-registro__texto { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.tn-app-registro__id { font-weight: 600; font-size: 12px; }
-.tn-app-registro__detalhe { font-family: var(--font-mono); font-size: 10px; color: var(--rec-faint); }
-.tn-app-registro--recusa { background: rgba(224, 92, 72, 0.1); }
-.tn-app-dados { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-.tn-app-dados div { display: flex; justify-content: space-between; gap: 10px; padding: 7px 9px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--rec-line); }
-.tn-app-dados dt { font-size: 11px; color: var(--rec-muted); }
-.tn-app-dados dd { margin: 0; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 11.5px; }
-.tn-app-dados dd.is-ok { color: var(--app-ok); }
-
-/* Send notification. */
-.tn-app-notificacao { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; border: 1px solid var(--rec-line-2); }
-.tn-app-notificacao__icone { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--tn-accent); color: #fff; }
-.tn-app-notificacao__texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.tn-app-avatar { width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--tn-accent-wash-strong); color: var(--tn-accent); font-weight: 600; font-size: 11px; }
-
 /* Field types: validation and conditional questions under the chip cards. */
 .tn-app-regras { width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .tn-app-regras__item { margin: 0; padding: 22px; border-radius: 18px; border: 1px solid var(--rec-line); font-weight: 500; font-size: 15px; line-height: 1.6; color: var(--rec-muted); text-wrap: pretty; }
 .tn-app-regras__item strong { display: block; margin-bottom: 4px; font-weight: 600; color: var(--rec-text); }
 .tn-app-regras__item--nota { border-color: rgba(255, 102, 41, 0.45); background: rgba(255, 102, 41, 0.08); color: var(--rec-text); }
 
-/* Session and the panel: the list under the lead, the sketch beside it. */
+/* Devices: bare captures of the app (src/assets/app/) with the body drawn here. --l is the
+   device's width, set by each place it appears in; bezel and corners follow from it. */
+.tn-app-aparelho { box-sizing: border-box; flex-shrink: 0; width: var(--l); background: #0B0F0F; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 calc(var(--l) * 0.1) calc(var(--l) * 0.2) calc(var(--l) * -0.06) rgba(0, 0, 0, 0.6); }
+.tn-tema-claro .tn-app-aparelho { box-shadow: 0 0 0 1px rgba(22, 32, 31, 0.12), 0 24px 48px -28px rgba(22, 32, 31, 0.45); }
+.tn-app-aparelho img { display: block; width: 100%; height: auto; }
+.tn-app-aparelho--celular { --l: 300px; padding: calc(var(--l) * 0.026); border-radius: calc(var(--l) * 0.105); }
+.tn-app-aparelho--celular img { border-radius: calc(var(--l) * 0.08); }
+.tn-app-aparelho--tablet { --l: 960px; padding: calc(var(--l) * 0.013); border-radius: calc(var(--l) * 0.032); }
+.tn-app-aparelho--tablet img { border-radius: calc(var(--l) * 0.02); }
+/* The map tiles' licence asks for this line wherever a map shows. */
+.tn-app-credito { margin: 0; font-size: 11px; color: var(--rec-faint); }
+
+/* Hero: tighter than the other feature pages, so the devices show without scrolling. */
+.tn-app-hero { gap: clamp(32px, 4vw, 44px); padding-top: clamp(36px, 4.4vw, 56px); }
+.tn-app-hero .tn-rec-hero__texto { gap: 20px; }
+.tn-app-hero .tn-rec-h1 { max-width: 14em; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.03; }
+.tn-app-hero .tn-rec-hero__lead { max-width: 560px; }
+.tn-app-hero .tn-rec-acoes { margin-top: 8px; }
+.tn-app-hero .tn-rec-loja { margin-top: 6px; }
+.tn-app-palco { container-type: inline-size; padding: 0; }
+.tn-app-palco__cena { position: relative; display: flex; justify-content: flex-end; padding: 5cqw 6cqw 8cqw; }
+.tn-app-palco__cena .tn-app-aparelho--tablet { --l: 72cqw; }
+.tn-app-palco__cena .tn-app-aparelho--celular { --l: 20cqw; position: absolute; left: 8.2cqw; bottom: 4cqw; }
+.tn-app-palco .tn-app-credito { position: absolute; right: 16px; bottom: 12px; color: rgba(255, 255, 255, 0.75); }
+
+/* Offline: the phone in the middle, two behaviours on each side. */
+.tn-app-volta { width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: 1fr auto 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.tn-app-volta__lado { display: flex; flex-direction: column; gap: clamp(40px, 6vw, 88px); }
+.tn-app-volta__item { display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid var(--rec-line-2); }
+.tn-app-volta__titulo { margin: 0; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; color: var(--rec-text); text-wrap: balance; }
+.tn-app-volta__texto { margin: 0; font-weight: 500; font-size: 15px; line-height: 1.6; color: var(--rec-muted); text-wrap: pretty; }
+.tn-app-volta__tela { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+
+/* Field types: the form on the phone beside the chip cards. */
+.tn-app-coleta { width: 100%; max-width: var(--container-max); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.tn-app-coleta .tn-rec-tipos--grupos { grid-template-columns: 1fr 1fr; }
+
+/* Tablet: one device, and under it the three screens it can show. On narrow screens each
+   item carries its own tablet instead, so the picture is never off screen. */
+.tn-app-tablet { width: 100%; max-width: 1040px; display: flex; flex-direction: column; align-items: center; gap: clamp(28px, 4vw, 40px); container-type: inline-size; }
+.tn-app-tablet__palco .tn-app-aparelho { --l: min(1040px, 100cqw); }
+.tn-app-tablet__telas { display: grid; overflow: hidden; }
+.tn-app-tablet__telas > * { grid-area: 1 / 1; opacity: 0; transition: opacity 0.45s; }
+.tn-app-tablet__telas > .is-active { opacity: 1; }
+.tn-app-tablet__itens { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tn-app-tablet__item { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border-radius: 18px; border: 1px solid var(--rec-line); background: transparent; transition: background-color 0.25s, border-color 0.25s; }
+.tn-app-tablet__item:hover { border-color: var(--rec-line-2); }
+.tn-app-tablet__item.is-active { background: #fff; border-color: var(--tn-accent); }
+/* The whole card is the button's hit area. */
+.tn-app-tablet__botao { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; text-align: left; color: var(--rec-text); cursor: pointer; }
+.tn-app-tablet__botao::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tn-app-tablet__botao:focus-visible { outline: none; }
+.tn-app-tablet__item:has(:focus-visible) { outline: 2px solid var(--tn-accent); outline-offset: 3px; }
+.tn-app-tablet__item .tn-app-aparelho { display: none; }
+
+/* Session and the panel: the list under the lead, the screens beside it. */
 .tn-app-itens { text-align: left; }
-.tn-app-sessao__visual { display: flex; justify-content: center; }
-.tn-app-sessao__visual > * { max-width: 380px; }
+.tn-app-dupla { container-type: inline-size; width: 100%; max-width: 520px; justify-self: center; }
+.tn-app-dupla__telas { position: relative; display: flex; justify-content: flex-end; padding-bottom: 14cqw; }
+.tn-app-dupla__telas .tn-app-aparelho { --l: 54cqw; }
+.tn-app-dupla__telas .tn-app-aparelho + .tn-app-aparelho { position: absolute; left: 0; top: 14cqw; z-index: 1; }
+.tn-app-dupla .tn-app-credito { margin-top: 18px; text-align: center; }
+.tn-app-painel { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.tn-app-painel__tela { border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--rec-line-2), 0 40px 90px -20px rgba(0, 0, 0, 0.7); }
+.tn-app-painel__tela img { display: block; width: 100%; height: auto; }
+
+/* Sync story: the phone runs past one edge of the stage, so the part each chapter talks
+   about shows at a readable size. */
+.tn-app-corte { position: relative; height: 460px; overflow: hidden; }
+.tn-app-corte .tn-app-aparelho { --l: 330px; position: absolute; left: 50%; transform: translateX(-50%); }
+.tn-app-corte--topo .tn-app-aparelho { top: 36px; }
+.tn-app-corte--base .tn-app-aparelho { bottom: 36px; }
+.tn-rec-historia__visual > .tn-app-corte { position: absolute; inset: 0; height: auto; max-width: none; }
+.tn-app-sync .tn-rec-cap__visual .tn-app-corte { border-radius: 18px; background: rgba(22, 32, 31, 0.1); }
 
 .tn-app-sync__h2 { font-size: clamp(34px, 5.4vw, 60px); }
 
@@ -1414,10 +1310,27 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 .tn-app-garantia__texto { margin: 0; font-weight: 500; font-size: 14.5px; line-height: 1.55; color: var(--rec-muted); text-wrap: pretty; }
 
 @media (max-width: 900px) {
-  .tn-app-regras { grid-template-columns: 1fr; }
+  .tn-app-regras, .tn-app-volta, .tn-app-coleta, .tn-app-painel { grid-template-columns: 1fr; }
+  .tn-app-volta__tela { order: -1; }
+  .tn-app-volta__lado { gap: 28px; }
+  .tn-app-coleta { justify-items: center; }
+  .tn-app-coleta > .tn-rec-tipos { width: 100%; }
+  .tn-app-tablet__palco { display: none; }
+  .tn-app-tablet__itens { grid-template-columns: 1fr; gap: 40px; }
+  .tn-app-tablet__item, .tn-app-tablet__item.is-active { padding: 0; border: 0; background: none; }
+  .tn-app-tablet__item .tn-app-aparelho { --l: 100cqw; display: block; margin-bottom: 14px; }
+  .tn-app-tablet__botao { cursor: default; }
+}
+@media (max-width: 640px) {
+  /* Too narrow for both devices whole: the phone in front, the tablet running off the side. */
+  .tn-app-palco__cena { height: 122cqw; padding: 0; }
+  .tn-app-palco__cena .tn-app-aparelho--tablet { --l: 128cqw; position: absolute; left: 30cqw; top: 12cqw; }
+  .tn-app-palco__cena .tn-app-aparelho--celular { --l: 44cqw; left: 7cqw; bottom: 12cqw; }
+  .tn-app-corte .tn-app-aparelho { --l: 280px; }
+  .tn-app-coleta .tn-rec-tipos--grupos { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tn-app-mapa__rec { animation: none; }
+  .tn-app-tablet__telas > * { transition: none; }
 }
 
 /* ---------- Segurança (/recursos/seguranca/) ---------- */

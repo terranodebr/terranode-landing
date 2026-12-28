@@ -1,9 +1,9 @@
 ---
 title: "Aplicativo de coleta de dados em campo, offline · TerraNode"
-description: "App nativo para Android que coleta dados em campo sem internet: formulários, fotos, GPS e mapas do projeto, com sincronização automática quando o sinal volta."
+description: "App nativo para Android, no celular e no tablet, que coleta dados em campo sem internet: formulários, fotos, GPS e mapas, com sincronização automática."
 recurso: "Aplicativo"
-h1: "Colete no campo, mesmo sem sinal. O TerraNode sincroniza quando a conexão volta."
-subtitulo: "Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto, colete o dia inteiro offline e envie os dados quando houver internet. iOS em breve."
+h1: "O app de campo que não depende de sinal."
+subtitulo: "Para celular e tablet Android. Baixe o projeto, colete offline e envie quando houver internet. iOS em breve."
 ordem: 4
 loja: true
 draft: false
@@ -22,7 +22,7 @@ secoes:
       - titulo: "Consulta de área sem internet."
         texto: "O campo de consulta mostra, no próprio aparelho, a área do projeto onde está o ponto coletado, como o talhão, o bairro ou o lote."
       - titulo: "Sempre sabe se está online."
-        texto: "Um indicador Online ou Offline fica no topo de todas as telas e os projetos já baixados continuam na lista sem conexão."
+        texto: "O topo do app mostra Online ou Offline, e dentro do projeto um aviso Sem conexão aparece quando o sinal cai. Os projetos já baixados continuam na lista."
 
   - id: coleta
     eyebrow: "COLETA SIMPLES"
@@ -47,6 +47,19 @@ secoes:
       - titulo: "Só aparece o que importa."
         texto: "Perguntas condicionais aparecem ou somem conforme as respostas, e o que fica escondido não é enviado."
     nota: "Fotos e vídeos guardam a posição do GPS no momento da captura. Cada registro recebe um número por formulário, para a equipe se referir a ele."
+
+  - id: tablet
+    eyebrow: "NO TABLET"
+    titulo: "Mapa e formulário lado a lado"
+    itens:
+      - titulo: "O mesmo app, em uma tela maior."
+        texto: "No tablet, o aplicativo se reorganiza para usar o espaço: menos troca de tela e mais contexto na hora de coletar."
+      - titulo: "O mapa continua à vista."
+        texto: "O formulário abre em um painel à direita, e o mapa continua em uso enquanto você preenche."
+      - titulo: "Os projetos em colunas."
+        texto: "Cada cartão mostra a descrição, o prazo e a versão do projeto, e as abas ficam em uma barra lateral."
+      - titulo: "O que falta e o que já foi."
+        texto: "Pendentes e sincronizados aparecem lado a lado, com o total enviado no rodapé."
 
   - id: sessao
     eyebrow: "SESSÃO DE CAMPO"
@@ -78,7 +91,9 @@ secoes:
       - titulo: "Cada registro mostra o seu estado."
         texto: "Enviada, Enviada · mídia pendente, Não enviada ou Recusada, com o motivo da recusa."
       - titulo: "Fotos e vídeos com Enviar dados."
-        texto: "As mídias, mais pesadas, ficam no aparelho até você tocar em Enviar dados no mapa do projeto, por exemplo no Wi-Fi do escritório. Os registros vão primeiro, depois os arquivos."
+        texto: "As mídias, mais pesadas, ficam no aparelho até você tocar em Enviar dados, no mapa ou no cartão do projeto, por exemplo no Wi-Fi do escritório. Os registros vão primeiro, depois os arquivos."
+      - titulo: "Escolha o que enviar."
+        texto: "A aba Sincronização reúne os pendentes de todos os projetos. Envie tudo de uma vez ou selecione só alguns registros."
       - titulo: "Upload que retoma."
         texto: "Se a conexão cai, o envio continua de onde parou. Cada arquivo é conferido no servidor ao final."
       - titulo: "Aguardando conexão."

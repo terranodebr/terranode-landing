@@ -19,10 +19,17 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
   {d.recurso}
   <span class="tn-rec-selo__seta" set:html={seta} />
 </a>
-<h1 class="tn-rec-h1">{h1[0]} <span class="tn-rec-h1__apagado">{h1[1]}</span></h1>
+<h1 class="tn-rec-h1">{h1[0]} {h1[1] && <span class="tn-rec-h1__apagado">{h1[1]}</span>}</h1>
 <p class="tn-rec-lead tn-rec-hero__lead">{d.subtitulo}</p>
 <div class="tn-rec-acoes" data-anim="up">
-  <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>
+  {/* With the store badge below, sign-up comes first, as in the closing card. */}
+  {!d.loja && <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>}
   <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_hero_teste_gratis">Começar teste grátis</a>
+  {d.loja && <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>}
 </div>
-{d.loja && <div class="tn-rec-loja" data-anim="up"><SeloLoja posicao="aplicativo_hero" /></div>}
+{d.loja && (
+  <div class="tn-rec-loja" data-anim="up">
+    <SeloLoja posicao="aplicativo_hero" />
+    <p><strong>Já tem conta?</strong> Instale o app no celular ou no tablet.</p>
+  </div>
+)}

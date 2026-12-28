@@ -85,7 +85,7 @@ const enquadramento = janela && [
 
     <!-- Fechamento -->
     <section class="tn-rec-secao tn-rec-secao--curta">
-      <div class="tn-rec-cta" data-anim="up" data-anim-bloco>
+      <div class:list={["tn-rec-cta", d.loja && "tn-rec-cta--loja"]} data-anim="up" data-anim-bloco>
         <div class="tn-rec-cta__texto">
           <h2 class="tn-rec-h2 tn-rec-h2--pequeno" data-anim="words">{d.fechamento.titulo}</h2>
           <p class="tn-rec-lead" data-anim="blur">{d.fechamento.texto ?? `Crie a conta e use o TerraNode por ${DIAS_DE_TESTE} dias com os recursos do plano Profissional, sem pagar nada.`}</p>
@@ -93,7 +93,12 @@ const enquadramento = janela && [
             <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_fechamento_teste_gratis">Começar teste grátis</a>
             <a href={CONTATO} class="tn-rec-btn" data-mp-cta="recurso_fechamento_contato">Falar com o time</a>
           </div>
-          {d.loja && <SeloLoja posicao="aplicativo_fechamento" />}
+          {d.loja && (
+            <div class="tn-rec-loja">
+              <SeloLoja posicao="aplicativo_fechamento" />
+              <p><strong>Já tem conta?</strong> Instale o app no celular ou no tablet.</p>
+            </div>
+          )}
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">
           {d.fechamento.pontos.map((p, i) => (

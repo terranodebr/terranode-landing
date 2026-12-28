@@ -1,0 +1,21 @@
+---
+// Hero of /recursos/aplicativo/: the usual words, then the app on a tablet and a phone, on
+// the aerial photo the other feature pages put their recording on.
+import AppTela, { CREDITO_MAPA } from "./AppTela.astro";
+import HeroTexto from "./HeroTexto.astro";
+import type { Recurso } from "../../lib/recursos";
+
+interface Props { entry: Recurso }
+---
+<section class="tn-rec-hero tn-app-hero">
+  <div class="tn-rec-hero__texto" data-anim-bloco><HeroTexto entry={Astro.props.entry} /></div>
+  <div class="tn-rec-palco-entrada" data-anim="rise" data-anim-bloco data-anim-delay="0.3">
+    <div class="tn-rec-palco tn-app-palco" data-rec-palco>
+      <div class="tn-app-palco__cena">
+        <AppTela tela="tabletMapa" loading="eager" />
+        <AppTela tela="formulario" loading="eager" />
+      </div>
+      <p class="tn-app-credito">{CREDITO_MAPA}</p>
+    </div>
+  </div>
+</section>

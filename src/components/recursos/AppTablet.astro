@@ -1,0 +1,50 @@
+---
+// The tablet's screens: one device, and three cards under it that choose what it shows.
+// Without JS it stays on the first. Below 900 px each card shows its own tablet instead.
+import AppTela, { CREDITO_MAPA, type Tela } from "./AppTela.astro";
+
+interface Props { itens: { titulo: string; texto: string }[] }
+const { itens } = Astro.props;
+const telas: Tela[] = ["tabletFormulario", "tabletProjetos", "tabletSincronizacao"];
+if (itens.length !== telas.length) throw new Error(`secao "tablet" needs ${telas.length} items after the lead, one per screen`);
+---
+<div class="tn-app-tablet" data-app-tablet>
+  <div class="tn-app-tablet__palco" data-anim="scale">
+    <div class="tn-app-aparelho tn-app-aparelho--tablet">
+      <div class="tn-app-tablet__telas">
+        {telas.map((t, i) => <AppTela tela={t} semAparelho class={i === 0 ? "is-active" : undefined} />)}
+      </div>
+    </div>
+  </div>
+  <ul class="tn-app-tablet__itens">
+    {itens.map((item, i) => (
+      <li class:list={["tn-app-tablet__item", i === 0 && "is-active"]}>
+        <AppTela tela={telas[i]} />
+        <button type="button" class="tn-app-tablet__botao" aria-pressed={i === 0 ? "true" : "false"}>{item.titulo.replace(/\.$/, "")}</button>
+        <p class="tn-app-garantia__texto">{item.texto}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="tn-app-credito">{CREDITO_MAPA}</p>
+</div>
+
+<script>
+  const bloco = document.querySelector("[data-app-tablet]");
+  if (bloco) {
+    const telas = [...bloco.querySelectorAll<HTMLImageElement>(".tn-app-tablet__telas > *")];
+    const itens = [...bloco.querySelectorAll(".tn-app-tablet__item")];
+    const botoes = [...bloco.querySelectorAll<HTMLButtonElement>(".tn-app-tablet__botao")];
+    const mostrar = (i: number) => {
+      telas.forEach((t, j) => { t.classList.toggle("is-active", i === j); t.ariaHidden = String(i !== j); });
+      itens.forEach((t, j) => t.classList.toggle("is-active", i === j));
+      botoes.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    };
+    botoes.forEach((b, i) => b.addEventListener("click", () => mostrar(i)));
+    mostrar(0);
+    // With a tablet in every card there is nothing to choose.
+    const estreita = window.matchMedia("(max-width: 900px)");
+    const ajustar = () => botoes.forEach((b) => { b.disabled = estreita.matches; });
+    estreita.addEventListener("change", ajustar);
+    ajustar();
+  }
+</script>
