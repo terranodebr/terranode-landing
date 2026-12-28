@@ -13,7 +13,7 @@ Fatos principais:
 - Catálogos: importação de dados vetoriais (Shapefile, GeoPackage, GeoJSON, FlatGeobuf, File Geodatabase, MapInfo, CSV com coordenadas e Planilha com coordenadas), raster (GeoTIFF, ERDAS Imagine e VRT) e tabulares (CSV, Excel, OpenDocument e Tabela de GeoPackage), com estilo aplicado uma vez e herdado por todos os projetos de campo.
 - 3 formatos de exportação: CSV, GeoJSON e SHP. Os dados pertencem à organização e podem ser exportados a qualquer momento.
 - Setores atendidos: energia, telecom, meio ambiente, exploração mineral, mineração, saneamento e obras, topografia e cadastro, agro e municípios.
-- Contato: contato@terranode.com.br. LinkedIn: https://www.linkedin.com/company/terranode-brasil/
+- Contato: contato@terranode.com.br. LinkedIn: https://www.linkedin.com/company/terranode-brasil/. YouTube: https://www.youtube.com/@terranodebrasil
 
 ## Perguntas frequentes
 
