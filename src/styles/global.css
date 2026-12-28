@@ -2494,7 +2494,7 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-cta-campo { position: relative; padding-top: clamp(32px, 4vw, 64px); }
 .tn-cta-campo__texto { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 24px; max-width: 640px; margin: 0 auto; padding: 0 var(--section-pad-x); text-align: center; }
 .tn-cta-campo__cena { --w: max(100%, 980px); position: relative; z-index: 1; margin-top: clamp(-380px, -22vw, -150px); overflow-x: clip; pointer-events: none; }
-.tn-cta-campo__quadro { position: relative; width: var(--w); margin-left: clamp(calc(100% - var(--w)), calc(50% - var(--w) * 0.526), 0px); aspect-ratio: 4000 / 2314; }
+.tn-cta-campo__quadro { position: relative; width: var(--w); margin-left: calc((100% - var(--w)) / 2); aspect-ratio: 4000 / 2314; }
 .tn-cta-campo__foto { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 42%); mask-image: linear-gradient(180deg, transparent 8%, #000 42%); }
 /* The sky fades into the section's light background (the mask above) and the bottom melts into the footer colour. */
 .tn-cta-campo__quadro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 80%, #0F1508 100%), radial-gradient(50% 40% at 50% 57.7%, rgba(255, 102, 41, 0.12), transparent 70%); }
@@ -2504,7 +2504,7 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 @media (max-width: 900px) {
   .tn-cta-campo__texto .tn-cta-aneis__fatos li + li::before { content: none; }
   .tn-cta-campo__cena { margin-top: -110px; }
-  .tn-cta-campo__chip1 { left: 52.6%; top: 87%; translate: -50% 0; animation: none; }
+  .tn-cta-campo__chip1 { left: 50%; top: 87%; translate: -50% 0; animation: none; }
   .tn-cta-campo__chip2 { display: none; }
 }
 
