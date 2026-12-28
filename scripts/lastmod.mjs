@@ -28,6 +28,8 @@ function sourcesFor(pathname) {
   if (p === "/sobre/") return ["src/pages/sobre.astro", "src/lib/time.ts", "src/lib/empresa.ts"];
   if (p === "/precos/") return ["src/pages/precos.astro", "src/lib/planos.ts", "src/lib/precos-calculo.ts", "src/lib/precos-pagina.ts", "src/lib/precos-perguntas.ts"];
   if (p === "/solucoes/") return ["src/pages/solucoes/index.astro", "src/content/solucoes"];
+  if (p === "/checklist-operacao/") return ["src/pages/checklist-operacao.astro", "src/lib/checklist.ts", "src/lib/checklist-app.ts"];
+  if (p === "/checklist-operacao/b/") return ["src/pages/checklist-operacao/b.astro", "src/lib/checklist.ts", "src/lib/checklist-app.ts"];
   if (p === "/blog/") return ["src/components/blog/Indice.astro", "src/content/blog"];
 
   const m = p.match(/^\/(solucoes|recursos|comparativos|blog)\/([^/]+)\/$/);
