@@ -3,6 +3,7 @@
 export const EMPRESA = {
   instagram: "https://www.instagram.com/terranodebr/",
   linkedin: "https://www.linkedin.com/company/terranode-brasil/",
+  youtube: "https://www.youtube.com/@terranodebrasil",
   email: "contato@terranode.com.br",
   endereco: {
     rua: "Rua Baraúna, 171",

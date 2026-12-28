@@ -39,7 +39,6 @@ export const LOJA = "https://play.google.com/store/apps/details?id=br.com.terran
 /** Where a link to the store sits, outside the body of a blog article. */
 export type PosicaoLoja =
   | "rodape_selo"
-  | "rodape_link"
   | "aplicativo_hero"
   | "aplicativo_fechamento"
   | "home_app"

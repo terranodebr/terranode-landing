@@ -77,7 +77,7 @@ a:hover { color: var(--tn-accent); }
 @keyframes dc-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes tn-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
 
-@media (max-width: 760px) { .tn-nav-links { display: none !important; } }
+@media (max-width: 960px) { .tn-nav-links { display: none !important; } }
 
 .tn-lift { transition: transform 0.35s cubic-bezier(.22, .61, .36, 1), box-shadow 0.35s cubic-bezier(.22, .61, .36, 1); }
 .tn-lift:hover { transform: translateY(-5px); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.22); }
@@ -130,8 +130,10 @@ a:hover { color: var(--tn-accent); }
 /* Icon + wordmark lockup: height drives the size, width follows the artwork. */
 .tn-header__logo { display: block; height: 30px; width: auto; }
 .tn-nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 32px; }
-/* Seven items: tighter between 761 and 1100px, so the header stays on one line. */
-@media (max-width: 1100px) { .tn-nav-links { column-gap: 20px; } }
+/* Seven items: tighter between 961 and 1160px, so the header stays on one line. Below
+   that the bar has no room for them and the menu button takes over. */
+@media (max-width: 1160px) { .tn-nav-links { column-gap: 20px; } }
+@media (max-width: 1023px) { .tn-header { column-gap: 16px; } .tn-nav-links { column-gap: 15px; } }
 .tn-nav-links a { font-family: var(--font-sans); font-weight: 500; font-size: 13.5px; color: var(--tn-on-dark-75); }
 
 /* Funcionalidades dropdown, after canopyseo.com's Tools menu: a translucent, blurred
@@ -173,16 +175,17 @@ a:hover { color: var(--tn-accent); }
 .tn-header__entrar { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: #fff; border: 1px solid var(--tn-on-dark-16); border-radius: 8px; padding: 9px 16px; transition: border-color 0.15s, background 0.15s; }
 .tn-header__entrar:hover { color: #fff; border-color: var(--tn-on-dark-55); background: var(--tn-on-dark-8); }
 /* Mid widths: the short trial label, so the bar holds one row for longer. */
-@media (max-width: 1100px) { .tn-header__cta-longo { display: none; } .tn-header__cta-curto { display: inline; } }
+@media (max-width: 1160px) { .tn-header__cta-longo { display: none; } .tn-header__cta-curto { display: inline; } }
 
-/* Phone menu (Header.astro): a button beside the CTA opens a panel under the header with
+/* Phone and tablet menu (Header.astro): a button beside the CTA opens a panel under the header with
    the same links. Desktop never shows either. */
 .tn-header__menu { display: none; width: 40px; height: 40px; flex-shrink: 0; align-items: center; justify-content: center; margin: 0; padding: 0; border: 1px solid var(--tn-on-dark-16); border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
 .tn-header__menu-linha { transition: transform 0.2s ease; transform-origin: 12px 12px; }
-.is-menu-aberto .tn-header__menu-linha--1 { transform: translateY(4px) rotate(45deg); }
-.is-menu-aberto .tn-header__menu-linha--2 { transform: translateY(-4px) rotate(-45deg); }
+/* Each line moves to the centre first, then turns there (transforms apply right to left). */
+.is-menu-aberto .tn-header__menu-linha--1 { transform: rotate(45deg) translateY(4px); }
+.is-menu-aberto .tn-header__menu-linha--2 { transform: rotate(-45deg) translateY(-4px); }
 .tn-menu-movel { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .tn-header { position: relative; flex-wrap: nowrap; }
   .tn-header__actions { gap: 8px; }
   .tn-header__cta { padding: 10px 14px; white-space: nowrap; }
@@ -191,8 +194,21 @@ a:hover { color: var(--tn-accent); }
   .tn-header__menu { display: inline-flex; }
   .tn-menu-movel { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 60; padding-top: 8px; visibility: hidden; pointer-events: none; transition: visibility 0s linear 130ms; }
   .is-menu-aberto .tn-menu-movel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
-  .tn-menu-movel__lista { --menu-borda: #2A3433; --menu-hover: #222C2B; max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; margin: 0 12px; padding: 8px; border-radius: 16px; border: 1px solid var(--menu-borda); background: color-mix(in srgb, var(--tn-dark) 96%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55); opacity: 0; transform: translateY(-6px); transition: opacity 130ms ease-in, transform 130ms ease-in; }
+  .tn-menu-movel__lista { --menu-borda: #2A3433; --menu-hover: #222C2B; max-height: calc(100dvh - 110px); box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; margin: 0 12px; padding: 8px; border-radius: 16px; border: 1px solid var(--menu-borda); background: color-mix(in srgb, var(--tn-dark) 96%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55); opacity: 0; transform: translateY(-6px); transition: opacity 130ms ease-in, transform 130ms ease-in; }
   .is-menu-aberto .tn-menu-movel__lista { opacity: 1; transform: none; transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .tn-menu-movel__rolagem { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+  .tn-menu-movel__rolagem > * { flex-shrink: 0; }
+  /* Scroll hint: the edge that hides more of the list fades out, and "Ver mais" floats
+     over the bottom one. Header.astro sets both classes from the scroll position. */
+  .tn-menu-movel__rolagem { --some-topo: 0px; --some-base: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--some-topo), #000 calc(100% - var(--some-base)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--some-topo), #000 calc(100% - var(--some-base)), transparent); }
+  .tem-mais-acima .tn-menu-movel__rolagem { --some-topo: 28px; }
+  .tem-mais-abaixo .tn-menu-movel__rolagem { --some-base: 88px; }
+  .tn-menu-movel__mais { position: relative; height: 0; flex-shrink: 0; opacity: 0; visibility: hidden; transition: opacity 160ms ease, visibility 0s linear 160ms; }
+  .is-menu-aberto .tem-mais-abaixo .tn-menu-movel__mais { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .tn-menu-movel__mais button { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin: 0; padding: 0 12px 0 16px; border: 1px solid var(--tn-on-dark-25); border-radius: 100px; background: var(--menu-hover); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6); font-family: var(--font-sans); font-weight: 600; font-size: 13px; white-space: nowrap; color: #fff; cursor: pointer; }
+  .tn-menu-movel__mais button::before { content: ""; position: absolute; inset: -6px; }
+  .tn-menu-movel__mais button:hover { border-color: var(--tn-on-dark-55); }
+  .tn-menu-movel__mais button > span { display: flex; }
   .tn-menu-movel__link { display: block; padding: 13px 12px; border-radius: 8px; font-family: var(--font-sans); font-weight: 500; font-size: 16px; color: #fff; }
   .tn-menu-movel__link:hover, .tn-menu-movel__link:active { background: var(--menu-hover); color: #fff; }
   .tn-menu-movel__grupo { display: flex; flex-direction: column; margin: 4px 0; padding: 8px 0; border-top: 1px solid var(--menu-borda); border-bottom: 1px solid var(--menu-borda); }
@@ -201,13 +217,17 @@ a:hover { color: var(--tn-accent); }
   .tn-menu-movel__recurso { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #fff; }
   a.tn-menu-movel__recurso:hover, a.tn-menu-movel__recurso:active { background: var(--menu-hover); color: #fff; }
   .tn-menu-movel__recurso--breve .tn-nav-menu__nome { color: var(--tn-on-dark-75); }
-  .tn-menu-movel__acoes { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--menu-borda); }
-  .tn-menu-movel__entrar, .tn-menu-movel__teste { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; text-align: center; }
+  .tn-menu-movel__acoes { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 -8px -8px; padding: 12px; border-top: 1px solid var(--menu-borda); }
+  .tn-menu-movel__entrar, .tn-menu-movel__teste { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; text-align: center; }
   .tn-menu-movel__entrar { color: #fff; border: 1px solid var(--menu-borda); }
   .tn-menu-movel__entrar:hover { color: #fff; background: var(--menu-hover); }
   .tn-menu-movel__teste, .tn-menu-movel__teste:hover { color: var(--tn-ink); background: #fff; }
   /* The home's floating header already sits inside the page gutter. */
   .tn-home .tn-menu-movel__lista { margin: 0; }
+}
+/* Tablets: the panel hangs from the button's side instead of filling the page width. */
+@media (min-width: 641px) and (max-width: 960px) {
+  .tn-menu-movel__lista, .tn-home .tn-menu-movel__lista { width: 380px; margin-left: auto; }
 }
 @media (max-width: 380px) {
   .tn-header__logo { height: 26px; }
@@ -215,7 +235,7 @@ a:hover { color: var(--tn-accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tn-menu-movel__lista, .is-menu-aberto .tn-menu-movel__lista, .tn-header__menu-linha { transition: none; }
-  .tn-menu-movel { transition: none; }
+  .tn-menu-movel, .tn-menu-movel__mais, .is-menu-aberto .tn-menu-movel__mais { transition: none; }
 }
 
 /* Hero */
@@ -469,7 +489,7 @@ a:hover { color: var(--tn-accent); }
 }
 
 /* Footer: brand and status on the left, link columns on the right, and a bottom bar
-   with the copyright in mono and the two calls to action. */
+   with the copyright, the legal links and the social profiles. */
 /* --rodape-topo is the colour of the section above (Footer's `topo` prop); the footer
    opens in it and fades to its own dark within the top padding, before any content. */
 .tn-footer { --rodape-topo: var(--tn-dark); --rodape-respiro: clamp(64px, 9vw, 112px); position: relative; isolation: isolate; overflow: hidden; padding: var(--rodape-respiro) var(--section-pad-x) 36px; view-timeline-name: --rodape; }
@@ -506,40 +526,76 @@ a:hover { color: var(--tn-accent); }
   to { background-position: 0 0; opacity: 0.4; }
 }
 .tn-footer__inner { gap: 0; }
-.tn-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 56px clamp(40px, 6vw, 96px); }
-.tn-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.tn-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(604px, 1.9fr); gap: 48px clamp(32px, 10vw - 64px, 96px); }
+/* Two groups: who we are (logo, line, address, e-mail) and what to press (trial, store). */
+.tn-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.tn-footer__sobre { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.tn-footer__sobre .tn-footer__brand-row { margin-bottom: 6px; }
+.tn-footer__botoes { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .tn-footer__brand-row { display: flex; }
 .tn-footer__logo { display: block; height: 32px; width: auto; }
 .tn-footer__brand-desc { margin: 0; max-width: 340px; font-family: var(--font-sans); font-weight: 500; font-size: 16px; line-height: 1.6; color: var(--tn-on-dark-65); text-wrap: pretty; }
-.tn-footer__status { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 14px 8px 11px; border-radius: 100px; border: 1px solid var(--tn-on-dark-12); background: var(--tn-on-dark-5); font-family: var(--font-sans); font-weight: 500; font-size: 13px; color: var(--tn-on-dark-80); transition: border-color 0.2s, background-color 0.2s; }
+.tn-footer__status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 11px; border-radius: 100px; border: 1px solid var(--tn-on-dark-12); background: var(--tn-on-dark-5); font-family: var(--font-sans); font-weight: 500; font-size: 13px; color: var(--tn-on-dark-80); transition: border-color 0.2s, background-color 0.2s; }
 .tn-footer__status:hover { color: #fff; border-color: var(--tn-on-dark-25); background: var(--tn-on-dark-8); }
 .tn-footer__status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tn-green); box-shadow: 0 0 0 4px rgba(46, 158, 91, 0.2); animation: tn-pulse 2.4s ease-in-out infinite; }
-.tn-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 40px 32px; }
+/* Four groups on one row, each as wide as its longest link. Only the competitor names,
+   the longest of all, may wrap when space is short. */
+.tn-footer__cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 40px 20px; }
 .tn-footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .tn-footer__col-title { margin-bottom: 8px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tn-on-dark-45); }
 .tn-footer__link { font-family: var(--font-sans); font-weight: 500; font-size: 14.5px; line-height: 1.35; color: var(--tn-on-dark-75); transition: color 0.15s; }
+.tn-footer__col-title, .tn-footer__col:not(.tn-footer__col--vs) .tn-footer__link { white-space: nowrap; }
 .tn-footer__link:hover { color: #fff; }
 .tn-footer__link--breve { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--tn-on-dark-45); }
 .tn-footer__link--breve:hover { color: var(--tn-on-dark-45); }
 .tn-footer__breve { white-space: nowrap; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tn-on-dark-45); border: 1px solid var(--tn-on-dark-14); border-radius: 100px; padding: 1px 6px; }
-.tn-footer__bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(56px, 8vw, 96px); padding-top: 28px; border-top: 1px solid var(--tn-on-dark-16); }
-.tn-footer__copyright { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--tn-on-dark-65); }
-.tn-footer__acoes { display: flex; align-items: center; gap: 28px; }
-.tn-footer__acao { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans); font-weight: 500; font-size: 14px; color: var(--tn-on-dark-75); transition: color 0.15s, gap 0.2s; }
-.tn-footer__acao:hover { color: #fff; }
-.tn-footer__acao--forte { font-weight: 600; color: #fff; }
-.tn-footer__acao--forte:hover { gap: 9px; color: var(--tn-accent); }
-@media (max-width: 900px) {
-  .tn-footer__top { grid-template-columns: 1fr; }
-}
+.tn-footer__bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 24px; margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--tn-on-dark-16); }
+/* Last row: copyright and legal links on one side, social profiles on the other. */
+.tn-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-65); }
+.tn-footer__copyright { margin: 0; }
+.tn-footer__legal a { color: var(--tn-on-dark-80); transition: color 0.15s; }
+.tn-footer__legal a::before { content: "·"; margin: 0 10px; color: var(--tn-on-dark-45); }
+.tn-footer__legal a:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tn-footer__status-dot { animation: none; } }
-/* Address and social profiles, under the status pill. */
+/* Address and e-mail. */
 .tn-footer__endereco { display: flex; align-items: center; gap: 8px; font-style: normal; font-family: var(--font-sans); font-weight: 500; font-size: 14px; color: var(--tn-on-dark-65); }
 .tn-footer__endereco > span { display: flex; color: var(--tn-on-dark-45); }
-.tn-footer__redes { display: flex; gap: 10px; margin-top: -8px; }
-.tn-footer__rede { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--tn-on-dark-12); background: var(--tn-on-dark-5); color: var(--tn-on-dark-75); transition: color 0.15s, border-color 0.2s, background-color 0.2s; }
-.tn-footer__rede:hover { color: #fff; border-color: var(--tn-on-dark-25); background: var(--tn-on-dark-8); }
+.tn-footer__email { margin-top: -6px; transition: color 0.15s; }
+.tn-footer__email:hover { color: #fff; }
+/* Social icons in the last row: bare, with a full-size target. The margin lines the
+   last icon up with the page edge. */
+.tn-footer__redes { display: flex; margin: -11px -11px -11px 0; }
+.tn-footer__rede { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--tn-on-dark-80); transition: color 0.15s; }
+.tn-footer__rede:hover { color: #fff; }
 .tn-footer__rede > span { display: flex; }
+/* Small laptops: slightly smaller type keeps the brand beside the four groups, and the
+   last row on one line. */
+@media (max-width: 1100px) {
+  .tn-footer__legal { font-size: 11px; letter-spacing: 0; }
+  .tn-footer__legal a::before { margin: 0 7px; }
+}
+@media (min-width: 936px) and (max-width: 1023px) {
+  .tn-footer__top { grid-template-columns: minmax(0, 1fr) auto; }
+  .tn-footer__cols { column-gap: 16px; }
+  .tn-footer__link { font-size: 13.5px; }
+  .tn-footer__col-title { letter-spacing: 0.08em; }
+  .tn-footer__col--vs { max-width: 132px; }
+  .tn-footer__brand-desc { font-size: 15px; }
+}
+/* Tablets: the brand becomes a band over the groups, and the copyright takes its own line. */
+@media (max-width: 935px) {
+  .tn-footer__top { grid-template-columns: 1fr; }
+  .tn-footer__brand { flex-direction: row; justify-content: space-between; flex-wrap: wrap; }
+  .tn-footer__bottom { flex-wrap: nowrap; }
+  .tn-footer__legal { font-size: 12px; gap: 8px 20px; }
+  .tn-footer__copyright { width: 100%; }
+  .tn-footer__legal a::before { content: none; }
+}
+@media (max-width: 639px) {
+  .tn-footer__cols { grid-template-columns: 1fr 1fr; }
+  .tn-footer__bottom { flex-direction: column; align-items: flex-start; }
+  .tn-footer__redes { margin: -8px 0 -8px -11px; }
+}
 
 /* Google Play badge (components/SeloLoja.astro). Google's art, at the height of a button.
    Its guidelines ask for clear space of a quarter of its height on every side. */
@@ -551,9 +607,9 @@ a:hover { color: var(--tn-accent); }
 .tn-rec-loja .tn-selo-loja { flex-shrink: 0; align-self: center; }
 .tn-rec-loja p { margin: 0; max-width: 24ch; font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--rec-muted); text-wrap: pretty; }
 .tn-rec-loja strong { font-weight: 600; color: var(--rec-text); }
-.tn-footer__loja { margin-top: -6px; }
+.tn-footer__loja.tn-selo-loja img { height: 40px; }
 /* The trademark line the badge requires, under the footer's bottom row. */
-.tn-footer__marcas { margin: 22px 0 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-55); }
+.tn-footer__marcas { margin: 18px 0 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-55); }
 
 /* Short hero variant — used by the 404 page, which has no panel below the fold. */
 .tn-hero--short { min-height: auto; padding-bottom: clamp(64px, 12vh, 140px); }
@@ -615,6 +671,8 @@ a:hover { color: var(--tn-accent); }
 
 .tn-sobre-contatos { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tn-sobre-contatos > li { display: flex; }
+/* An odd number of cards: the address takes the first row, so none is left alone at the end. */
+.tn-sobre-contatos > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .tn-sobre-contato { flex: 1; display: flex; align-items: center; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid var(--rec-line); background: var(--rec-card); font-style: normal; color: var(--rec-text); transition: border-color 0.2s; }
 a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 41, 0.5); }
 .tn-sobre-contato__icone { flex-shrink: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: rgba(255, 102, 41, 0.14); color: var(--tn-accent); }

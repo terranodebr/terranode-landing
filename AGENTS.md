@@ -53,7 +53,7 @@ O app Android está em `https://play.google.com/store/apps/details?id=br.com.ter
 
 O CTA principal do site é o cadastro, porque o app instalado não faz nada sem uma conta criada no painel. O link da loja entra onde o texto já fala do app ou do Android, e nunca no lugar de um botão de cadastro. Ele não entra no cabeçalho, no hero da home, nos cartões de fechamento do blog, no convite do meio do artigo nem nos CTAs das páginas de setor.
 
-Hoje o link aparece no rodapé (selo e coluna Produto), no hero e no fechamento de `/recursos/aplicativo/`, na seção do app e na FAQ da home, e na citação sobre o Android dos artigos do blog.
+Hoje o link aparece no rodapé (selo), no hero e no fechamento de `/recursos/aplicativo/`, na seção do app e na FAQ da home, e na citação sobre o Android dos artigos do blog.
 
 ### O selo
 
@@ -68,7 +68,7 @@ Use `linkLoja()`, de `src/lib/cta.ts`, com a posição do link. Ela acrescenta o
 | Onde | `utm_source` | `utm_campaign` | Outros |
 | --- | --- | --- | --- |
 | Corpo de um artigo do blog | `blog` | o slug do artigo | `utm_medium=artigo`, `utm_content=corpo` |
-| Resto do site | `site` | a posição: `rodape_selo`, `rodape_link`, `aplicativo_hero`, `aplicativo_fechamento`, `home_app` ou `home_faq` | |
+| Resto do site | `site` | a posição: `rodape_selo`, `aplicativo_hero`, `aplicativo_fechamento`, `home_app` ou `home_faq` | |
 
 No Markdown de um artigo, escreva o link da loja sem `referrer`. O build acrescenta os UTMs, como faz com o link do cadastro.
 
