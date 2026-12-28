@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="terranode-tres-comandos-2-title terranode-tres-comandos-2-desc" id="terranode-tres-comandos-2-root">
+  <title id="terranode-tres-comandos-2-title">Três comandos, três artigos</title>
+  <desc id="terranode-tres-comandos-2-desc">A série tem três artigos, cada um com um comando. Artigo 1, prepare: confere a chave e cria o formulário. Artigo 2, send: manda os postes e cria o projeto. Artigo 3, receive: recebe o webhook e grava as notas. Este artigo é o segundo; os anteriores já foram concluídos.</desc>
+  <defs>
+    <style>
+      #terranode-tres-comandos-2-root { --ink: #16201f;
+      --muted: #5b6663;
+      --soft: #8a928f;
+      --accent: #ff6629;
+      --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      --mono: 'Roboto Mono', 'SFMono-Regular', Consolas, monospace; }
+      #terranode-tres-comandos-2-root { color: var(--ink); font-family: var(--sans); }
+      #terranode-tres-comandos-2-root .eb { font: 600 10.5px var(--sans); letter-spacing: 0.09em; fill: var(--soft); }
+      #terranode-tres-comandos-2-root .eb-on { font: 600 10.5px var(--sans); letter-spacing: 0.09em; fill: #b05a10; }
+      #terranode-tres-comandos-2-root .eb-ok { font: 600 10.5px var(--sans); letter-spacing: 0.09em; fill: #1f7a44; }
+      #terranode-tres-comandos-2-root .title { font: 700 25px var(--sans); letter-spacing: -0.02em; fill: var(--ink); }
+      #terranode-tres-comandos-2-root .sub { font: 500 13px var(--sans); fill: var(--muted); }
+      #terranode-tres-comandos-2-root .num { font: 700 12px var(--sans); }
+      #terranode-tres-comandos-2-root .cmd { font: 500 21px var(--mono); fill: var(--ink); }
+      #terranode-tres-comandos-2-root .cmd-off { font: 500 21px var(--mono); fill: var(--muted); }
+      #terranode-tres-comandos-2-root .desc { font: 500 14px var(--sans); fill: var(--ink); }
+      #terranode-tres-comandos-2-root .desc-off { font: 500 14px var(--sans); fill: var(--muted); }
+      #terranode-tres-comandos-2-root .flow { font: 500 11.5px var(--mono); fill: var(--muted); }
+      #terranode-tres-comandos-2-root .badge { font: 700 9.5px var(--sans); letter-spacing: 0.08em; fill: #ffffff; }
+
+      #terranode-tres-comandos-2-root .pulse { transform-origin: 340px 124px; animation: terranode-tres-comandos-2-pulse 2.4s ease-out infinite; }
+      @keyframes terranode-tres-comandos-2-pulse {
+        0% { transform: scale(1); opacity: 0.55; }
+        70% { transform: scale(2.1); opacity: 0; }
+        100% { transform: scale(2.1); opacity: 0; }
+      }
+      #terranode-tres-comandos-2-root .trilha { stroke-dasharray: 5 5; animation: terranode-tres-comandos-2-trilha 1.6s linear infinite; }
+      @keyframes terranode-tres-comandos-2-trilha { to { stroke-dashoffset: -10; } }
+      @media (prefers-reduced-motion: reduce) {
+        #terranode-tres-comandos-2-root .pulse { animation: none; opacity: 0; }
+        #terranode-tres-comandos-2-root .trilha { animation: none; }
+      }
+    </style>
+    <marker id="terranode-tres-comandos-2-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#c7c5bf"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="340" fill="#fafaf9"/>
+
+  <text class="eb" x="32" y="40">SÉRIE: INTEGRAÇÃO POR API</text>
+  <text class="title" x="32" y="70">Três comandos, três artigos</text>
+  <text class="sub" x="32" y="92">Cada artigo acrescenta um comando ao repositório, em Python e em JavaScript.</text>
+
+  <!-- Trilha de progresso -->
+  <line x1="126" y1="124" x2="554" y2="124" stroke="#e2e0db" stroke-width="2"/>
+  <line x1="126" y1="124" x2="340" y2="124" stroke="#ff6629" stroke-width="2"/>
+  <line class="trilha" x1="354" y1="124" x2="540" y2="124" stroke="#ff6629" stroke-width="2"/>
+
+  <circle cx="126" cy="124" r="12" fill="#ff6629"/>
+  <path d="M121 124.5 L124.5 128 L131.5 120.5" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle class="pulse" cx="340" cy="124" r="12" fill="#ff6629"/>
+  <circle cx="340" cy="124" r="12" fill="#ff6629"/>
+  <text class="num" x="340" y="128.5" text-anchor="middle" fill="#ffffff">2</text>
+
+  <circle cx="554" cy="124" r="12" fill="#ffffff" stroke="#c7c5bf" stroke-width="1.5"/>
+  <text class="num" x="554" y="128.5" text-anchor="middle" fill="#8a928f">3</text>
+
+  <!-- Artigo 1: prepare (concluído) -->
+  <rect x="32" y="156" width="188" height="152" rx="10" fill="#ffffff" stroke="#e2e0db"/>
+  <text class="eb-ok" x="48" y="192">ARTIGO 1 · PRONTO</text>
+  <text class="cmd" x="48" y="220">prepare</text>
+  <text class="desc" x="48" y="246">Confere a chave e</text>
+  <text class="desc" x="48" y="264">cria o formulário</text>
+  <line x1="48" y1="278" x2="204" y2="278" stroke="#ecebe7"/>
+  <text class="flow" x="48" y="296">form.json → formulário</text>
+
+  <path d="M222 232 H242" fill="none" stroke="#c7c5bf" stroke-width="1.2" marker-end="url(#terranode-tres-comandos-2-arrow)"/>
+  <!-- Artigo 2: send (este) -->
+  <rect x="246" y="156" width="188" height="152" rx="10" fill="#fff7f3" stroke="#ff6629" stroke-width="1.5"/>
+  <rect x="282" y="146" width="116" height="20" rx="10" fill="#ff6629"/>
+  <text class="badge" x="340" y="159.5" text-anchor="middle">VOCÊ ESTÁ AQUI</text>
+  <text class="eb-on" x="262" y="192">ARTIGO 2</text>
+  <text class="cmd" x="262" y="220">send</text>
+  <text class="desc" x="262" y="246">Manda os postes e</text>
+  <text class="desc" x="262" y="264">cria o projeto</text>
+  <line x1="262" y1="278" x2="418" y2="278" stroke="#f1c7b7"/>
+  <text class="flow" x="262" y="296">poles.csv → projeto</text>
+
+  <path d="M436 232 H456" fill="none" stroke="#c7c5bf" stroke-width="1.2" marker-end="url(#terranode-tres-comandos-2-arrow)"/>
+  <!-- Artigo 3: receive -->
+  <rect x="460" y="156" width="188" height="152" rx="10" fill="#ffffff" stroke="#e2e0db"/>
+  <text class="eb" x="476" y="192">ARTIGO 3</text>
+  <text class="cmd-off" x="476" y="220">receive</text>
+  <text class="desc-off" x="476" y="246">Recebe o webhook e</text>
+  <text class="desc-off" x="476" y="264">grava as notas</text>
+  <line x1="476" y1="278" x2="632" y2="278" stroke="#ecebe7"/>
+  <text class="flow" x="476" y="296">webhook → notes.jsonl</text>
+
+</svg>
