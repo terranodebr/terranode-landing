@@ -469,7 +469,7 @@ a:hover { color: var(--tn-accent); }
 }
 
 /* Footer: brand and status on the left, link columns on the right, and a bottom bar
-   with the copyright in mono and the two calls to action. */
+   with the copyright, the legal links and the social profiles. */
 /* --rodape-topo is the colour of the section above (Footer's `topo` prop); the footer
    opens in it and fades to its own dark within the top padding, before any content. */
 .tn-footer { --rodape-topo: var(--tn-dark); --rodape-respiro: clamp(64px, 9vw, 112px); position: relative; isolation: isolate; overflow: hidden; padding: var(--rodape-respiro) var(--section-pad-x) 36px; view-timeline-name: --rodape; }
@@ -506,40 +506,76 @@ a:hover { color: var(--tn-accent); }
   to { background-position: 0 0; opacity: 0.4; }
 }
 .tn-footer__inner { gap: 0; }
-.tn-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 56px clamp(40px, 6vw, 96px); }
-.tn-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.tn-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(604px, 1.9fr); gap: 48px clamp(32px, 10vw - 64px, 96px); }
+/* Two groups: who we are (logo, line, address, e-mail) and what to press (trial, store). */
+.tn-footer__brand { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+.tn-footer__sobre { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.tn-footer__sobre .tn-footer__brand-row { margin-bottom: 6px; }
+.tn-footer__botoes { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .tn-footer__brand-row { display: flex; }
 .tn-footer__logo { display: block; height: 32px; width: auto; }
 .tn-footer__brand-desc { margin: 0; max-width: 340px; font-family: var(--font-sans); font-weight: 500; font-size: 16px; line-height: 1.6; color: var(--tn-on-dark-65); text-wrap: pretty; }
-.tn-footer__status { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; padding: 8px 14px 8px 11px; border-radius: 100px; border: 1px solid var(--tn-on-dark-12); background: var(--tn-on-dark-5); font-family: var(--font-sans); font-weight: 500; font-size: 13px; color: var(--tn-on-dark-80); transition: border-color 0.2s, background-color 0.2s; }
+.tn-footer__status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 11px; border-radius: 100px; border: 1px solid var(--tn-on-dark-12); background: var(--tn-on-dark-5); font-family: var(--font-sans); font-weight: 500; font-size: 13px; color: var(--tn-on-dark-80); transition: border-color 0.2s, background-color 0.2s; }
 .tn-footer__status:hover { color: #fff; border-color: var(--tn-on-dark-25); background: var(--tn-on-dark-8); }
 .tn-footer__status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tn-green); box-shadow: 0 0 0 4px rgba(46, 158, 91, 0.2); animation: tn-pulse 2.4s ease-in-out infinite; }
-.tn-footer__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 40px 32px; }
+/* Four groups on one row, each as wide as its longest link. Only the competitor names,
+   the longest of all, may wrap when space is short. */
+.tn-footer__cols { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 40px 20px; }
 .tn-footer__col { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .tn-footer__col-title { margin-bottom: 8px; font-family: var(--font-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tn-on-dark-45); }
 .tn-footer__link { font-family: var(--font-sans); font-weight: 500; font-size: 14.5px; line-height: 1.35; color: var(--tn-on-dark-75); transition: color 0.15s; }
+.tn-footer__col-title, .tn-footer__col:not(.tn-footer__col--vs) .tn-footer__link { white-space: nowrap; }
 .tn-footer__link:hover { color: #fff; }
 .tn-footer__link--breve { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--tn-on-dark-45); }
 .tn-footer__link--breve:hover { color: var(--tn-on-dark-45); }
 .tn-footer__breve { white-space: nowrap; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tn-on-dark-45); border: 1px solid var(--tn-on-dark-14); border-radius: 100px; padding: 1px 6px; }
-.tn-footer__bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin-top: clamp(56px, 8vw, 96px); padding-top: 28px; border-top: 1px solid var(--tn-on-dark-16); }
-.tn-footer__copyright { margin: 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--tn-on-dark-65); }
-.tn-footer__acoes { display: flex; align-items: center; gap: 28px; }
-.tn-footer__acao { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-sans); font-weight: 500; font-size: 14px; color: var(--tn-on-dark-75); transition: color 0.15s, gap 0.2s; }
-.tn-footer__acao:hover { color: #fff; }
-.tn-footer__acao--forte { font-weight: 600; color: #fff; }
-.tn-footer__acao--forte:hover { gap: 9px; color: var(--tn-accent); }
-@media (max-width: 900px) {
-  .tn-footer__top { grid-template-columns: 1fr; }
-}
+.tn-footer__bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px 24px; margin-top: clamp(48px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--tn-on-dark-16); }
+/* Last row: copyright and legal links on one side, social profiles on the other. */
+.tn-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-65); }
+.tn-footer__copyright { margin: 0; }
+.tn-footer__legal a { color: var(--tn-on-dark-80); transition: color 0.15s; }
+.tn-footer__legal a::before { content: "·"; margin: 0 10px; color: var(--tn-on-dark-45); }
+.tn-footer__legal a:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .tn-footer__status-dot { animation: none; } }
-/* Address and social profiles, under the status pill. */
+/* Address and e-mail. */
 .tn-footer__endereco { display: flex; align-items: center; gap: 8px; font-style: normal; font-family: var(--font-sans); font-weight: 500; font-size: 14px; color: var(--tn-on-dark-65); }
 .tn-footer__endereco > span { display: flex; color: var(--tn-on-dark-45); }
-.tn-footer__redes { display: flex; gap: 10px; margin-top: -8px; }
-.tn-footer__rede { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border-radius: 10px; border: 1px solid var(--tn-on-dark-12); background: var(--tn-on-dark-5); color: var(--tn-on-dark-75); transition: color 0.15s, border-color 0.2s, background-color 0.2s; }
-.tn-footer__rede:hover { color: #fff; border-color: var(--tn-on-dark-25); background: var(--tn-on-dark-8); }
+.tn-footer__email { margin-top: -6px; transition: color 0.15s; }
+.tn-footer__email:hover { color: #fff; }
+/* Social icons in the last row: bare, with a full-size target. The margin lines the
+   last icon up with the page edge. */
+.tn-footer__redes { display: flex; margin: -11px -11px -11px 0; }
+.tn-footer__rede { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--tn-on-dark-80); transition: color 0.15s; }
+.tn-footer__rede:hover { color: #fff; }
 .tn-footer__rede > span { display: flex; }
+/* Small laptops: slightly smaller type keeps the brand beside the four groups, and the
+   last row on one line. */
+@media (max-width: 1100px) {
+  .tn-footer__legal { font-size: 11px; letter-spacing: 0; }
+  .tn-footer__legal a::before { margin: 0 7px; }
+}
+@media (min-width: 936px) and (max-width: 1023px) {
+  .tn-footer__top { grid-template-columns: minmax(0, 1fr) auto; }
+  .tn-footer__cols { column-gap: 16px; }
+  .tn-footer__link { font-size: 13.5px; }
+  .tn-footer__col-title { letter-spacing: 0.08em; }
+  .tn-footer__col--vs { max-width: 132px; }
+  .tn-footer__brand-desc { font-size: 15px; }
+}
+/* Tablets: the brand becomes a band over the groups, and the copyright takes its own line. */
+@media (max-width: 935px) {
+  .tn-footer__top { grid-template-columns: 1fr; }
+  .tn-footer__brand { flex-direction: row; justify-content: space-between; flex-wrap: wrap; }
+  .tn-footer__bottom { flex-wrap: nowrap; }
+  .tn-footer__legal { font-size: 12px; gap: 8px 20px; }
+  .tn-footer__copyright { width: 100%; }
+  .tn-footer__legal a::before { content: none; }
+}
+@media (max-width: 639px) {
+  .tn-footer__cols { grid-template-columns: 1fr 1fr; }
+  .tn-footer__bottom { flex-direction: column; align-items: flex-start; }
+  .tn-footer__redes { margin: -8px 0 -8px -11px; }
+}
 
 /* Google Play badge (components/SeloLoja.astro). Google's art, at the height of a button.
    Its guidelines ask for clear space of a quarter of its height on every side. */
@@ -551,9 +587,9 @@ a:hover { color: var(--tn-accent); }
 .tn-rec-loja .tn-selo-loja { flex-shrink: 0; align-self: center; }
 .tn-rec-loja p { margin: 0; max-width: 24ch; font-weight: 500; font-size: 14px; line-height: 1.5; color: var(--rec-muted); text-wrap: pretty; }
 .tn-rec-loja strong { font-weight: 600; color: var(--rec-text); }
-.tn-footer__loja { margin-top: -6px; }
+.tn-footer__loja.tn-selo-loja img { height: 40px; }
 /* The trademark line the badge requires, under the footer's bottom row. */
-.tn-footer__marcas { margin: 22px 0 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-55); }
+.tn-footer__marcas { margin: 18px 0 0; font-family: var(--font-mono); font-size: 9.5px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-55); }
 
 /* Short hero variant — used by the 404 page, which has no panel below the fold. */
 .tn-hero--short { min-height: auto; padding-bottom: clamp(64px, 12vh, 140px); }

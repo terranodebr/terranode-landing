@@ -3,6 +3,8 @@
 export const EMPRESA = {
   instagram: "https://www.instagram.com/terranodebr/",
   linkedin: "https://www.linkedin.com/company/terranode-brasil/",
+  /** The channel's address. While empty, the footer leaves the button out of production. */
+  youtube: "",
   email: "contato@terranode.com.br",
   endereco: {
     rua: "Rua Baraúna, 171",
