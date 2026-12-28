@@ -2,7 +2,7 @@
 
 > TerraNode é uma plataforma brasileira de coleta de dados geoespaciais em campo. O aplicativo funciona 100% offline, se integra ao ArcGIS Online e ao ArcGIS Enterprise, criptografa os dados no aparelho e no servidor e guarda tudo no Brasil. Os formulários podem ser montados à mão ou gerados por IA a partir de uma descrição do levantamento.
 
-A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar, em https://app.terranode.com.br/cadastro.
+A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar, em https://app.terranode.com.br/cadastro. O aplicativo de campo para Android está no Google Play: https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR
 
 Fatos principais:
 
@@ -21,7 +21,7 @@ Fatos principais:
 - [Catálogos](https://terranode.com.br/recursos/catalogos/): Importe shapefiles, GeoPackages, imagens e planilhas, ou sincronize do ArcGIS. Estilize vetores e rasters uma vez e todo projeto de campo recebe o mesmo mapa.
 - [Formulários](https://terranode.com.br/recursos/formularios/): Monte formulários de campo com fotos, áudio, assinatura, escolhas, números, datas e geometria, ou gere os campos pelas colunas de uma camada do catálogo.
 - [Integrações](https://terranode.com.br/recursos/integracoes/): Conecte o ArcGIS Online ou Enterprise, abas do Google Sheets e formulários do Survey123. Os dados chegam ao campo com simbologia e sincronização agendada.
-- [Aplicativo](https://terranode.com.br/recursos/aplicativo/): App nativo para Android que coleta dados em campo sem internet: formulários, fotos, GPS e mapas do projeto, com sincronização automática quando o sinal volta.
+- [Aplicativo](https://terranode.com.br/recursos/aplicativo/): App nativo para Android, no celular e no tablet, que coleta dados em campo sem internet: formulários, fotos, GPS e mapas, com sincronização automática.
 - [Relatórios](https://terranode.com.br/recursos/relatorios/): Gere relatórios de campo com mapa, fotos, gráficos das respostas e produção da equipe. Saem em PDF e link web, na hora ou agendados por e-mail.
 - [Segurança e LGPD](https://terranode.com.br/recursos/seguranca/): Dados de campo criptografados no aparelho, na transmissão e no servidor, com servidores no Brasil e isolamento por organização no próprio banco de dados.
 - [CLI e IA](https://terranode.com.br/recursos/cli-ia/): Peça em português e deixe um agente de IA no terminal criar catálogos, enviar arquivos, convidar a equipe e gerar chaves de API pelo CLI tn do TerraNode.

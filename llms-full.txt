@@ -2,7 +2,7 @@
 
 > TerraNode é uma plataforma brasileira de coleta de dados geoespaciais em campo. O aplicativo funciona 100% offline, se integra ao ArcGIS Online e ao ArcGIS Enterprise, criptografa os dados no aparelho e no servidor e guarda tudo no Brasil. Os formulários podem ser montados à mão ou gerados por IA a partir de uma descrição do levantamento.
 
-A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar, em https://app.terranode.com.br/cadastro.
+A TerraNode é uma empresa de Florianópolis (SC). Produto e atendimento são em português, e o preço é em reais. Qualquer equipe pode criar a conta e usar o TerraNode por 21 dias com os recursos do plano Profissional, sem pagar, em https://app.terranode.com.br/cadastro. O aplicativo de campo para Android está no Google Play: https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR
 
 Fatos principais:
 
@@ -199,11 +199,11 @@ undefined
 
 ---
 
-## Colete no campo, mesmo sem sinal. O TerraNode sincroniza quando a conexão volta.
+## O app de campo que não depende de sinal.
 
 URL: https://terranode.com.br/recursos/aplicativo/
 
-Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto, colete o dia inteiro offline e envie os dados quando houver internet. iOS em breve.
+Para celular e tablet Android. Baixe o projeto, colete offline e envie quando houver internet. iOS em breve.
 
 ### O projeto inteiro no aparelho
 
@@ -211,7 +211,7 @@ Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto
 - **O mapa do projeto vai junto.** As camadas do projeto e o mapa base ficam no aparelho e abrem sem conexão. A visibilidade de cada camada pode ser alterada no próprio mapa.
 - **Download que não recomeça do zero.** O pacote baixa em segundo plano, pausa quando a conexão cai e continua de onde parou. Numa atualização, só são baixados os arquivos que mudaram.
 - **Consulta de área sem internet.** O campo de consulta mostra, no próprio aparelho, a área do projeto onde está o ponto coletado, como o talhão, o bairro ou o lote.
-- **Sempre sabe se está online.** Um indicador Online ou Offline fica no topo de todas as telas e os projetos já baixados continuam na lista sem conexão.
+- **Sempre sabe se está online.** O topo do app mostra Online ou Offline, e dentro do projeto um aviso Sem conexão aparece quando o sinal cai. Os projetos já baixados continuam na lista.
 
 ### Toque em Coletar e preencha
 
@@ -226,6 +226,13 @@ Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto
 - **Só aparece o que importa.** Perguntas condicionais aparecem ou somem conforme as respostas, e o que fica escondido não é enviado.
 
 Fotos e vídeos guardam a posição do GPS no momento da captura. Cada registro recebe um número por formulário, para a equipe se referir a ele.
+
+### Mapa e formulário lado a lado
+
+- **O mesmo app, em uma tela maior.** No tablet, o aplicativo se reorganiza para usar o espaço: menos troca de tela e mais contexto na hora de coletar.
+- **O mapa continua à vista.** O formulário abre em um painel à direita, e o mapa continua em uso enquanto você preenche.
+- **Os projetos em colunas.** Cada cartão mostra a descrição, o prazo e a versão do projeto, e as abas ficam em uma barra lateral.
+- **O que falta e o que já foi.** Pendentes e sincronizados aparecem lado a lado, com o total enviado no rodapé.
 
 ### O dia de trabalho, do início ao fim
 
@@ -242,7 +249,8 @@ Fotos e vídeos guardam a posição do GPS no momento da captura. Cada registro 
 - **Feito para sinal que vai e volta.** O envio foi pensado para conexão intermitente: o app aproveita cada janela de sinal para mandar o que falta, sem perder nem duplicar registros quando a conexão cai no meio do caminho.
 - **Conferido na chegada.** Cada registro leva uma soma de verificação, e o servidor confirma um por um. O que fica sem resposta é enviado de novo.
 - **Cada registro mostra o seu estado.** Enviada, Enviada · mídia pendente, Não enviada ou Recusada, com o motivo da recusa.
-- **Fotos e vídeos com Enviar dados.** As mídias, mais pesadas, ficam no aparelho até você tocar em Enviar dados no mapa do projeto, por exemplo no Wi-Fi do escritório. Os registros vão primeiro, depois os arquivos.
+- **Fotos e vídeos com Enviar dados.** As mídias, mais pesadas, ficam no aparelho até você tocar em Enviar dados, no mapa ou no cartão do projeto, por exemplo no Wi-Fi do escritório. Os registros vão primeiro, depois os arquivos.
+- **Escolha o que enviar.** A aba Sincronização reúne os pendentes de todos os projetos. Envie tudo de uma vez ou selecione só alguns registros.
 - **Upload que retoma.** Se a conexão cai, o envio continua de onde parou. Cada arquivo é conferido no servidor ao final.
 - **Aguardando conexão.** O envio segue em segundo plano, com o progresso na notificação, e espera a internet voltar se ela cair.
 
@@ -1667,7 +1675,7 @@ O resultado vai parar em uma pasta compartilhada, em um arquivo chamado `UCs_fin
 
 Esses dados já estão no catálogo do TerraNode. A equipe do TerraNode mantém cópias das fontes oficiais, e a atualização é automática. Você só escolhe a camada.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### O que já está lá
 
@@ -1739,7 +1747,7 @@ Nessa passagem, os dados costumam se espalhar. As respostas saem em uma planilha
 
 O TerraNode entrega o projeto em um arquivo só. Dentro dele há um GeoPackage com as coletas, os trajetos e o limite do projeto, e uma pasta com as mídias organizadas por coleta.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Antes de exportar, veja o que ainda está no campo
 
@@ -1813,7 +1821,7 @@ O custo aparece no escritório, onde alguém passa dias limpando os dados. O CPF
 
 Um bom formulário digital confere a resposta na hora, com o coletor ainda na frente do poste, e esconde as perguntas que não se aplicam. A seguir, montamos um assim no TerraNode.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Comece pelo que você já tem
 
@@ -1879,7 +1887,7 @@ Por causa dessa planilha, trocar de ferramenta assusta. Ninguém quer redigitar 
 
 No TerraNode não precisa. Você envia o XLSForm, e ele monta o formulário. Nem tudo tem equivalente, e a importação mostra o que ficou de fora para você ajustar.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Encontre a planilha
 
@@ -1953,7 +1961,7 @@ Em muitas equipes, essa conferência acontece fora do sistema. Alguém abre uma 
 
 No TerraNode, a conferência faz parte do projeto. Cada coleta espera uma decisão, um revisor aprova ou rejeita com um comentário, e a decisão fica guardada junto da coleta.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Antes da campanha, ligue a regra
 
@@ -2019,7 +2027,7 @@ Uma pasta de projeto raramente chega arrumada. A deste exemplo tem quatro Shapef
 
 A pasta entra no TerraNode como um único `.zip` e termina como sete fontes de dados no catálogo: quatro camadas do IBGE, duas abas da planilha e um raster. No caminho, ele abre o pacote, encontra as camadas, procura coordenadas nas planilhas e prepara cada fonte separadamente.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### O TerraNode abre a pasta inteira
 
@@ -2087,7 +2095,7 @@ Uma camada de usinas chega ao catálogo como uma coleção de pontos iguais. No 
 
 Vamos acompanhar essa camada até o celular. No catálogo, as usinas ganham cores por tipo, um marcador de barragem e rótulos com seus nomes. O estilo passa para os projetos que usam a camada e segue no pacote offline. Assim, a equipe encontra em campo o mesmo mapa que foi preparado no escritório.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### O desenho começa no catálogo
 
@@ -2179,11 +2187,11 @@ O app do TerraNode guarda no celular tudo o que a coleta precisa e envia os dado
 
 Este guia acompanha um dia de campo da véspera até a volta. As telas são do app real, com um projeto de exemplo chamado Supressão Floripa. O guia parte de um projeto já criado. Se você ainda precisa colocar as camadas da equipe nele, comece por [como levar um Shapefile para o campo](https://terranode.com.br/blog/como-levar-um-shapefile-para-o-campo/).
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### Na véspera, com internet
 
-Instale o app, entre com o mesmo e-mail e senha do painel web e, na aba **Projetos**, toque em **Baixar projeto**. O download continua em segundo plano, então você pode fechar o app. Se a conexão cair no meio, ele retoma depois só com os arquivos que faltam.
+[Instale o app](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR), entre com o mesmo e-mail e senha do painel web e, na aba **Projetos**, toque em **Baixar projeto**. O download continua em segundo plano, então você pode fechar o app. Se a conexão cair no meio, ele retoma depois só com os arquivos que faltam.
 
 O projeto está pronto para sair quando o cartão mostra **Sincronizado**. A partir daí, o mapa, as camadas e os formulários já estão no celular. Os outros estados do cartão estão na [documentação do app](https://docs.terranode.com.br/app/projetos/#estados-de-um-projeto-na-lista).
 
@@ -2278,7 +2286,7 @@ Copiar o arquivo para o celular não resolve. Um Shapefile são pelo menos três
 
 No TerraNode, você envia o Shapefile para um catálogo e escolhe a camada em um projeto. O TerraNode monta um pacote offline, e a equipe baixa esse pacote no app. Este guia segue esse caminho, do `.zip` no computador até o teste em modo avião, e termina com um uso a mais, o de deixar a camada preencher o formulário.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ### No computador, monte o .zip
 
