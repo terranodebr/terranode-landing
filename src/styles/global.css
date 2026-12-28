@@ -541,6 +541,16 @@ a:hover { color: var(--tn-accent); }
 .tn-footer__rede:hover { color: #fff; border-color: var(--tn-on-dark-25); background: var(--tn-on-dark-8); }
 .tn-footer__rede > span { display: flex; }
 
+/* Google Play badge (components/SeloLoja.astro). Google's art, at the height of a button.
+   Its guidelines ask for clear space of a quarter of its height on every side. */
+.tn-selo-loja { display: inline-flex; align-self: flex-start; border-radius: 8px; transition: opacity 0.2s; }
+.tn-selo-loja:hover { opacity: 0.82; }
+.tn-selo-loja img { display: block; height: 44px; width: auto; }
+.tn-rec-loja { display: flex; justify-content: center; margin-top: -6px; }
+.tn-footer__loja { margin-top: -6px; }
+/* The trademark line the badge requires, under the footer's bottom row. */
+.tn-footer__marcas { margin: 22px 0 0; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.02em; color: var(--tn-on-dark-55); }
+
 /* Short hero variant — used by the 404 page, which has no panel below the fold. */
 .tn-hero--short { min-height: auto; padding-bottom: clamp(64px, 12vh, 140px); }
 .tn-hero--short .tn-hero__main { padding-bottom: 0; }
@@ -1780,6 +1790,7 @@ a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 
 .tn-home-video__texto { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 620px; }
 .tn-home-video__texto .tn-rec-pilula { background: rgba(12, 19, 18, 0.55); backdrop-filter: blur(8px); }
 .tn-home-video__texto .tn-rec-lead { color: rgba(238, 243, 241, 0.78); }
+.tn-home-video__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .tn-home-video__meta { position: absolute; top: 18px; right: 18px; display: flex; gap: 8px; }
 
 /* Use cases: 3×2 cards */
@@ -1830,6 +1841,8 @@ a.tn-home-caso:hover { color: var(--rec-text); border-color: var(--rec-line-2); 
 .tn-home-pergunta__icone { flex-shrink: 0; display: flex; color: var(--rec-faint); transition: transform 0.3s, color 0.3s; }
 .tn-home-pergunta[open] .tn-home-pergunta__icone { transform: rotate(45deg); color: var(--tn-accent); }
 .tn-home-pergunta p { margin: 0; padding: 0 20px 20px; font-weight: 500; font-size: 14.5px; line-height: 1.65; color: var(--rec-muted); }
+.tn-home-pergunta p a { color: var(--rec-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rec-line-2); }
+.tn-home-pergunta p a:hover { text-decoration-color: currentColor; }
 
 
 @media (max-width: 900px) {

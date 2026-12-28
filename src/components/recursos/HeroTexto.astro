@@ -1,6 +1,7 @@
 ---
 // The words of a feature page's hero: badge, H1, lead and the two CTAs. Each hero lays
 // them out its own way (Recurso.astro centred, RelHeroTerreno.astro beside its scene).
+import SeloLoja from "../SeloLoja.astro";
 import { CADASTRO } from "../../lib/cta";
 import type { Recurso } from "../../lib/recursos";
 
@@ -24,3 +25,4 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
   <a href={ancora} class="tn-rec-btn" data-mp-cta="recurso_hero_secoes">Ver como funciona</a>
   <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_hero_teste_gratis">Começar teste grátis</a>
 </div>
+{d.loja && <div class="tn-rec-loja" data-anim="up"><SeloLoja posicao="aplicativo_hero" /></div>}

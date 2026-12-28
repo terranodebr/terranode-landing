@@ -19,7 +19,7 @@ O resultado vai parar em uma pasta compartilhada, em um arquivo chamado `UCs_fin
 
 Esses dados já estão no catálogo do TerraNode. A equipe do TerraNode mantém cópias das fontes oficiais, e a atualização é automática. Você só escolhe a camada.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## O que já está lá
 

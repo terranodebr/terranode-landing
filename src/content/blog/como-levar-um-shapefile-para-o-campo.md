@@ -21,7 +21,7 @@ Copiar o arquivo para o celular não resolve. Um Shapefile são pelo menos três
 
 No TerraNode, você envia o Shapefile para um catálogo e escolhe a camada em um projeto. O TerraNode monta um pacote offline, e a equipe baixa esse pacote no app. Este guia segue esse caminho, do `.zip` no computador até o teste em modo avião, e termina com um uso a mais, o de deixar a camada preencher o formulário.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## No computador, monte o .zip
 

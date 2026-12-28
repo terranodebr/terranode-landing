@@ -7,6 +7,7 @@ import "@fontsource/roboto-mono/400.css";
 import "@fontsource/roboto-mono/500.css";
 import "../styles/global.css";
 import { asset } from "../lib/asset";
+import { LOJA } from "../lib/cta";
 import { EMPRESA } from "../lib/empresa";
 import { FUNDADORES } from "../lib/time";
 import Footer from "../components/Footer.astro";
@@ -77,6 +78,7 @@ const software = {
   name: "TerraNode",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Android, Web",
+  installUrl: LOJA,
   inLanguage: "pt-BR",
   description:
     "Coleta de dados geoespaciais em campo, 100% offline e integrada ao ArcGIS Online e Enterprise. Arquivos criptografados no aparelho e no servidor, dados no Brasil e LGPD por arquitetura.",

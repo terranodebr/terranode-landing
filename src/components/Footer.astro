@@ -1,6 +1,7 @@
 ---
 import { asset } from "../lib/asset";
-import { CADASTRO, DIAS_DE_TESTE, ENTRAR } from "../lib/cta";
+import { CADASTRO, DIAS_DE_TESTE, ENTRAR, linkLoja } from "../lib/cta";
+import SeloLoja from "./SeloLoja.astro";
 import { getArtigos } from "../lib/blog";
 import { getComparativos } from "../lib/comparativos";
 import { getRecursos, getRecursosEmBreve } from "../lib/recursos";
@@ -49,6 +50,7 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
           <span class="tn-footer__status-dot" aria-hidden="true"></span>
           Cadastro aberto · {DIAS_DE_TESTE} dias grátis
         </a>
+        <SeloLoja posicao="rodape_selo" class="tn-footer__loja" />
         <address class="tn-footer__endereco"><span set:html={pino} />{enderecoEmLinha}</address>
         <div class="tn-footer__redes">
           <a href={EMPRESA.instagram} target="_blank" rel="noopener me" class="tn-footer__rede" aria-label="TerraNode no Instagram" data-mp-cta="footer_instagram"><span set:html={instagram} /></a>
@@ -64,6 +66,7 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
           <a href={asset("/precos/")} class="tn-footer__link">Preços</a>
           <a href={CADASTRO} data-mp-cta="footer_teste_gratis" class="tn-footer__link">Teste grátis</a>
           <a href={ENTRAR} data-mp-cta="footer_entrar" class="tn-footer__link">Entrar no app</a>
+          <a href={linkLoja("rodape_link")} target="_blank" rel="noopener" data-mp-cta="loja_rodape_link" class="tn-footer__link">App para Android</a>
         </div>
         {recursos.length > 0 && (
           <div class="tn-footer__col">
@@ -115,5 +118,6 @@ const linkedin = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentC
         </a>
       </div>
     </div>
+    <p class="tn-footer__marcas">Google Play e o logotipo do Google Play são marcas registradas da Google LLC.</p>
   </div>
 </footer>

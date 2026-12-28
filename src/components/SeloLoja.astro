@@ -1,0 +1,19 @@
+---
+// The official "Disponível no Google Play" badge, linked to the app's page on the store.
+// Google's art, used as supplied: do not recolour, crop or redraw it. The clear space
+// around it comes from the CSS. The trademark line it requires is in the footer.
+import { Image } from "astro:assets";
+import selo from "../assets/selo-google-play.png";
+import { linkLoja, type PosicaoLoja } from "../lib/cta";
+
+interface Props {
+  /** Where the badge sits. Goes into the store link's campaign and the Mixpanel CTA id. */
+  posicao: PosicaoLoja;
+  class?: string;
+}
+
+const { posicao, class: classe } = Astro.props;
+---
+<a href={linkLoja(posicao)} target="_blank" rel="noopener" class:list={["tn-selo-loja", classe]} data-mp-cta={`loja_${posicao}`}>
+  <Image src={selo} alt="Disponível no Google Play" width={323} height={96} />
+</a>

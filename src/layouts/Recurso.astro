@@ -7,6 +7,7 @@ import Base from "./Base.astro";
 import Header from "../components/Header.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
 import HeroTexto from "../components/recursos/HeroTexto.astro";
+import SeloLoja from "../components/SeloLoja.astro";
 import { asset } from "../lib/asset";
 import type { Recurso } from "../lib/recursos";
 import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
@@ -92,6 +93,7 @@ const enquadramento = janela && [
             <a href={CADASTRO} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="recurso_fechamento_teste_gratis">Começar teste grátis</a>
             <a href={CONTATO} class="tn-rec-btn" data-mp-cta="recurso_fechamento_contato">Falar com o time</a>
           </div>
+          {d.loja && <SeloLoja posicao="aplicativo_fechamento" />}
         </div>
         <ol class="tn-rec-passos" data-anim-group="left">
           {d.fechamento.pontos.map((p, i) => (

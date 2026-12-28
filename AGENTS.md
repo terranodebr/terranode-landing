@@ -10,7 +10,7 @@ Os artigos ficam em `src/content/blog/`, um arquivo Markdown por artigo. O layou
 
 Nenhum artigo é publicado sem um CTA para o teste grátis. O layout garante um, o cartão "Começar teste grátis" no fim de cada artigo. Não remova esse cartão.
 
-O corpo pode ter outros CTAs, onde fizerem sentido para o texto. O link é o cadastro do app, `https://app.terranode.com.br/cadastro` (`CADASTRO`, em `src/lib/cta.ts`). A citação sobre o Android que alguns artigos trazem depois da introdução é um exemplo, e não é obrigatória.
+O corpo pode ter outros CTAs, onde fizerem sentido para o texto. O link é o cadastro do app, `https://app.terranode.com.br/cadastro` (`CADASTRO`, em `src/lib/cta.ts`). A citação sobre o Android que alguns artigos trazem depois da introdução é um exemplo, e não é obrigatória. Nela, "app do TerraNode" leva ao Google Play: veja "Link para o app no Google Play", abaixo.
 
 ### O convite no meio do artigo
 
@@ -44,6 +44,35 @@ https://app.terranode.com.br/cadastro?utm_source=blog&utm_medium=artigo&utm_camp
 ```
 
 Ao criar um CTA novo em uma página do blog, use `linkCadastro()` com uma posição nova em `PosicaoCta`, e acrescente a posição à tabela acima. Não escreva UTMs à mão.
+
+## Link para o app no Google Play
+
+O app Android está em `https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR` (`LOJA`, em `src/lib/cta.ts`).
+
+### O link da loja é secundário
+
+O CTA principal do site é o cadastro, porque o app instalado não faz nada sem uma conta criada no painel. O link da loja entra onde o texto já fala do app ou do Android, e nunca no lugar de um botão de cadastro. Ele não entra no cabeçalho, no hero da home, nos cartões de fechamento do blog, no convite do meio do artigo nem nos CTAs das páginas de setor.
+
+Hoje o link aparece no rodapé (selo e coluna Produto), no hero e no fechamento de `/recursos/aplicativo/`, na seção do app e na FAQ da home, e na citação sobre o Android dos artigos do blog.
+
+### O selo
+
+O selo "Disponível no Google Play" é a arte oficial do Google (`src/assets/selo-google-play.png`), usada pelo componente `src/components/SeloLoja.astro`. Não recorte, não troque as cores e não redesenhe o selo. A frase sobre a marca, no fim do rodapé, é exigência do Google e fica enquanto o selo existir.
+
+Uma página de recurso mostra o selo no hero e no fechamento com `loja: true` no frontmatter.
+
+### Todo link da loja leva a origem
+
+Use `linkLoja()`, de `src/lib/cta.ts`, com a posição do link. Ela acrescenta os UTMs dentro do parâmetro `referrer`, que é de onde o Google Play lê a origem da instalação. Não escreva `referrer` à mão.
+
+| Onde | `utm_source` | `utm_campaign` | Outros |
+| --- | --- | --- | --- |
+| Corpo de um artigo do blog | `blog` | o slug do artigo | `utm_medium=artigo`, `utm_content=corpo` |
+| Resto do site | `site` | a posição: `rodape_selo`, `rodape_link`, `aplicativo_hero`, `aplicativo_fechamento`, `home_app` ou `home_faq` | |
+
+No Markdown de um artigo, escreva o link da loja sem `referrer`. O build acrescenta os UTMs, como faz com o link do cadastro.
+
+Ao criar um link novo fora do blog, acrescente a posição a `PosicaoLoja` e à tabela acima, e use `data-mp-cta="loja_<posição>"` para o Mixpanel.
 
 ## Título e meta description
 
