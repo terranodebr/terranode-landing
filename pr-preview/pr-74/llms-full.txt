@@ -199,11 +199,11 @@ undefined
 
 ---
 
-## Colete no campo, mesmo sem sinal. O TerraNode sincroniza quando a conexão volta.
+## O app de campo que não depende de sinal.
 
 URL: https://terranode.com.br/pr-preview/pr-74/recursos/aplicativo/
 
-Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto, colete o dia inteiro offline e envie os dados quando houver internet. iOS em breve.
+Para celular e tablet Android. Baixe o projeto, colete offline e envie quando houver internet. iOS em breve.
 
 ### O projeto inteiro no aparelho
 
@@ -211,7 +211,7 @@ Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto
 - **O mapa do projeto vai junto.** As camadas do projeto e o mapa base ficam no aparelho e abrem sem conexão. A visibilidade de cada camada pode ser alterada no próprio mapa.
 - **Download que não recomeça do zero.** O pacote baixa em segundo plano, pausa quando a conexão cai e continua de onde parou. Numa atualização, só são baixados os arquivos que mudaram.
 - **Consulta de área sem internet.** O campo de consulta mostra, no próprio aparelho, a área do projeto onde está o ponto coletado, como o talhão, o bairro ou o lote.
-- **Sempre sabe se está online.** Um indicador Online ou Offline fica no topo de todas as telas e os projetos já baixados continuam na lista sem conexão.
+- **Sempre sabe se está online.** O topo do app mostra Online ou Offline, e dentro do projeto um aviso Sem conexão aparece quando o sinal cai. Os projetos já baixados continuam na lista.
 
 ### Toque em Coletar e preencha
 
@@ -226,6 +226,13 @@ Um aplicativo nativo para Android, feito para a equipe de campo: baixe o projeto
 - **Só aparece o que importa.** Perguntas condicionais aparecem ou somem conforme as respostas, e o que fica escondido não é enviado.
 
 Fotos e vídeos guardam a posição do GPS no momento da captura. Cada registro recebe um número por formulário, para a equipe se referir a ele.
+
+### Mapa e formulário lado a lado
+
+- **O mesmo app, em uma tela maior.** No tablet, o aplicativo se reorganiza para usar o espaço: menos troca de tela e mais contexto na hora de coletar.
+- **O mapa continua à vista.** O formulário abre em um painel à direita, e o mapa continua em uso enquanto você preenche.
+- **Os projetos em colunas.** Cada cartão mostra a descrição, o prazo e a versão do projeto, e as abas ficam em uma barra lateral.
+- **O que falta e o que já foi.** Pendentes e sincronizados aparecem lado a lado, com o total enviado no rodapé.
 
 ### O dia de trabalho, do início ao fim
 
@@ -242,7 +249,8 @@ Fotos e vídeos guardam a posição do GPS no momento da captura. Cada registro 
 - **Feito para sinal que vai e volta.** O envio foi pensado para conexão intermitente: o app aproveita cada janela de sinal para mandar o que falta, sem perder nem duplicar registros quando a conexão cai no meio do caminho.
 - **Conferido na chegada.** Cada registro leva uma soma de verificação, e o servidor confirma um por um. O que fica sem resposta é enviado de novo.
 - **Cada registro mostra o seu estado.** Enviada, Enviada · mídia pendente, Não enviada ou Recusada, com o motivo da recusa.
-- **Fotos e vídeos com Enviar dados.** As mídias, mais pesadas, ficam no aparelho até você tocar em Enviar dados no mapa do projeto, por exemplo no Wi-Fi do escritório. Os registros vão primeiro, depois os arquivos.
+- **Fotos e vídeos com Enviar dados.** As mídias, mais pesadas, ficam no aparelho até você tocar em Enviar dados, no mapa ou no cartão do projeto, por exemplo no Wi-Fi do escritório. Os registros vão primeiro, depois os arquivos.
+- **Escolha o que enviar.** A aba Sincronização reúne os pendentes de todos os projetos. Envie tudo de uma vez ou selecione só alguns registros.
 - **Upload que retoma.** Se a conexão cai, o envio continua de onde parou. Cada arquivo é conferido no servidor ao final.
 - **Aguardando conexão.** O envio segue em segundo plano, com o progresso na notificação, e espera a internet voltar se ela cair.
 
