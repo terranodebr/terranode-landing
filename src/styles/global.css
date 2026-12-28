@@ -77,7 +77,7 @@ a:hover { color: var(--tn-accent); }
 @keyframes dc-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes tn-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.82); } }
 
-@media (max-width: 760px) { .tn-nav-links { display: none !important; } }
+@media (max-width: 960px) { .tn-nav-links { display: none !important; } }
 
 .tn-lift { transition: transform 0.35s cubic-bezier(.22, .61, .36, 1), box-shadow 0.35s cubic-bezier(.22, .61, .36, 1); }
 .tn-lift:hover { transform: translateY(-5px); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.22); }
@@ -130,8 +130,10 @@ a:hover { color: var(--tn-accent); }
 /* Icon + wordmark lockup: height drives the size, width follows the artwork. */
 .tn-header__logo { display: block; height: 30px; width: auto; }
 .tn-nav-links { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 32px; }
-/* Seven items: tighter between 761 and 1100px, so the header stays on one line. */
-@media (max-width: 1100px) { .tn-nav-links { column-gap: 20px; } }
+/* Seven items: tighter between 961 and 1160px, so the header stays on one line. Below
+   that the bar has no room for them and the menu button takes over. */
+@media (max-width: 1160px) { .tn-nav-links { column-gap: 20px; } }
+@media (max-width: 1023px) { .tn-header { column-gap: 16px; } .tn-nav-links { column-gap: 15px; } }
 .tn-nav-links a { font-family: var(--font-sans); font-weight: 500; font-size: 13.5px; color: var(--tn-on-dark-75); }
 
 /* Funcionalidades dropdown, after canopyseo.com's Tools menu: a translucent, blurred
@@ -173,16 +175,17 @@ a:hover { color: var(--tn-accent); }
 .tn-header__entrar { font-family: var(--font-sans); font-weight: 600; font-size: 13px; color: #fff; border: 1px solid var(--tn-on-dark-16); border-radius: 8px; padding: 9px 16px; transition: border-color 0.15s, background 0.15s; }
 .tn-header__entrar:hover { color: #fff; border-color: var(--tn-on-dark-55); background: var(--tn-on-dark-8); }
 /* Mid widths: the short trial label, so the bar holds one row for longer. */
-@media (max-width: 1100px) { .tn-header__cta-longo { display: none; } .tn-header__cta-curto { display: inline; } }
+@media (max-width: 1160px) { .tn-header__cta-longo { display: none; } .tn-header__cta-curto { display: inline; } }
 
-/* Phone menu (Header.astro): a button beside the CTA opens a panel under the header with
+/* Phone and tablet menu (Header.astro): a button beside the CTA opens a panel under the header with
    the same links. Desktop never shows either. */
 .tn-header__menu { display: none; width: 40px; height: 40px; flex-shrink: 0; align-items: center; justify-content: center; margin: 0; padding: 0; border: 1px solid var(--tn-on-dark-16); border-radius: 8px; background: transparent; color: #fff; cursor: pointer; }
 .tn-header__menu-linha { transition: transform 0.2s ease; transform-origin: 12px 12px; }
-.is-menu-aberto .tn-header__menu-linha--1 { transform: translateY(4px) rotate(45deg); }
-.is-menu-aberto .tn-header__menu-linha--2 { transform: translateY(-4px) rotate(-45deg); }
+/* Each line moves to the centre first, then turns there (transforms apply right to left). */
+.is-menu-aberto .tn-header__menu-linha--1 { transform: rotate(45deg) translateY(4px); }
+.is-menu-aberto .tn-header__menu-linha--2 { transform: rotate(-45deg) translateY(-4px); }
 .tn-menu-movel { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .tn-header { position: relative; flex-wrap: nowrap; }
   .tn-header__actions { gap: 8px; }
   .tn-header__cta { padding: 10px 14px; white-space: nowrap; }
@@ -191,8 +194,21 @@ a:hover { color: var(--tn-accent); }
   .tn-header__menu { display: inline-flex; }
   .tn-menu-movel { display: block; position: absolute; left: 0; right: 0; top: 100%; z-index: 60; padding-top: 8px; visibility: hidden; pointer-events: none; transition: visibility 0s linear 130ms; }
   .is-menu-aberto .tn-menu-movel { visibility: visible; pointer-events: auto; transition-delay: 0s; }
-  .tn-menu-movel__lista { --menu-borda: #2A3433; --menu-hover: #222C2B; max-height: calc(100dvh - 110px); overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; margin: 0 12px; padding: 8px; border-radius: 16px; border: 1px solid var(--menu-borda); background: color-mix(in srgb, var(--tn-dark) 96%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55); opacity: 0; transform: translateY(-6px); transition: opacity 130ms ease-in, transform 130ms ease-in; }
+  .tn-menu-movel__lista { --menu-borda: #2A3433; --menu-hover: #222C2B; max-height: calc(100dvh - 110px); box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; margin: 0 12px; padding: 8px; border-radius: 16px; border: 1px solid var(--menu-borda); background: color-mix(in srgb, var(--tn-dark) 96%, transparent); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.55); opacity: 0; transform: translateY(-6px); transition: opacity 130ms ease-in, transform 130ms ease-in; }
   .is-menu-aberto .tn-menu-movel__lista { opacity: 1; transform: none; transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .tn-menu-movel__rolagem { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
+  .tn-menu-movel__rolagem > * { flex-shrink: 0; }
+  /* Scroll hint: the edge that hides more of the list fades out, and "Ver mais" floats
+     over the bottom one. Header.astro sets both classes from the scroll position. */
+  .tn-menu-movel__rolagem { --some-topo: 0px; --some-base: 0px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--some-topo), #000 calc(100% - var(--some-base)), transparent); mask-image: linear-gradient(to bottom, transparent, #000 var(--some-topo), #000 calc(100% - var(--some-base)), transparent); }
+  .tem-mais-acima .tn-menu-movel__rolagem { --some-topo: 28px; }
+  .tem-mais-abaixo .tn-menu-movel__rolagem { --some-base: 88px; }
+  .tn-menu-movel__mais { position: relative; height: 0; flex-shrink: 0; opacity: 0; visibility: hidden; transition: opacity 160ms ease, visibility 0s linear 160ms; }
+  .is-menu-aberto .tem-mais-abaixo .tn-menu-movel__mais { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .tn-menu-movel__mais button { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; min-height: 34px; margin: 0; padding: 0 12px 0 16px; border: 1px solid var(--tn-on-dark-25); border-radius: 100px; background: var(--menu-hover); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6); font-family: var(--font-sans); font-weight: 600; font-size: 13px; white-space: nowrap; color: #fff; cursor: pointer; }
+  .tn-menu-movel__mais button::before { content: ""; position: absolute; inset: -6px; }
+  .tn-menu-movel__mais button:hover { border-color: var(--tn-on-dark-55); }
+  .tn-menu-movel__mais button > span { display: flex; }
   .tn-menu-movel__link { display: block; padding: 13px 12px; border-radius: 8px; font-family: var(--font-sans); font-weight: 500; font-size: 16px; color: #fff; }
   .tn-menu-movel__link:hover, .tn-menu-movel__link:active { background: var(--menu-hover); color: #fff; }
   .tn-menu-movel__grupo { display: flex; flex-direction: column; margin: 4px 0; padding: 8px 0; border-top: 1px solid var(--menu-borda); border-bottom: 1px solid var(--menu-borda); }
@@ -201,13 +217,17 @@ a:hover { color: var(--tn-accent); }
   .tn-menu-movel__recurso { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #fff; }
   a.tn-menu-movel__recurso:hover, a.tn-menu-movel__recurso:active { background: var(--menu-hover); color: #fff; }
   .tn-menu-movel__recurso--breve .tn-nav-menu__nome { color: var(--tn-on-dark-75); }
-  .tn-menu-movel__acoes { display: grid; grid-template-columns: minmax(96px, auto) 1fr; gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--menu-borda); }
-  .tn-menu-movel__entrar, .tn-menu-movel__teste { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; text-align: center; }
+  .tn-menu-movel__acoes { flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 -8px -8px; padding: 12px; border-top: 1px solid var(--menu-borda); }
+  .tn-menu-movel__entrar, .tn-menu-movel__teste { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 10px; font-family: var(--font-sans); font-weight: 600; font-size: 15px; text-align: center; }
   .tn-menu-movel__entrar { color: #fff; border: 1px solid var(--menu-borda); }
   .tn-menu-movel__entrar:hover { color: #fff; background: var(--menu-hover); }
   .tn-menu-movel__teste, .tn-menu-movel__teste:hover { color: var(--tn-ink); background: #fff; }
   /* The home's floating header already sits inside the page gutter. */
   .tn-home .tn-menu-movel__lista { margin: 0; }
+}
+/* Tablets: the panel hangs from the button's side instead of filling the page width. */
+@media (min-width: 641px) and (max-width: 960px) {
+  .tn-menu-movel__lista, .tn-home .tn-menu-movel__lista { width: 380px; margin-left: auto; }
 }
 @media (max-width: 380px) {
   .tn-header__logo { height: 26px; }
@@ -215,7 +235,7 @@ a:hover { color: var(--tn-accent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tn-menu-movel__lista, .is-menu-aberto .tn-menu-movel__lista, .tn-header__menu-linha { transition: none; }
-  .tn-menu-movel { transition: none; }
+  .tn-menu-movel, .tn-menu-movel__mais, .is-menu-aberto .tn-menu-movel__mais { transition: none; }
 }
 
 /* Hero */
@@ -651,6 +671,8 @@ a:hover { color: var(--tn-accent); }
 
 .tn-sobre-contatos { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .tn-sobre-contatos > li { display: flex; }
+/* An odd number of cards: the address takes the first row, so none is left alone at the end. */
+.tn-sobre-contatos > li:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 .tn-sobre-contato { flex: 1; display: flex; align-items: center; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid var(--rec-line); background: var(--rec-card); font-style: normal; color: var(--rec-text); transition: border-color 0.2s; }
 a.tn-sobre-contato:hover { color: var(--rec-text); border-color: rgba(255, 102, 41, 0.5); }
 .tn-sobre-contato__icone { flex-shrink: 0; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 11px; background: rgba(255, 102, 41, 0.14); color: var(--tn-accent); }

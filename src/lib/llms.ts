@@ -81,7 +81,7 @@ Fatos principais:
 - ArcGIS Online e Enterprise: conexão por OAuth ou chave de API; camadas, tabelas e Image Services chegam ao catálogo com a simbologia. O TerraNode só lê do portal e não altera nada no ArcGIS.
 - Catálogos: importação de ${formatos}, com estilo aplicado uma vez e herdado por todos os projetos de campo.
 - ${exportacao.valor} ${exportacao.texto}. Os dados pertencem à organização e podem ser exportados a qualquer momento.${setores.length ? `\n- Setores atendidos: ${lista(setores)}.` : ""}
-- Contato: ${EMPRESA.email}. LinkedIn: ${EMPRESA.linkedin}`;
+- Contato: ${EMPRESA.email}. LinkedIn: ${EMPRESA.linkedin}. YouTube: ${EMPRESA.youtube}`;
 }
 
 /** /llms.txt: the summary and an annotated map of the site. */

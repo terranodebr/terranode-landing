@@ -110,10 +110,7 @@ const youtube = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" str
       <div class="tn-footer__redes">
         <a href={EMPRESA.instagram} target="_blank" rel="noopener me" class="tn-footer__rede" aria-label="TerraNode no Instagram" data-mp-cta="footer_instagram"><span set:html={instagram} /></a>
         <a href={EMPRESA.linkedin} target="_blank" rel="noopener me" class="tn-footer__rede" aria-label="TerraNode no LinkedIn" data-mp-cta="footer_linkedin"><span set:html={linkedin} /></a>
-        {/* Without the address yet, the button shows in dev only, with no link. */}
-        {(EMPRESA.youtube || import.meta.env.DEV) && (
-          <a href={EMPRESA.youtube || undefined} target="_blank" rel="noopener me" class="tn-footer__rede" aria-label="TerraNode no YouTube" data-mp-cta="footer_youtube"><span set:html={youtube} /></a>
-        )}
+        <a href={EMPRESA.youtube} target="_blank" rel="noopener me" class="tn-footer__rede" aria-label="TerraNode no YouTube" data-mp-cta="footer_youtube"><span set:html={youtube} /></a>
       </div>
     </div>
     <p class="tn-footer__marcas">Google Play e o logotipo do Google Play são marcas registradas da Google LLC.</p>

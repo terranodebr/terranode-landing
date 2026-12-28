@@ -125,49 +125,56 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
       <button type="button" class="tn-header__menu" aria-expanded="false" aria-controls="tn-menu-movel" aria-label="Abrir menu" data-header-menu set:html={menu} />
     </div>
 
-    <!-- Phones: the nav above is hidden under 760px, so the menu button opens this panel
+    <!-- Phones and tablets: the nav above is hidden up to 960px, so the menu button opens this panel
          with the same links, the feature and sector pages listed in their own groups. -->
     <nav class="tn-menu-movel" id="tn-menu-movel" aria-label="Principal" data-header-painel>
       <div class="tn-menu-movel__lista">
-        <a href={links[0].href} class="tn-menu-movel__link">{links[0].rotulo}</a>
-        {(recursos.length > 0 || emBreve.length > 0) && (
-          <div class="tn-menu-movel__grupo">
-            <span class="tn-menu-movel__rotulo">Funcionalidades</span>
-            {recursos.map((r) => (
-              <a href={asset(`/recursos/${r.id}/`)} class="tn-menu-movel__recurso" data-mp-cta="header_movel_funcionalidade">
-                <span class="tn-nav-menu__icone" set:html={icones[iconePorPagina[r.id]] ?? icone} />
-                <span class="tn-nav-menu__texto">
-                  <span class="tn-nav-menu__nome">{r.data.recurso}</span>
-                  <span class="tn-nav-menu__chamada">{chamada(r.data.h1)}</span>
-                </span>
-              </a>
-            ))}
-            {emBreve.map((r) => (
-              <div class="tn-menu-movel__recurso tn-menu-movel__recurso--breve" aria-disabled="true">
-                <span class="tn-nav-menu__icone" set:html={icones[r.icone]} />
-                <span class="tn-nav-menu__texto">
-                  <span class="tn-nav-menu__nome">{r.nome}<span class="tn-nav-menu__breve">Em breve</span></span>
-                  {r.chamada && <span class="tn-nav-menu__chamada">{r.chamada}</span>}
-                </span>
-              </div>
-            ))}
-          </div>
-        )}
-        {solucoes.length > 0 && (
-          <div class="tn-menu-movel__grupo">
-            <span class="tn-menu-movel__rotulo">Casos de uso</span>
-            {solucoes.map((s) => (
-              <a href={asset(`/solucoes/${s.id}/`)} class="tn-menu-movel__recurso" data-mp-cta="header_movel_caso_de_uso">
-                <span class="tn-nav-menu__icone" set:html={iconeSetor(s.id)} />
-                <span class="tn-nav-menu__texto">
-                  <span class="tn-nav-menu__nome">{s.data.setor}</span>
-                  <span class="tn-nav-menu__chamada">{s.data.h1}</span>
-                </span>
-              </a>
-            ))}
-          </div>
-        )}
-        {links.slice(1).map((l) => <a href={l.href} class="tn-menu-movel__link">{l.rotulo}</a>)}
+        <div class="tn-menu-movel__rolagem" data-header-rolagem>
+          <a href={links[0].href} class="tn-menu-movel__link">{links[0].rotulo}</a>
+          {(recursos.length > 0 || emBreve.length > 0) && (
+            <div class="tn-menu-movel__grupo">
+              <span class="tn-menu-movel__rotulo">Funcionalidades</span>
+              {recursos.map((r) => (
+                <a href={asset(`/recursos/${r.id}/`)} class="tn-menu-movel__recurso" data-mp-cta="header_movel_funcionalidade">
+                  <span class="tn-nav-menu__icone" set:html={icones[iconePorPagina[r.id]] ?? icone} />
+                  <span class="tn-nav-menu__texto">
+                    <span class="tn-nav-menu__nome">{r.data.recurso}</span>
+                    <span class="tn-nav-menu__chamada">{chamada(r.data.h1)}</span>
+                  </span>
+                </a>
+              ))}
+              {emBreve.map((r) => (
+                <div class="tn-menu-movel__recurso tn-menu-movel__recurso--breve" aria-disabled="true">
+                  <span class="tn-nav-menu__icone" set:html={icones[r.icone]} />
+                  <span class="tn-nav-menu__texto">
+                    <span class="tn-nav-menu__nome">{r.nome}<span class="tn-nav-menu__breve">Em breve</span></span>
+                    {r.chamada && <span class="tn-nav-menu__chamada">{r.chamada}</span>}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          {solucoes.length > 0 && (
+            <div class="tn-menu-movel__grupo">
+              <span class="tn-menu-movel__rotulo">Casos de uso</span>
+              {solucoes.map((s) => (
+                <a href={asset(`/solucoes/${s.id}/`)} class="tn-menu-movel__recurso" data-mp-cta="header_movel_caso_de_uso">
+                  <span class="tn-nav-menu__icone" set:html={iconeSetor(s.id)} />
+                  <span class="tn-nav-menu__texto">
+                    <span class="tn-nav-menu__nome">{s.data.setor}</span>
+                    <span class="tn-nav-menu__chamada">{s.data.h1}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          )}
+          {links.slice(1).map((l) => <a href={l.href} class="tn-menu-movel__link">{l.rotulo}</a>)}
+        </div>
+        <!-- Shows while there is more list below. Mouse and touch only: Tab already walks the links. -->
+        <div class="tn-menu-movel__mais" aria-hidden="true">
+          <button type="button" tabindex="-1" data-header-mais>Ver mais<span set:html={seta} /></button>
+        </div>
+        <!-- Outside the scrolling list, so both stay in view however long it gets. -->
         <div class="tn-menu-movel__acoes">
           <a href={ENTRAR} class="tn-menu-movel__entrar" data-mp-cta="header_movel_entrar">Entrar</a>
           <a href={CADASTRO} class="tn-menu-movel__teste" data-mp-cta="header_movel_teste_gratis">Começar teste grátis</a>
@@ -191,6 +198,23 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
     };
     const aberto = () => header.classList.contains("is-menu-aberto");
 
+    // Scroll hint: the list fades at the edge that hides content, and "Ver mais" shows
+    // until the end is reached.
+    const rolagem = painel.querySelector<HTMLElement>("[data-header-rolagem]");
+    if (rolagem) {
+      const dica = () => {
+        const resta = rolagem.scrollHeight - rolagem.clientHeight - rolagem.scrollTop;
+        painel.classList.toggle("tem-mais-abaixo", resta > 8);
+        painel.classList.toggle("tem-mais-acima", rolagem.scrollTop > 8);
+      };
+      rolagem.addEventListener("scroll", dica, { passive: true });
+      new ResizeObserver(dica).observe(rolagem);
+      painel.querySelector("[data-header-mais]")?.addEventListener("click", () => {
+        const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        rolagem.scrollBy({ top: rolagem.clientHeight * 0.75, behavior: calmo ? "auto" : "smooth" });
+      });
+    }
+
     botao.addEventListener("click", () => abrir(!aberto()));
     painel.addEventListener("click", (e) => {
       if ((e.target as Element).closest("a")) abrir(false);
@@ -201,7 +225,7 @@ const seta = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke
     document.addEventListener("click", (e) => {
       if (aberto() && !header.contains(e.target as Node)) abrir(false);
     });
-    window.matchMedia("(min-width: 761px)").addEventListener("change", (e) => {
+    window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
       if (e.matches) abrir(false);
     });
   });
