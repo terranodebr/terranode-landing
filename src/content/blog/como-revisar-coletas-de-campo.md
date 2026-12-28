@@ -21,7 +21,7 @@ Em muitas equipes, essa conferência acontece fora do sistema. Alguém abre uma 
 
 No TerraNode, a conferência faz parte do projeto. Cada coleta espera uma decisão, um revisor aprova ou rejeita com um comentário, e a decisão fica guardada junto da coleta.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Antes da campanha, ligue a regra
 

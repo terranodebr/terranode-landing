@@ -19,7 +19,7 @@ Uma pasta de projeto raramente chega arrumada. A deste exemplo tem quatro Shapef
 
 A pasta entra no TerraNode como um único `.zip` e termina como sete fontes de dados no catálogo: quatro camadas do IBGE, duas abas da planilha e um raster. No caminho, ele abre o pacote, encontra as camadas, procura coordenadas nas planilhas e prepara cada fonte separadamente.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## O TerraNode abre a pasta inteira
 

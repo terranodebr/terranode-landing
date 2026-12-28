@@ -18,7 +18,7 @@ Nessa passagem, os dados costumam se espalhar. As respostas saem em uma planilha
 
 O TerraNode entrega o projeto em um arquivo só. Dentro dele há um GeoPackage com as coletas, os trajetos e o limite do projeto, e uma pasta com as mídias organizadas por coleta.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Antes de exportar, veja o que ainda está no campo
 

@@ -18,7 +18,7 @@ O custo aparece no escritório, onde alguém passa dias limpando os dados. O CPF
 
 Um bom formulário digital confere a resposta na hora, com o coletor ainda na frente do poste, e esconde as perguntas que não se aplicam. A seguir, montamos um assim no TerraNode.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Comece pelo que você já tem
 

@@ -8,7 +8,7 @@ import Header from "../components/Header.astro";
 import Animacoes from "../components/recursos/Animacoes.astro";
 import Convite from "../components/blog/Convite.astro";
 import { asset } from "../lib/asset";
-import { CADASTRO, DIAS_DE_TESTE, linkCadastro, type OrigemBlog } from "../lib/cta";
+import { CADASTRO, DIAS_DE_TESTE, LOJA, linkCadastro, linkLoja, type OrigemBlog } from "../lib/cta";
 import {
   autorDe, categorias, dataPorExtenso, getArtigos, minutosDeLeitura, paginasRelacionadas,
   type Artigo,
@@ -24,9 +24,12 @@ const d = entry.data;
 
 const utm: OrigemBlog = { medium: "artigo", campaign: entry.id };
 
-// Authors write the bare sign-up link in the Markdown and it gets its UTMs here (AGENTS.md).
+// Authors write the bare sign-up and store links in the Markdown and they get their UTMs
+// here (AGENTS.md).
+const atributo = (url: string) => `href="${url.replaceAll("&", "&amp;")}"`;
 const prosa = ajustarLinks(await Astro.slots.render("default"))
-  .replaceAll(`href="${CADASTRO}"`, `href="${linkCadastro(utm, "corpo").replaceAll("&", "&amp;")}"`);
+  .replaceAll(atributo(CADASTRO), atributo(linkCadastro(utm, "corpo")))
+  .replaceAll(atributo(LOJA), atributo(linkLoja("corpo", utm)));
 // The free-trial invitation goes where the author wrote <!-- teste-gratis -->, once at most.
 const MARCA_CONVITE = "<!-- teste-gratis -->";
 const [prosaAntes, prosaDepois, ...sobra] = prosa.split(MARCA_CONVITE);

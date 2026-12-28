@@ -19,7 +19,7 @@ Uma camada de usinas chega ao catálogo como uma coleção de pontos iguais. No 
 
 Vamos acompanhar essa camada até o celular. No catálogo, as usinas ganham cores por tipo, um marcador de barragem e rótulos com seus nomes. O estilo passa para os projetos que usam a camada e segue no pacote offline. Assim, a equipe encontra em campo o mesmo mapa que foi preparado no escritório.
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## O desenho começa no catálogo
 

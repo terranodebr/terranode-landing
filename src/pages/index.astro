@@ -14,10 +14,11 @@ import SegArcos from "../components/home/SegArcos.astro";
 import PorQueTerraNode from "../components/home/PorQueTerraNode.astro";
 import ArcGIS from "../components/home/ArcGIS.astro";
 import CtaCadastro from "../components/home/CtaCadastro.astro";
+import SeloLoja from "../components/SeloLoja.astro";
 import { CADASTRO, DIAS_DE_TESTE } from "../lib/cta";
 import { asset } from "../lib/asset";
 import { getRecursos } from "../lib/recursos";
-import { faqHome as faq } from "../lib/home";
+import { faqHome as faq, partes } from "../lib/home";
 import { getSolucoes, palcosSetor } from "../lib/solucoes";
 import { numeros } from "../lib/numeros";
 import segRealista from "../assets/seguranca-realista.webp";
@@ -320,9 +321,12 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
           <span class="tn-rec-pilula">APLICATIVO NATIVO</span>
           <h2 class="tn-rec-h2">Feito para durar o dia inteiro no campo</h2>
           <p class="tn-rec-lead">O TerraNode é um app nativo para Android, não um site dentro de um navegador. Veja a coleta acontecendo em condição real, com sol na tela e sem sinal.</p>
-          {aplicativo && (
-            <a href={asset("/recursos/aplicativo/")} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="home_app_aplicativo">Ver o aplicativo</a>
-          )}
+          <div class="tn-home-video__acoes">
+            {aplicativo && (
+              <a href={asset("/recursos/aplicativo/")} class="tn-rec-btn tn-rec-btn--claro" data-mp-cta="home_app_aplicativo">Ver o aplicativo</a>
+            )}
+            <SeloLoja posicao="home_app" />
+          </div>
         </div>
         <div class="tn-home-video__meta">
           <span class="tn-rec-palco__status"><span class="tn-rec-palco__dot"></span>Coleta real · sem cortes</span>
@@ -427,7 +431,9 @@ const abre = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
             {faq.map((f, i) => (
               <details class="tn-home-pergunta" open={i === 0}>
                 <summary>{f.q}<span class="tn-home-pergunta__icone" set:html={abre} /></summary>
-                <p>{f.a}</p>
+                <p>{partes(f).map((p) => p.href
+                  ? <a href={p.href} target="_blank" rel="noopener" data-mp-cta="loja_home_faq">{p.texto}</a>
+                  : p.texto)}</p>
               </details>
             ))}
           </div>

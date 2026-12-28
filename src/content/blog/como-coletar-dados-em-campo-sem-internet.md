@@ -21,11 +21,11 @@ O app do TerraNode guarda no celular tudo o que a coleta precisa e envia os dado
 
 Este guia acompanha um dia de campo da véspera até a volta. As telas são do app real, com um projeto de exemplo chamado Supressão Floripa. O guia parte de um projeto já criado. Se você ainda precisa colocar as camadas da equipe nele, comece por [como levar um Shapefile para o campo](/blog/como-levar-um-shapefile-para-o-campo/).
 
-> O app do TerraNode roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
+> O [app do TerraNode](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR) roda em Android 12 ou mais recente. Para levar a sua equipe, [comece o teste grátis de 21 dias](https://app.terranode.com.br/cadastro).
 
 ## Na véspera, com internet
 
-Instale o app, entre com o mesmo e-mail e senha do painel web e, na aba **Projetos**, toque em **Baixar projeto**. O download continua em segundo plano, então você pode fechar o app. Se a conexão cair no meio, ele retoma depois só com os arquivos que faltam.
+[Instale o app](https://play.google.com/store/apps/details?id=br.com.terranode.field&hl=pt_BR), entre com o mesmo e-mail e senha do painel web e, na aba **Projetos**, toque em **Baixar projeto**. O download continua em segundo plano, então você pode fechar o app. Se a conexão cair no meio, ele retoma depois só com os arquivos que faltam.
 
 O projeto está pronto para sair quando o cartão mostra **Sincronizado**. A partir daí, o mapa, as camadas e os formulários já estão no celular. Os outros estados do cartão estão na [documentação do app](https://docs.terranode.com.br/app/projetos/#estados-de-um-projeto-na-lista).
 

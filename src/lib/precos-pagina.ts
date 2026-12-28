@@ -197,7 +197,7 @@ const ofertasLd = ({ planos }: Precos) => ({
   "@type": "SoftwareApplication",
   name: "TerraNode",
   applicationCategory: "BusinessApplication",
-  operatingSystem: "Android, iOS, Web",
+  operatingSystem: "Android, Web",
   offers: planos.map((p) => ({
     "@type": "Offer",
     name: `Plano ${p.nome}`,

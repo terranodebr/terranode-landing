@@ -1,12 +1,18 @@
 ---
 // Body of /recursos/aplicativo/, between the shared hero and closing CTA
-// (src/layouts/Recurso.astro): the offline bento, the field types, the field session
-// beside its map, the sync as the orange centrepiece with its scroll story, on-device
-// security and what the web panel shows after the send. Claims follow the
-// bundle-download, form-rendering, field-session, field-sync and field-data-storage
-// specs in terranode-android (openspec/specs/) and docs/dev/content/field-sync.md in
-// terranode-backend.
-import AppVisual from "./AppVisual.astro";
+// (src/layouts/Recurso.astro): offline around a phone with no signal, the field types
+// beside a form, the tablet's screens on a light section, the field session, the sync as
+// the orange centrepiece with its scroll story, on-device security and the web panel
+// after the send. Every screen is a capture of the app (AppTela.astro). Claims follow the
+// bundle-download, form-rendering, response-collection, project-list, field-session,
+// field-sync, sync-screen and field-data-storage specs in terranode-android
+// (openspec/specs/) and docs/dev/content/field-sync.md in terranode-backend.
+import { Image } from "astro:assets";
+import AppCorte from "./AppCorte.astro";
+import AppSeguranca from "./AppSeguranca.astro";
+import AppTablet from "./AppTablet.astro";
+import AppTela, { CREDITO_MAPA } from "./AppTela.astro";
+import painel from "../../assets/tela-web-energia-e-telecom.webp";
 import Historia, { type Capitulo } from "./Historia.astro";
 import { asset } from "../../lib/asset";
 import type { Recurso } from "../../lib/recursos";
@@ -24,17 +30,16 @@ const secao = (id: string) => {
 };
 const offline = secao("offline");
 const coleta = secao("coleta");
+const tablet = secao("tablet");
 const sessao = secao("sessao");
 const sincronizacao = secao("sincronizacao");
 const seguranca = secao("seguranca");
 const semPonto = (s: string) => s.replace(/\.$/, "");
 const chips = (texto: string) => texto.split(" · ");
 
-// Bento: the offline behaviours after the lead item, each with its sketch.
-const bento = offline.itens.slice(1, 5).map((item, i) => ({
-  ...item,
-  visual: (["camadas", "pacote", "consulta", "conexao"] as const)[i],
-}));
+// Offline: the behaviours after the lead item, two on each side of the phone.
+const [offlineLead, ...offlineItens] = offline.itens;
+const lados = [offlineItens.slice(0, 2), offlineItens.slice(2)];
 
 // Field types: the lead item, the chip cards (titles without a final period), then the
 // rules (full sentences).
@@ -47,9 +52,9 @@ const [sessaoLead, ...sessaoItens] = sessao.itens;
 // Scroll story: each chapter opens on one sync item and takes the items up to the next
 // chapter's opening item.
 const aberturas = [
-  { prefixo: "Envio em segundo plano", rotulo: "AUTOMÁTICO", marca: "segundo plano", visualProps: { tipo: "fila" } },
-  { prefixo: "Conferido", rotulo: "CONFIRMADO", marca: "Conferido", visualProps: { tipo: "recibo" } },
-  { prefixo: "Fotos e vídeos", rotulo: "FOTOS, VÍDEOS E ÁUDIOS", marca: "Enviar dados", visualProps: { tipo: "envio" } },
+  { prefixo: "Envio em segundo plano", rotulo: "AUTOMÁTICO", marca: "segundo plano", visualProps: { tela: "coletas" } },
+  { prefixo: "Conferido", rotulo: "CONFIRMADO", marca: "Conferido", visualProps: { tela: "sincronizacao" } },
+  { prefixo: "Fotos e vídeos", rotulo: "FOTOS, VÍDEOS E ÁUDIOS", marca: "Enviar dados", visualProps: { tela: "projetos", corte: "base" } },
 ];
 const inicios = aberturas.map((a) => {
   const i = sincronizacao.itens.findIndex((item) => item.titulo.startsWith(a.prefixo));
@@ -65,34 +70,46 @@ const capitulos: Capitulo[] = aberturas.map((a, n) => {
     texto: abertura.texto,
     itens: sincronizacao.itens.slice(inicios[n] + 1, inicios[n + 1] ?? sincronizacao.itens.length),
     nota: n === aberturas.length - 1 ? sincronizacao.nota : undefined,
-    visual: AppVisual,
+    visual: AppCorte,
     visualProps: a.visualProps,
   };
 });
 
 const ponto = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>';
-const cadeado = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
 ---
-<!-- Offline: bento 2×2 -->
+<!-- Offline: the phone with no signal, and what still works on it -->
 <section id={offline.id} class="tn-rec-secao">
   <div class="tn-rec-head" data-anim-bloco>
     <span class="tn-rec-pilula" data-anim="up">{offline.eyebrow}</span>
     <h2 class="tn-rec-h2" data-anim="words">{offline.titulo}</h2>
-    <p class="tn-rec-lead" data-anim="blur">{offline.itens[0].titulo} {offline.itens[0].texto}</p>
+    <p class="tn-rec-lead" data-anim="blur">{offlineLead.titulo} {offlineLead.texto}</p>
   </div>
 
-  <div class="tn-rec-bento">
-    {bento.map((b) => (
-      <div class="tn-rec-bento__celula" data-anim="up" data-anim-bloco>
-        <div class="tn-rec-bento__visual"><AppVisual tipo={b.visual} /></div>
-        <span class="tn-rec-bento__rotulo" data-anim="up">{semPonto(b.titulo)}</span>
-        <p class="tn-rec-bento__texto" data-anim="blur">{b.texto}</p>
-      </div>
-    ))}
+  <div class="tn-app-volta">
+    <div class="tn-app-volta__lado" data-anim-group="up">
+      {lados[0].map((i) => (
+        <div class="tn-app-volta__item">
+          <h3 class="tn-app-volta__titulo">{semPonto(i.titulo)}</h3>
+          <p class="tn-app-volta__texto">{i.texto}</p>
+        </div>
+      ))}
+    </div>
+    <div class="tn-app-volta__tela" data-anim="scale">
+      <AppTela tela="semConexao" />
+      <p class="tn-app-credito">{CREDITO_MAPA}</p>
+    </div>
+    <div class="tn-app-volta__lado" data-anim-group="up">
+      {lados[1].map((i) => (
+        <div class="tn-app-volta__item">
+          <h3 class="tn-app-volta__titulo">{semPonto(i.titulo)}</h3>
+          <p class="tn-app-volta__texto">{i.texto}</p>
+        </div>
+      ))}
+    </div>
   </div>
 </section>
 
-<!-- Coleta: the field types as chip cards, then validation and conditional questions -->
+<!-- Coleta: a form on the phone, the field types as chip cards, then validation and conditional questions -->
 <section id={coleta.id} class="tn-rec-secao tn-rec-secao--linha">
   <div class="tn-rec-head" data-anim-bloco>
     <span class="tn-rec-pilula" data-anim="up">{coleta.eyebrow}</span>
@@ -100,16 +117,19 @@ const cadeado = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
     <p class="tn-rec-lead" data-anim="blur">{coletaLead.titulo} {coletaLead.texto}</p>
   </div>
 
-  <div class="tn-rec-tipos tn-rec-tipos--grupos">
-    {coletaGrupos.map((g, i) => (
-      <div class="tn-rec-tipo" data-anim="up" data-anim-bloco>
-        <span class="tn-rec-tipo__num">{String(i + 1).padStart(2, "0")}</span>
-        <span class="tn-rec-tipo__nome">{g.titulo}</span>
-        <div class="tn-rec-legenda tn-form-grupo" data-anim-group="pop">
-          {chips(g.texto).map((t) => <span>{t}</span>)}
+  <div class="tn-app-coleta">
+    <div data-anim="scale"><AppTela tela="formulario" /></div>
+    <div class="tn-rec-tipos tn-rec-tipos--grupos">
+      {coletaGrupos.map((g, i) => (
+        <div class="tn-rec-tipo" data-anim="up" data-anim-bloco>
+          <span class="tn-rec-tipo__num">{String(i + 1).padStart(2, "0")}</span>
+          <span class="tn-rec-tipo__nome">{g.titulo}</span>
+          <div class="tn-rec-legenda tn-form-grupo" data-anim-group="pop">
+            {chips(g.texto).map((t) => <span>{t}</span>)}
+          </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
   </div>
 
   <div class="tn-app-regras" data-anim-bloco>
@@ -120,8 +140,18 @@ const cadeado = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
   </div>
 </section>
 
-<!-- Sessão de campo: the day's work beside the session map -->
-<section id={sessao.id} class="tn-rec-secao tn-rec-secao--linha">
+<!-- Tablet: the app's wide layout, on the light theme -->
+<section id={tablet.id} class="tn-rec-secao tn-tema-claro">
+  <div class="tn-rec-head" data-anim-bloco>
+    <span class="tn-rec-pilula" data-anim="up">{tablet.eyebrow}</span>
+    <h2 class="tn-rec-h2" data-anim="words">{tablet.titulo}</h2>
+    <p class="tn-rec-lead" data-anim="blur">{tablet.itens[0].titulo} {tablet.itens[0].texto}</p>
+  </div>
+  <AppTablet itens={tablet.itens.slice(1)} />
+</section>
+
+<!-- Sessão de campo: the day's work beside the project's card and the session map -->
+<section id={sessao.id} class="tn-rec-secao">
   <div class="tn-form-origem">
     <div class="tn-rec-head tn-form-origem__head" data-anim-bloco>
       <span class="tn-rec-pilula" data-anim="up">{sessao.eyebrow}</span>
@@ -136,7 +166,13 @@ const cadeado = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
         ))}
       </ul>
     </div>
-    <div class="tn-app-sessao__visual" data-anim="scale" data-anim-bloco><AppVisual tipo="trilha" /></div>
+    <div class="tn-app-dupla" data-anim="scale" data-anim-bloco>
+      <div class="tn-app-dupla__telas">
+        <AppTela tela="projetos" />
+        <AppTela tela="mapa" />
+      </div>
+      <p class="tn-app-credito">{CREDITO_MAPA}</p>
+    </div>
   </div>
 </section>
 
@@ -153,33 +189,22 @@ const cadeado = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" str
 
 <!-- Segurança: what stays encrypted on the device -->
 <section id={seguranca.id} class="tn-rec-secao">
-  <div class="tn-rec-head" data-anim-bloco>
-    <span class="tn-rec-pilula" data-anim="up">{seguranca.eyebrow}</span>
-    <h2 class="tn-rec-h2" data-anim="words">{seguranca.titulo}</h2>
-  </div>
-
-  <div class="tn-rec-tipos">
-    {seguranca.itens.map((s) => (
-      <div class="tn-rec-tipo" data-anim="up" data-anim-bloco>
-        <span class="tn-app-garantia__icone" set:html={cadeado} />
-        <span class="tn-rec-tipo__nome">{semPonto(s.titulo)}</span>
-        <p class="tn-app-garantia__texto">{s.texto}</p>
-      </div>
-    ))}
-  </div>
+  <AppSeguranca secao={seguranca} />
 </section>
 
-<!-- Depois do envio: the team overview on the web panel -->
+<!-- Depois do envio: the project overview on the web panel -->
 {d.complemento && (
   <section class="tn-rec-secao tn-rec-secao--linha">
-    <div class="tn-form-origem">
+    <div class="tn-form-origem tn-app-painel">
       <div class="tn-rec-head tn-form-origem__head" data-anim-bloco>
         <span class="tn-rec-pilula" data-anim="up">{d.complemento.eyebrow}</span>
         <h2 class="tn-rec-h2" data-anim="words">{d.complemento.titulo}</h2>
         <p class="tn-rec-lead" data-anim="blur">{d.complemento.texto}</p>
         <a href={asset("/recursos/formularios/")} class="tn-rec-btn" data-anim="up" data-mp-cta="aplicativo_formularios">Ver Formulários</a>
       </div>
-      <div class="tn-app-sessao__visual" data-anim="scale" data-anim-bloco><AppVisual tipo="equipe" /></div>
+      <div class="tn-app-painel__tela" data-anim="scale" data-anim-bloco>
+        <Image src={painel} alt="Visão geral de um projeto no painel web: pontos recebidos, revisão, dias com coleta e a equipe em campo." widths={[640, 1000, 1600]} sizes="(max-width: 900px) 92vw, 660px" />
+      </div>
     </div>
   </section>
 )}

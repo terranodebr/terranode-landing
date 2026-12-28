@@ -1,0 +1,55 @@
+---
+// One screen of the Android app on the device it was captured on. The captures are bare
+// (src/assets/app/, 1080 × 2400 phone and 2560 × 1600 tablet, from the build on Google
+// Play with a demo project); the body is drawn in CSS and sized by --l.
+import { Image } from "astro:assets";
+import coletas from "../../assets/app/celular-coletas.webp";
+import formulario from "../../assets/app/celular-formulario.webp";
+import mapa from "../../assets/app/celular-mapa.webp";
+import projetos from "../../assets/app/celular-projetos.webp";
+import semConexao from "../../assets/app/celular-sem-conexao.webp";
+import sincronizacao from "../../assets/app/celular-sincronizacao.webp";
+import tabletFormulario from "../../assets/app/tablet-formulario.webp";
+import tabletMapa from "../../assets/app/tablet-mapa.webp";
+import tabletProjetos from "../../assets/app/tablet-projetos.webp";
+import tabletSincronizacao from "../../assets/app/tablet-sincronizacao.webp";
+
+const celular = "330px";
+const tablet = "(max-width: 1040px) 100vw, 1040px";
+
+const TELAS = {
+  coletas: { src: coletas, alt: "Lista de coletas do projeto no celular, com o estado de cada registro: Enviada ou Não enviada." },
+  formulario: { src: formulario, alt: "Formulário Vistoria de poste no celular, com número, material, inclinação e fotos do poste." },
+  mapa: { src: mapa, alt: "Mapa do projeto no celular durante a sessão de campo, com a rede, os registros já coletados e o botão Coletar." },
+  projetos: { src: projetos, alt: "Lista de projetos no celular, com os botões Iniciar sessão de campo e Enviar dados." },
+  semConexao: { src: semConexao, alt: "Mapa do projeto no celular com o aviso Sem conexão e o botão Coletar disponível." },
+  sincronizacao: { src: sincronizacao, alt: "Aba Sincronização no celular: dois registros pendentes, oito sincronizados e 80% enviado." },
+  tabletFormulario: { src: tabletFormulario, alt: "Mapa do projeto no tablet com o formulário Vistoria de poste aberto ao lado." },
+  tabletMapa: { src: tabletMapa, alt: "Mapa do projeto no tablet, com a rede, os registros já coletados e o botão Coletar." },
+  tabletProjetos: { src: tabletProjetos, alt: "Projetos em duas colunas no tablet, com prazo, versão e ações de cada um." },
+  tabletSincronizacao: { src: tabletSincronizacao, alt: "Aba Sincronização no tablet, com os pendentes e os sincronizados lado a lado." },
+} as const;
+
+export type Tela = keyof typeof TELAS;
+/** The line the map tiles' licence asks for. Show it once near any screen with a map. */
+export const CREDITO_MAPA = "© MapTiler © OpenStreetMap contributors";
+
+interface Props {
+  tela: Tela;
+  /** Only the image, for a place that draws the device itself. */
+  semAparelho?: boolean;
+  loading?: "lazy" | "eager";
+  class?: string;
+}
+
+const { tela, semAparelho, loading = "lazy", class: classe } = Astro.props;
+const { src, alt } = TELAS[tela];
+const ehTablet = tela.startsWith("tablet");
+---
+{semAparelho ? (
+  <Image src={src} alt={alt} widths={ehTablet ? [800, 1400, 2200] : [360, 660, 900]} sizes={ehTablet ? tablet : celular} loading={loading} class={classe} />
+) : (
+  <div class:list={["tn-app-aparelho", `tn-app-aparelho--${ehTablet ? "tablet" : "celular"}`, classe]}>
+    <Image src={src} alt={alt} widths={ehTablet ? [800, 1400, 2200] : [360, 660, 900]} sizes={ehTablet ? tablet : celular} loading={loading} />
+  </div>
+)}

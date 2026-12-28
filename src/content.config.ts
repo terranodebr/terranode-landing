@@ -243,6 +243,8 @@ const recursos = defineCollection({
     subtitulo: z.string(),
     /** Position in the footer's Produto column, ascending. */
     ordem: z.number(),
+    /** Shows the Google Play badge in the hero and in the closing card. For the app's page. */
+    loja: z.boolean().default(false),
     /** Same contract as solucoes: defaults to true, production builds skip drafts. */
     draft: z.boolean().default(true),
     /** Path under public/, or an absolute URL. Falls back to the site default. */

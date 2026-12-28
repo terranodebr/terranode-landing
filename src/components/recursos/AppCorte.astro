@@ -1,0 +1,9 @@
+---
+// A phone running past one edge of its stage, for the sync scroll story: "topo" shows the
+// top of the screen, "base" the bottom.
+import AppTela, { type Tela } from "./AppTela.astro";
+
+interface Props { tela: Tela; corte?: "topo" | "base" }
+const { tela, corte = "topo" } = Astro.props;
+---
+<div class:list={["tn-app-corte", `tn-app-corte--${corte}`]}><AppTela tela={tela} /></div>

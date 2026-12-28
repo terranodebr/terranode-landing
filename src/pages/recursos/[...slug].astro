@@ -1,5 +1,6 @@
 ---
 import Recurso from "../../layouts/Recurso.astro";
+import AppHero from "../../components/recursos/AppHero.astro";
 import CorpoAplicativo from "../../components/recursos/CorpoAplicativo.astro";
 import CorpoCliIa from "../../components/recursos/CorpoCliIa.astro";
 import CorpoCatalogos from "../../components/recursos/CorpoCatalogos.astro";
@@ -23,7 +24,7 @@ const corpos = {
 } as const;
 
 // Pages with a hero of their own instead of the recording.
-const herois: Record<string, typeof RelHeroTerreno> = { relatorios: RelHeroTerreno };
+const herois: Record<string, typeof RelHeroTerreno> = { aplicativo: AppHero, relatorios: RelHeroTerreno };
 
 // The glob loader derives `id` from the filename: catalogos.md -> /recursos/catalogos/.
 export async function getStaticPaths() {
